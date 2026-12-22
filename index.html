@@ -312,9 +312,15 @@
           <i class="fa-solid fa-images text-inkPink"></i>
           สรุปปฏิทินรับสมัครแบบภาพ
         </h3>
-        <span class="text-xs font-bold text-inkPink bg-inkPink/10 border border-inkPink px-2.5 py-0.5 rounded-full">
-          เลื่อนดูซ้าย-ขวา →
-        </span>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-inkPink bg-inkPink/10 border border-inkPink px-2.5 py-0.5 rounded-full">
+            เลื่อนดูซ้าย-ขวา →
+          </span>
+          <button onclick="openAddStoryShortcut()" class="riso-btn-pink px-2.5 py-1 rounded-lg text-[11px] font-bold inline-flex items-center gap-1" title="จัดการภาพสรุปปฏิทิน">
+            <i class="fa-solid fa-plus"></i>
+            <span class="hidden sm:inline">จัดการภาพ</span>
+          </button>
+        </div>
       </div>
       <div id="storyStrip" class="flex gap-3 overflow-x-auto no-scrollbar pb-2 touch-pan-x">
         <!-- Injected by JS -->
@@ -955,6 +961,9 @@
       <button onclick="switchAdminTab('faqs')" id="adminTabFaqs" class="riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold">
         <i class="fa-solid fa-circle-question mr-1"></i> จัดการ Q&amp;A
       </button>
+      <button onclick="switchAdminTab('stories')" id="adminTabStories" class="riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold">
+        <i class="fa-solid fa-images mr-1"></i> จัดการภาพสรุปปฏิทิน
+      </button>
     </div>
 
     <!-- Admin Panel 1: Announcements (Pop-up Slides) -->
@@ -1206,6 +1215,47 @@
         </div>
       </form>
       <div id="adminFaqList" class="grid grid-cols-1 gap-4"></div>
+    </div>
+
+    <!-- Admin Panel 7: Story Strip (ภาพสรุปปฏิทิน) -->
+    <div id="adminStoriesPanel" class="hidden space-y-6">
+      <form id="storyForm" onsubmit="handleSaveStory(event)" class="riso-card rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-bold text-inkBlue" id="storyFormTitle">เพิ่มภาพสรุปปฏิทินใหม่</h3>
+        <input type="hidden" id="storyId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold mb-1">ข้อความใต้ภาพ (Title)</label>
+            <input type="text" id="storyTitle" placeholder="เช่น ปฏิทินรับสมัคร ม.1 และ ม.4 ปี 2570" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ชื่อไฟล์ภาพ / ลิงก์รูปภาพ (GIF, PNG, JPG)</label>
+            <div class="flex gap-2">
+              <input type="text" id="storyFile" placeholder="เช่น 1..gif หรือ https://..." required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm" />
+              <label class="shrink-0 riso-btn-blue px-3 py-2 rounded-lg text-xs font-bold cursor-pointer inline-flex items-center gap-1.5" title="อัปโหลดภาพเข้าโฟลเดอร์ admission2570">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>อัปโหลด</span>
+                <input type="file" accept="image/*" class="hidden" onchange="handleFileUpload(event, 'storyFile', 'storyUploadStatus')" />
+              </label>
+            </div>
+            <p id="storyUploadStatus" class="hidden text-[11px] font-bold text-inkPink mt-1"></p>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ลิงก์เมื่อคลิกภาพ (ไม่บังคับ)</label>
+            <input type="text" id="storyLinkUrl" placeholder="เช่น #regulations-section หรือ https://..." class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">สีพื้นหลังสำรอง (Hex ไม่มี # เช่น FF2E93)</label>
+            <input type="text" id="storyBg" placeholder="FF2E93" value="FF2E93" class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm font-mono" />
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="riso-btn-pink px-5 py-2.5 rounded-xl text-sm font-bold">
+            <i class="fa-solid fa-save mr-1"></i> บันทึกภาพสรุปปฏิทิน
+          </button>
+          <button type="button" onclick="clearStoryForm()" class="riso-btn-paper px-4 py-2.5 rounded-xl text-sm font-bold">ยกเลิก</button>
+        </div>
+      </form>
+      <div id="adminStoryList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </div>
   </section>
 
@@ -1461,14 +1511,19 @@
     const DEFAULT_FAQS = [
       {
         id: 'f1',
-        question: 'สมัครออนไลน์ได้ที่เว็บไซต์ไหน?',
-        answer: 'สามารถยื่นใบสมัครออนไลน์ได้ที่ skb70.nextschool.io หรือกดปุ่ม "สมัครออนไลน์ที่นี่" ด้านบนของหน้าเว็บได้เลยครับ'
-      },
-      {
-        id: 'f2',
-        question: 'ค่าบำรุงการศึกษาและค่าเสื้อผ้าอุปกรณ์ ชำระคนละช่องทางใช่ไหม?',
-        answer: 'ใช่ครับ 1. ค่าบำรุงการศึกษา (1.1 + 1.2) ชำระก่อนวันมอบตัวผ่านเคาน์เตอร์ธนาคารกรุงไทย หรือ Mobile App (สแกน QR Code / Barcode) ส่วน 2. ค่าเสื้อผ้าและอุปกรณ์อื่นๆ ชำระในวันมอบตัว (ม.1 เฉพาะโอน / ม.4 เฉพาะเงินสด)'
+        question: 'สมัครเรียนออนไลน์ได้ที่ไหน?',
+        answer: 'สามารถสมัครผ่านระบบออนไลน์ได้ที่เว็บไซต์ https://skb70.nextschool.io/ ตามกำหนดการรับสมัครของแต่ละระดับชั้น'
       }
+    ];
+
+    const DEFAULT_STORIES = [
+      { id: 'st1', file: '1..gif', title: 'ปฏิทินรับสมัคร ม.1 และ ม.4 ปี 2570', linkUrl: '#regulations-section', bg: 'FF2E93' },
+      { id: 'st2', file: '2..gif', title: 'ห้องเรียนพิเศษ ม.1 และ ม.4', linkUrl: '#regulations-section', bg: '7C3AED' },
+      { id: 'st3', file: '3.gif',  title: 'แยกกำหนดการพิเศษ ม.1 | ม.4', linkUrl: '#regulations-section', bg: '6366F1' },
+      { id: 'st4', file: '4.gif',  title: 'ห้องเรียนทั่วไป ม.1 และ ม.4', linkUrl: '#regulations-section', bg: '16A34A' },
+      { id: 'st5', file: '5.gif',  title: 'กำหนดการสอบคัดเลือก', linkUrl: '#regulations-section', bg: 'EC4899' },
+      { id: 'st6', file: '6.gif',  title: 'กำหนดการมอบตัว', linkUrl: '#regulations-section', bg: '1E3A8A' },
+      { id: 'st7', file: '7..gif', title: 'สมัครออนไลน์ที่ลิงก์', linkUrl: 'https://skb70.nextschool.io/', bg: 'DB2777' }
     ];
 
     // --- State Management ---
@@ -1478,6 +1533,7 @@
     let checklistItems = JSON.parse(localStorage.getItem('sukhabot_checklist_items')) || DEFAULT_CHECKLIST;
     let videos = JSON.parse(localStorage.getItem('sukhabot_videos')) || DEFAULT_VIDEOS;
     let faqs = JSON.parse(localStorage.getItem('sukhabot_faqs')) || DEFAULT_FAQS;
+    let stories = JSON.parse(localStorage.getItem('sukhabot_stories')) || DEFAULT_STORIES;
     let checkedItems = JSON.parse(localStorage.getItem('sukhabot_checks')) || {};
     let isAdminView = false;
     let currentFilter = 'ALL';
@@ -1491,6 +1547,7 @@
       localStorage.setItem('sukhabot_checklist_items', JSON.stringify(checklistItems));
       localStorage.setItem('sukhabot_videos', JSON.stringify(videos));
       localStorage.setItem('sukhabot_faqs', JSON.stringify(faqs));
+      localStorage.setItem('sukhabot_stories', JSON.stringify(stories));
 
       if (!GOOGLE_SHEET_API_URL || !syncSheetName) return;
       const map = {
@@ -1499,7 +1556,8 @@
         regulations,
         checklist: checklistItems,
         videos,
-        faqs
+        faqs,
+        stories
       };
       if (!map[syncSheetName]) return;
       fetch(GOOGLE_SHEET_API_URL, {
@@ -1695,7 +1753,9 @@
           if (json.data.checklist && json.data.checklist.length) checklistItems = json.data.checklist;
           if (json.data.videos && json.data.videos.length) videos = json.data.videos;
           if (json.data.faqs && json.data.faqs.length) faqs = json.data.faqs;
+          if (json.data.stories && json.data.stories.length) stories = json.data.stories;
           persistData();
+          renderStoryStrip();
           renderSchedules();
           renderRegulations();
           renderChecklist();
@@ -1810,26 +1870,24 @@
       renderSchedules();
     }
 
-    // --- Story Strip Gallery (GIF 7 ใบ) ---
-    const STORY_GIFS = [
-      { file: '1..gif', title: 'ปฏิทินรับสมัคร ม.1 และ ม.4 ปี 2570', bg: 'FF2E93' },
-      { file: '2..gif', title: 'ห้องเรียนพิเศษ ม.1 และ ม.4', bg: '7C3AED' },
-      { file: '3.gif',  title: 'แยกกำหนดการพิเศษ ม.1 | ม.4', bg: '6366F1' },
-      { file: '4.gif',  title: 'ห้องเรียนทั่วไป ม.1 และ ม.4', bg: '16A34A' },
-      { file: '5.gif',  title: 'กำหนดการสอบคัดเลือก', bg: 'EC4899' },
-      { file: '6.gif',  title: 'กำหนดการมอบตัว', bg: '1E3A8A' },
-      { file: '7..gif', title: 'สมัครออนไลน์ที่ลิงก์', bg: 'DB2777' }
-    ];
-
+    // --- Story Strip Gallery ---
     function renderStoryStrip() {
       const strip = document.getElementById('storyStrip');
       if (!strip) return;
-      strip.innerHTML = STORY_GIFS.map(s => `
-        <a href="${s.file === '7..gif' ? 'https://skb70.nextschool.io/' : '#regulations-section'}" ${s.file === '7..gif' ? 'target="_blank" rel="noopener noreferrer"' : ''} class="w-36 sm:w-44 shrink-0 rounded-xl border-2 border-inkBlue overflow-hidden bg-white shadow-[3px_3px_0_#FF2E93] hover:-translate-y-1 transition-transform block">
-          <img src="${s.file}" alt="${s.title}" onerror="this.src='https://placehold.co/300x300/${s.bg}/FFFFFF?text=${encodeURIComponent(s.file)}';" class="w-full aspect-square object-cover border-b-2 border-inkBlue" />
+      if (stories.length === 0) {
+        strip.innerHTML = `<div class="w-full text-center py-6 font-bold text-inkBlue/60 text-sm">ยังไม่มีภาพสรุปปฏิทิน (สามารถเพิ่มได้ในโหมด Admin)</div>`;
+        return;
+      }
+      strip.innerHTML = stories.map(s => {
+        const href = s.linkUrl || '#regulations-section';
+        const isExt = /^https?:\/\//i.test(href);
+        const bg = (s.bg || 'FF2E93').replace('#', '');
+        return `
+        <a href="${href}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''} class="w-36 sm:w-44 shrink-0 rounded-xl border-2 border-inkBlue overflow-hidden bg-white shadow-[3px_3px_0_#FF2E93] hover:-translate-y-1 transition-transform block">
+          <img src="${s.file}" alt="${s.title}" onerror="this.src='https://placehold.co/300x300/${bg}/FFFFFF?text=${encodeURIComponent(s.file)}';" class="w-full aspect-square object-cover border-b-2 border-inkBlue" />
           <p class="p-2 text-[11px] font-bold text-inkBlue text-center leading-tight">${s.title}</p>
-        </a>
-      `).join('');
+        </a>`;
+      }).join('');
 
       startStoryAutoScroll(strip);
     }
@@ -2547,7 +2605,9 @@
         renderAdminChecklistList();
         renderAdminVideoList();
         renderAdminFaqList();
+        renderAdminStoryList();
       } else {
+        renderStoryStrip();
         renderSchedules();
         renderRegulations();
         renderChecklist();
@@ -2564,19 +2624,23 @@
       const isCheck = tab === 'checklist';
       const isVideo = tab === 'videos';
       const isFaq = tab === 'faqs';
+      const isStory = tab === 'stories';
       document.getElementById('adminNewsPanel').classList.toggle('hidden', !isNews);
       document.getElementById('adminSchedulesPanel').classList.toggle('hidden', !isSched);
       document.getElementById('adminRegsPanel').classList.toggle('hidden', !isReg);
       document.getElementById('adminChecklistPanel').classList.toggle('hidden', !isCheck);
       document.getElementById('adminVideosPanel').classList.toggle('hidden', !isVideo);
       document.getElementById('adminFaqsPanel').classList.toggle('hidden', !isFaq);
+      document.getElementById('adminStoriesPanel').classList.toggle('hidden', !isStory);
       document.getElementById('adminTabNews').className = isNews ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
       document.getElementById('adminTabSchedules').className = isSched ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
       document.getElementById('adminTabRegs').className = isReg ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
       document.getElementById('adminTabChecklist').className = isCheck ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
       document.getElementById('adminTabVideos').className = isVideo ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
       document.getElementById('adminTabFaqs').className = isFaq ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
+      document.getElementById('adminTabStories').className = isStory ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
     }
+
     function openAddVideoShortcut() {
       if (!isAdminView) {
         openAdminLoginModal();
@@ -2661,6 +2725,87 @@
       }
     }
 
+    // Admin Stories (ภาพสรุปปฏิทิน) CRUD
+    function renderAdminStoryList() {
+      const list = document.getElementById('adminStoryList');
+      if (!list) return;
+      list.innerHTML = stories.map(s => {
+        const bg = (s.bg || 'FF2E93').replace('#', '');
+        return `
+        <div class="riso-card rounded-xl overflow-hidden flex flex-col justify-between bg-white">
+          <img src="${s.file}" alt="${s.title}" onerror="this.src='https://placehold.co/300x200/${bg}/FFFFFF?text=${encodeURIComponent(s.file)}';" class="w-full h-36 object-cover border-b-2 border-inkBlue" />
+          <div class="p-3 space-y-1 flex-1">
+            <h4 class="font-bold text-sm text-inkBlue">${s.title}</h4>
+            <p class="text-[11px] font-mono text-inkBlue/60 truncate"><i class="fa-solid fa-image mr-1"></i>${s.file}</p>
+          </div>
+          <div class="flex gap-2 p-3 pt-2 border-t border-inkBlue/20">
+            <button onclick="editStory('${s.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข</button>
+            <button onclick="deleteStory('${s.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function handleSaveStory(e) {
+      e.preventDefault();
+      const id = document.getElementById('storyId').value;
+      const item = {
+        id: id || 'st_' + Date.now(),
+        title: document.getElementById('storyTitle').value.trim(),
+        file: document.getElementById('storyFile').value.trim(),
+        linkUrl: document.getElementById('storyLinkUrl').value.trim() || '#regulations-section',
+        bg: (document.getElementById('storyBg').value.trim() || 'FF2E93').replace('#', '')
+      };
+      if (id) {
+        stories = stories.map(s => s.id === id ? item : s);
+      } else {
+        stories.push(item);
+      }
+      persistData('stories');
+      clearStoryForm();
+      renderAdminStoryList();
+      renderStoryStrip();
+      showToast('บันทึกภาพสรุปปฏิทินเรียบร้อยแล้ว');
+    }
+
+    function editStory(id) {
+      const s = stories.find(item => item.id === id);
+      if (!s) return;
+      document.getElementById('storyId').value = s.id;
+      document.getElementById('storyTitle').value = s.title;
+      document.getElementById('storyFile').value = s.file;
+      document.getElementById('storyLinkUrl').value = s.linkUrl || '';
+      document.getElementById('storyBg').value = s.bg || 'FF2E93';
+      document.getElementById('storyFormTitle').textContent = 'แก้ไขภาพสรุปปฏิทิน';
+      document.getElementById('storyTitle').focus();
+    }
+
+    function deleteStory(id) {
+      stories = stories.filter(s => s.id !== id);
+      persistData('stories');
+      renderAdminStoryList();
+      renderStoryStrip();
+      showToast('ลบภาพสรุปปฏิทินแล้ว');
+    }
+
+    function clearStoryForm() {
+      document.getElementById('storyForm').reset();
+      document.getElementById('storyId').value = '';
+      document.getElementById('storyBg').value = 'FF2E93';
+      document.getElementById('storyFormTitle').textContent = 'เพิ่มภาพสรุปปฏิทินใหม่';
+    }
+
+    function openAddStoryShortcut() {
+      if (!isAdminView) {
+        openAdminLoginModal();
+        showToast('กรุณาเข้าสู่ระบบ Admin เพื่อจัดการภาพสรุปปฏิทิน');
+      } else {
+        switchAdminTab('stories');
+        clearStoryForm();
+        document.getElementById('storyTitle').focus();
+      }
+    }
+
     function resetToDefaultData() {
       schedules = [...DEFAULT_SCHEDULES];
       newsList = [...DEFAULT_NEWS];
@@ -2668,6 +2813,7 @@
       checklistItems = [...DEFAULT_CHECKLIST];
       videos = [...DEFAULT_VIDEOS];
       faqs = [...DEFAULT_FAQS];
+      stories = [...DEFAULT_STORIES];
       localStorage.removeItem('sukhabot_hide_popup_date');
       persistData();
       renderAdminNewsList();
@@ -2676,17 +2822,7 @@
       renderAdminChecklistList();
       renderAdminVideoList();
       renderAdminFaqList();
-      renderSchedules();
-      renderRegulations();
-      renderChecklist();
-      renderVideos();
-      renderFaqs();
-      renderSlides();
-      showToast('คืนค่าข้อมูลเริ่มต้นเรียบร้อย');
-    }
-
-    // --- Initialize on Load ---
-    window.onload = () => {
+      renderAdminStoryList();
       renderStoryStrip();
       renderSchedules();
       renderRegulations();
