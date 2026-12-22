@@ -326,7 +326,7 @@
       <div class="flex flex-wrap justify-center gap-2 sm:gap-3 bg-paper border-3 border-inkBlue rounded-2xl p-2 shadow-[5px_5px_0_#1E3A8A]">
         <button onclick="switchMainTab('quota')" id="mainTabQuota" class="main-tab-btn riso-btn-pink px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
           <i class="fa-solid fa-star"></i>
-          <span>รอบโควตา ม.4</span>
+          <span>รอบโควต้า ม.4</span>
         </button>
         <button onclick="switchMainTab('m1')" id="mainTabM1" class="main-tab-btn riso-btn-paper px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
           <i class="fa-solid fa-user-graduate"></i>
@@ -339,12 +339,12 @@
       </div>
     </div>
 
-    <!-- Tab Panel 1: รอบโควตา ม.4 -->
+    <!-- Tab Panel 1: รอบโควต้า ม.4 -->
     <div id="tabPanelQuota" class="space-y-8">
       <!-- Quota Schedule -->
       <section class="space-y-4">
         <div>
-          <h3 class="text-2xl sm:text-3xl font-bold riso-title">กำหนดการรับสมัคร รอบโควตา ม.4</h3>
+          <h3 class="text-2xl sm:text-3xl font-bold riso-title">กำหนดการรับสมัคร รอบโควต้า ม.4</h3>
           <p class="text-sm text-inkBlue/80 mt-1">สำหรับนักเรียนชั้น ม.3 เดิม โรงเรียนชลบุรี “สุขบท”</p>
         </div>
         <div id="quotaScheduleContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -379,7 +379,7 @@
         </div>
         <div class="mt-3 p-3 rounded-xl bg-inkPink/10 border-2 border-inkPink text-xs sm:text-sm font-bold text-inkBlue flex items-start gap-2">
           <i class="fa-solid fa-circle-info text-inkPink mt-0.5 shrink-0"></i>
-          <p><span class="text-inkPink">หมายเหตุ:</span> แผนการเรียน ม.4 จะรับเพิ่มจากรอบโควตาแล้ว เช่น ห้องเรียนเตรียมนิติศาสตร์ - รัฐศาสตร์ รับ 40 คน จะเกิดจากผู้ที่ได้รับโควตาแล้วและรับเพิ่มให้ครบ 40 คน เป็นต้น</p>
+          <p><span class="text-inkPink">หมายเหตุ:</span> แผนการเรียน ม.4 จะรับเพิ่มจากรอบโควต้าแล้ว เช่น ห้องเรียนเตรียมนิติศาสตร์ - รัฐศาสตร์ รับ 40 คน จะเกิดจากผู้ที่ได้รับโควต้าแล้วและรับเพิ่มให้ครบ 40 คน เป็นต้น</p>
         </div>
       </section>
 
@@ -390,8 +390,8 @@
             <i class="fa-solid fa-coins"></i>
           </span>
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-inkBlue">ค่าใช้จ่ายสำหรับนักเรียน ม.4 (ต่อภาคเรียน)</h3>
-            <p class="text-xs text-inkBlue/75">แยกรายละเอียดค่าบำรุงการศึกษา ค่าสมาคมฯ และค่าใช้จ่ายอื่นๆ</p>
+            <h3 class="text-lg sm:text-xl font-bold text-inkBlue">ค่าใช้จ่ายสำหรับนักเรียน ม.4 (ภาคเรียนที่ 1/2570)</h3>
+            <p class="text-xs text-inkBlue/75">แยกค่าบำรุงการศึกษา (ชำระผ่านธนาคาร/QR) และค่าเสื้อผ้าอุปกรณ์ (ชำระวันมอบตัว)</p>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -399,70 +399,102 @@
             <thead class="bg-inkBlue text-paper">
               <tr>
                 <th class="p-2.5 text-left border-r border-paper/20">แผนการเรียน</th>
-                <th class="p-2.5 text-right border-r border-paper/20">ค่าบำรุงการศึกษา</th>
-                <th class="p-2.5 text-right border-r border-paper/20">ค่าสมาคมฯ</th>
-                <th class="p-2.5 text-right border-r border-paper/20">ค่าใช้จ่ายอื่นๆ</th>
-                <th class="p-2.5 text-right">รวมทั้งสิ้น</th>
+                <th class="p-2.5 text-right border-r border-paper/20">1.1 จัดการศึกษา</th>
+                <th class="p-2.5 text-right border-r border-paper/20">1.2 สนับสนุน ร.ร.</th>
+                <th class="p-2.5 text-right border-r border-paper/20">รวม (1.1+1.2)<br><span class="text-[10px] font-normal">โอน/ธนาคาร</span></th>
+                <th class="p-2.5 text-right">2. เสื้อผ้า/อุปกรณ์<br><span class="text-[10px] font-normal">เงินสดวันมอบตัว</span></th>
               </tr>
             </thead>
             <tbody class="font-mono font-bold text-inkBlue divide-y-2 divide-inkBlue/20">
               <tr>
-                <td class="p-2.5 font-sans text-inkPink">Gifted</td>
+                <td class="p-2.5 font-sans text-inkPink">Gifted (วิทยาศาสตร์-คณิตศาสตร์)</td>
                 <td class="p-2.5 text-right">8,500</td>
-                <td class="p-2.5 text-right">250</td>
-                <td class="p-2.5 text-right">1,505</td>
-                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">10,255 บ.</td>
+                <td class="p-2.5 text-right">2,025</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">10,525 บ.</td>
+                <td class="p-2.5 text-right">1,850 บ.</td>
               </tr>
               <tr>
-                <td class="p-2.5 font-sans text-inkPink">วิทยาศาสตร์พลังสิบ</td>
+                <td class="p-2.5 font-sans text-inkPink">โครงการวิทยาศาสตร์พลังสิบ</td>
                 <td class="p-2.5 text-right">4,500</td>
-                <td class="p-2.5 text-right">250</td>
-                <td class="p-2.5 text-right">1,505</td>
-                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">6,255 บ.</td>
+                <td class="p-2.5 text-right">2,025</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">6,525 บ.</td>
+                <td class="p-2.5 text-right">1,850 บ.</td>
               </tr>
               <tr>
-                <td class="p-2.5 font-sans text-inkPink">ทั่วไป</td>
+                <td class="p-2.5 font-sans text-inkPink">ห้องเรียนทั่วไป</td>
                 <td class="p-2.5 text-right">1,800</td>
-                <td class="p-2.5 text-right">250</td>
-                <td class="p-2.5 text-right">1,505</td>
-                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">3,555 บ.</td>
+                <td class="p-2.5 text-right">2,025</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">3,825 บ.</td>
+                <td class="p-2.5 text-right">1,850 บ.</td>
               </tr>
             </tbody>
           </table>
         </div>
         <details class="mt-3 bg-white/80 border-2 border-inkBlue rounded-xl p-3 text-xs text-inkBlue">
           <summary class="font-bold cursor-pointer text-inkPink select-none">
-            <i class="fa-solid fa-circle-info mr-1.5"></i>กดดูรายละเอียดข้อย่อยค่าบำรุงการศึกษา (ม.4)
+            <i class="fa-solid fa-circle-info mr-1.5"></i>กดดูรายละเอียดข้อย่อยและวิธีชำระเงิน (ม.4 ครบทุกรายการ)
           </summary>
-          <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-dashed border-inkBlue/30">
-            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
-              <div class="font-bold text-inkBlue mb-1">1. ห้องเรียนทั่วไป (1,800 บ.)</div>
-              <ul class="space-y-0.5 text-[11px]">
-                <li class="flex justify-between"><span>1.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>1.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>1.4 ค่าสาธารณูปโภค</span><span class="font-mono">300</span></li>
-              </ul>
+          <div class="mt-3 space-y-3 pt-2 border-t border-dashed border-inkBlue/30">
+            <div class="bg-inkBlue/5 border border-inkBlue/30 rounded-lg p-2.5 text-[11px]">
+              <div class="font-bold text-inkBlue mb-1"><i class="fa-solid fa-building-columns mr-1 text-inkPink"></i>ช่องทางชำระ 1. ค่าบำรุงการศึกษา (1.1 + 1.2)</div>
+              <p>ชำระก่อนวันมอบตัวผ่านเคาน์เตอร์ธนาคารกรุงไทย หรือ Mobile Application (สแกน QR Code / Barcode) แล้วนำเอกสารการชำระเงินหรือสลิปมายื่นในวันมอบตัว</p>
             </div>
-            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
-              <div class="font-bold text-inkBlue mb-1">2. วิทยาศาสตร์พลังสิบ (4,500 บ.)</div>
-              <ul class="space-y-0.5 text-[11px]">
-                <li class="flex justify-between"><span>2.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>2.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>2.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>2.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
-                <li class="flex justify-between"><span>2.5 ค่าโครงการ/กิจกรรมพัฒนาฯ</span><span class="font-mono">2,000</span></li>
-              </ul>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkBlue mb-1">1.1 ห้องเรียนทั่วไป (1,800 บ.)</div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>1.1.1 ค่าเรียนเสริมคอมพิวเตอร์ฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.3 ค่าจ้างครูชาวต่างชาติฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">300</span></li>
+                </ul>
+              </div>
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkBlue mb-1">1.1 วิทยาศาสตร์พลังสิบ (4,500 บ.)</div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>1.1.1 ค่าเรียนเสริมคอมพิวเตอร์ฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.3 ค่าจ้างครูชาวต่างชาติฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
+                  <li class="flex justify-between"><span>1.1.5 ค่าโครงการ/กิจกรรมพัฒนาฯ</span><span class="font-mono">2,000</span></li>
+                </ul>
+              </div>
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkBlue mb-1">1.1 Gifted (8,500 บ.)</div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>1.1.1 ค่าเรียนเสริมคอมพิวเตอร์ฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.3 ค่าจ้างครูชาวต่างชาติฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
+                  <li class="flex justify-between"><span>1.1.5 ค่าจัดการเรียนการสอน Gifted</span><span class="font-mono">6,000</span></li>
+                </ul>
+              </div>
             </div>
-            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
-              <div class="font-bold text-inkBlue mb-1">3. Gifted (8,500 บ.)</div>
-              <ul class="space-y-0.5 text-[11px]">
-                <li class="flex justify-between"><span>3.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>3.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>3.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>3.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
-                <li class="flex justify-between"><span>3.5 ค่าจัดการเรียนการสอน Gifted</span><span class="font-mono">6,000</span></li>
-              </ul>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkBlue mb-1">1.2 ค่าสนับสนุนค่าใช้จ่ายโรงเรียนฯ (2,025 บ.)</div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>1.2.1 ค่าประกันอุบัติเหตุ (รายปี)</span><span class="font-mono">300</span></li>
+                  <li class="flex justify-between"><span>1.2.2 ค่าตรวจสุขภาพประจำปี</span><span class="font-mono">100</span></li>
+                  <li class="flex justify-between"><span>1.2.3 ค่าเปิดบัญชีธนาคารโรงเรียน (แรกเข้า)</span><span class="font-mono">100</span></li>
+                  <li class="flex justify-between"><span>1.2.4 ค่าบัตรนักเรียน</span><span class="font-mono">275</span></li>
+                  <li class="flex justify-between"><span>1.2.5 ค่าเรียนปรับพื้นฐาน</span><span class="font-mono">1,000</span></li>
+                  <li class="flex justify-between"><span>1.2.6 ค่าสมัครสมาชิก/บำรุงสมาคมผู้ปกครองและครูฯ</span><span class="font-mono">250</span></li>
+                </ul>
+              </div>
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkPink mb-1">2. ค่าเสื้อผ้าและอุปกรณ์อื่นๆ (1,850 บ.) <span class="text-[10px] bg-inkPink/15 px-1.5 py-0.5 rounded">ชำระวันมอบตัว เงินสดเท่านั้น</span></div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>2.1 ค่ากระเป๋าเป้</span><span class="font-mono">260</span></li>
+                  <li class="flex justify-between"><span>2.2 ค่าเข็มกลัดเครื่องหมายมณฑป</span><span class="font-mono">50</span></li>
+                  <li class="flex justify-between"><span>2.3 ค่าเข็มขัดพร้อมหัวฯ (เฉพาะนักเรียนชาย)</span><span class="font-mono">200</span></li>
+                  <li class="flex justify-between"><span>2.4 สมุด (แพค: บาง 6 เล่ม หนา 2 เล่ม)</span><span class="font-mono">150</span></li>
+                  <li class="flex justify-between"><span>2.5 โบว์ติดผม (เฉพาะนักเรียนหญิง)</span><span class="font-mono">30</span></li>
+                  <li class="flex justify-between"><span>2.6 ค่าชุดพละ</span><span class="font-mono">490</span></li>
+                  <li class="flex justify-between"><span>2.7 สายคล้องบัตรนักเรียน</span><span class="font-mono">50</span></li>
+                  <li class="flex justify-between"><span>2.8 ค่าชุดนักเรียนพร้อมปักชื่อ (ตามความสมัครใจ)</span><span class="font-mono">620</span></li>
+                </ul>
+              </div>
             </div>
           </div>
         </details>
@@ -488,8 +520,8 @@
             <i class="fa-solid fa-coins"></i>
           </span>
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-inkBlue">ค่าใช้จ่ายสำหรับนักเรียน ม.1 (ต่อภาคเรียน)</h3>
-            <p class="text-xs text-inkBlue/75">แยกรายละเอียดค่าบำรุงการศึกษา ค่าสมาคมฯ และค่าใช้จ่ายอื่นๆ</p>
+            <h3 class="text-lg sm:text-xl font-bold text-inkBlue">ค่าใช้จ่ายสำหรับนักเรียน ม.1 (ภาคเรียนที่ 1/2570)</h3>
+            <p class="text-xs text-inkBlue/75">แยกค่าบำรุงการศึกษา (ชำระผ่านธนาคาร/QR) และค่าเสื้อผ้าอุปกรณ์ (ชำระวันมอบตัว)</p>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -497,70 +529,121 @@
             <thead class="bg-inkBlue text-paper">
               <tr>
                 <th class="p-2.5 text-left border-r border-paper/20">แผนการเรียน</th>
-                <th class="p-2.5 text-right border-r border-paper/20">ค่าบำรุงการศึกษา</th>
-                <th class="p-2.5 text-right border-r border-paper/20">ค่าสมาคมฯ</th>
-                <th class="p-2.5 text-right border-r border-paper/20">ค่าใช้จ่ายอื่นๆ</th>
-                <th class="p-2.5 text-right">รวมทั้งสิ้น</th>
+                <th class="p-2.5 text-right border-r border-paper/20">1.1 จัดการศึกษา</th>
+                <th class="p-2.5 text-right border-r border-paper/20">1.2 สนับสนุน ร.ร.</th>
+                <th class="p-2.5 text-right border-r border-paper/20">รวม (1.1+1.2)<br><span class="text-[10px] font-normal">โอน/ธนาคาร</span></th>
+                <th class="p-2.5 text-right">2. เสื้อผ้า/อุปกรณ์<br><span class="text-[10px] font-normal">เฉพาะโอนวันมอบตัว</span></th>
               </tr>
             </thead>
             <tbody class="font-mono font-bold text-inkBlue divide-y-2 divide-inkBlue/20">
               <tr>
-                <td class="p-2.5 font-sans text-inkPink">Gifted</td>
+                <td class="p-2.5 font-sans text-inkPink">Gifted (วิทยาศาสตร์-คณิตศาสตร์)</td>
                 <td class="p-2.5 text-right">8,500</td>
-                <td class="p-2.5 text-right">250</td>
-                <td class="p-2.5 text-right">1,505</td>
-                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">10,255 บ.</td>
+                <td class="p-2.5 text-right">2,030</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">10,530 บ.</td>
+                <td class="p-2.5 text-right">2,510 บ.</td>
               </tr>
               <tr>
                 <td class="p-2.5 font-sans text-inkPink">EIS (English Integrated Study)</td>
                 <td class="p-2.5 text-right">4,500</td>
-                <td class="p-2.5 text-right">250</td>
-                <td class="p-2.5 text-right">1,505</td>
-                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">6,255 บ.</td>
+                <td class="p-2.5 text-right">2,030</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">6,530 บ.</td>
+                <td class="p-2.5 text-right">2,510 บ.</td>
               </tr>
               <tr>
-                <td class="p-2.5 font-sans text-inkPink">ทั่วไป</td>
+                <td class="p-2.5 font-sans text-inkPink">โครงการวิทยาศาสตร์พลังสิบ</td>
+                <td class="p-2.5 text-right">4,500</td>
+                <td class="p-2.5 text-right">2,030</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">6,530 บ.</td>
+                <td class="p-2.5 text-right">2,510 บ.</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-sans text-inkPink">ห้องเรียนทั่วไป</td>
                 <td class="p-2.5 text-right">1,800</td>
-                <td class="p-2.5 text-right">250</td>
-                <td class="p-2.5 text-right">1,505</td>
-                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">3,555 บ.</td>
+                <td class="p-2.5 text-right">2,030</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">3,830 บ.</td>
+                <td class="p-2.5 text-right">2,510 บ.</td>
               </tr>
             </tbody>
           </table>
         </div>
         <details class="mt-3 bg-white/80 border-2 border-inkBlue rounded-xl p-3 text-xs text-inkBlue">
           <summary class="font-bold cursor-pointer text-inkPink select-none">
-            <i class="fa-solid fa-circle-info mr-1.5"></i>กดดูรายละเอียดข้อย่อยค่าบำรุงการศึกษา (ม.1)
+            <i class="fa-solid fa-circle-info mr-1.5"></i>กดดูรายละเอียดข้อย่อยและวิธีชำระเงิน (ม.1 ครบทุกรายการ)
           </summary>
-          <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-dashed border-inkBlue/30">
-            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
-              <div class="font-bold text-inkBlue mb-1">1. ห้องเรียนทั่วไป (1,800 บ.)</div>
-              <ul class="space-y-0.5 text-[11px]">
-                <li class="flex justify-between"><span>1.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>1.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>1.4 ค่าสาธารณูปโภค</span><span class="font-mono">300</span></li>
-              </ul>
+          <div class="mt-3 space-y-3 pt-2 border-t border-dashed border-inkBlue/30">
+            <div class="bg-inkBlue/5 border border-inkBlue/30 rounded-lg p-2.5 text-[11px]">
+              <div class="font-bold text-inkBlue mb-1"><i class="fa-solid fa-building-columns mr-1 text-inkPink"></i>ช่องทางชำระ 1. ค่าบำรุงการศึกษา (1.1 + 1.2)</div>
+              <p>ชำระก่อนวันมอบตัวผ่านเคาน์เตอร์ธนาคารกรุงไทย หรือ Mobile Application (สแกน QR Code / Barcode) แล้วนำเอกสารการชำระเงินหรือสลิปมายื่นในวันมอบตัว</p>
             </div>
-            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
-              <div class="font-bold text-inkBlue mb-1">2. ห้องเรียน EIS (4,500 บ.)</div>
-              <ul class="space-y-0.5 text-[11px]">
-                <li class="flex justify-between"><span>2.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>2.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>2.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>2.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
-                <li class="flex justify-between"><span>2.5 ค่าโครงการ/กิจกรรมพัฒนาฯ</span><span class="font-mono">2,000</span></li>
-              </ul>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkBlue mb-1">1.1 ทั่วไป (1,800 บ.)</div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>1.1.1 ค่าเรียนเสริมคอมพิวเตอร์ฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.3 ค่าจ้างครูชาวต่างชาติฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">300</span></li>
+                </ul>
+              </div>
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkBlue mb-1">1.1 EIS (4,500 บ.)</div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>1.1.1 ค่าเรียนเสริมคอมพิวเตอร์ฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.3 ค่าจ้างครูชาวต่างชาติฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
+                  <li class="flex justify-between"><span>1.1.5 ค่าโครงการ/กิจกรรมพัฒนาฯ</span><span class="font-mono">2,000</span></li>
+                </ul>
+              </div>
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkBlue mb-1">1.1 พลังสิบ (4,500 บ.)</div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>1.1.1 ค่าเรียนเสริมคอมพิวเตอร์ฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.3 ค่าจ้างครูชาวต่างชาติฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
+                  <li class="flex justify-between"><span>1.1.5 ค่าโครงการ/กิจกรรมพัฒนาฯ</span><span class="font-mono">2,000</span></li>
+                </ul>
+              </div>
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkBlue mb-1">1.1 Gifted (8,500 บ.)</div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>1.1.1 ค่าเรียนเสริมคอมพิวเตอร์ฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.3 ค่าจ้างครูชาวต่างชาติฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
+                  <li class="flex justify-between"><span>1.1.5 ค่าจัดการเรียนการสอน Gifted</span><span class="font-mono">6,000</span></li>
+                </ul>
+              </div>
             </div>
-            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
-              <div class="font-bold text-inkBlue mb-1">3. Gifted (8,500 บ.)</div>
-              <ul class="space-y-0.5 text-[11px]">
-                <li class="flex justify-between"><span>3.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>3.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>3.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>3.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
-                <li class="flex justify-between"><span>3.5 ค่าจัดการเรียนการสอน Gifted</span><span class="font-mono">6,000</span></li>
-              </ul>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkBlue mb-1">1.2 ค่าสนับสนุนค่าใช้จ่ายโรงเรียนฯ (2,030 บ.)</div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>1.2.1 ค่าประกันอุบัติเหตุ (รายปี)</span><span class="font-mono">300</span></li>
+                  <li class="flex justify-between"><span>1.2.2 ค่าตรวจสุขภาพประจำปี</span><span class="font-mono">100</span></li>
+                  <li class="flex justify-between"><span>1.2.3 ค่าเปิดบัญชีธนาคารโรงเรียน (แรกเข้า)</span><span class="font-mono">100</span></li>
+                  <li class="flex justify-between"><span>1.2.4 ค่าบัตรนักเรียน</span><span class="font-mono">275</span></li>
+                  <li class="flex justify-between"><span>1.2.5 ค่าเรียนปรับพื้นฐาน</span><span class="font-mono">1,000</span></li>
+                  <li class="flex justify-between"><span>1.2.6 ค่าสมัครสมาชิก/บำรุงสมาคมผู้ปกครองและครูฯ</span><span class="font-mono">250</span></li>
+                  <li class="flex justify-between"><span>1.2.7 ค่าบำรุงลูกเสือ/ยุวกาชาด (รายปี)</span><span class="font-mono">5</span></li>
+                </ul>
+              </div>
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkPink mb-1">2. ค่าเสื้อผ้าและอุปกรณ์อื่นๆ (2,510 บ.) <span class="text-[10px] bg-inkPink/15 px-1.5 py-0.5 rounded">ชำระวันมอบตัว เฉพาะโอนเท่านั้น</span></div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>2.1 ค่ากระเป๋าเป้</span><span class="font-mono">260</span></li>
+                  <li class="flex justify-between"><span>2.2 ค่าเข็มกลัดเครื่องหมายมณฑป</span><span class="font-mono">50</span></li>
+                  <li class="flex justify-between"><span>2.3 ค่าเข็มขัดพร้อมหัวฯ (เฉพาะนักเรียนชาย)</span><span class="font-mono">200</span></li>
+                  <li class="flex justify-between"><span>2.4 สมุด (แพค: บาง 6 เล่ม หนา 2 เล่ม)</span><span class="font-mono">150</span></li>
+                  <li class="flex justify-between"><span>2.5 โบว์ติดผม (เฉพาะนักเรียนหญิง)</span><span class="font-mono">30</span></li>
+                  <li class="flex justify-between"><span>2.6 ค่าชุดพละ</span><span class="font-mono">490</span></li>
+                  <li class="flex justify-between"><span>2.7 สายคล้องบัตรนักเรียน</span><span class="font-mono">50</span></li>
+                  <li class="flex justify-between"><span>2.8 ค่าชุดนักเรียนพร้อมปักชื่อ (ตามความสมัครใจ)</span><span class="font-mono">620</span></li>
+                  <li class="flex justify-between"><span>2.9 ค่าชุดลูกเสือ/ยุวกาชาด (ตามความสมัครใจ)</span><span class="font-mono">660</span></li>
+                </ul>
+              </div>
             </div>
           </div>
         </details>
@@ -606,7 +689,7 @@
         </div>
         <div class="mt-3 p-3 rounded-xl bg-inkPink/10 border-2 border-inkPink text-xs sm:text-sm font-bold text-inkBlue flex items-start gap-2">
           <i class="fa-solid fa-circle-info text-inkPink mt-0.5 shrink-0"></i>
-          <p><span class="text-inkPink">หมายเหตุ:</span> แผนการเรียน ม.4 จะรับเพิ่มจากรอบโควตาแล้ว เช่น ห้องเรียนเตรียมนิติศาสตร์ - รัฐศาสตร์ รับ 40 คน จะเกิดจากผู้ที่ได้รับโควตาแล้วและรับเพิ่มให้ครบ 40 คน เป็นต้น</p>
+          <p><span class="text-inkPink">หมายเหตุ:</span> แผนการเรียน ม.4 จะรับเพิ่มจากรอบโควต้าแล้ว เช่น ห้องเรียนเตรียมนิติศาสตร์ - รัฐศาสตร์ รับ 40 คน จะเกิดจากผู้ที่ได้รับโควต้าแล้วและรับเพิ่มให้ครบ 40 คน เป็นต้น</p>
         </div>
       </section>
 
@@ -617,8 +700,8 @@
             <i class="fa-solid fa-coins"></i>
           </span>
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-inkBlue">ค่าใช้จ่ายสำหรับนักเรียน ม.4 (ต่อภาคเรียน)</h3>
-            <p class="text-xs text-inkBlue/75">แยกรายละเอียดค่าบำรุงการศึกษา ค่าสมาคมฯ และค่าใช้จ่ายอื่นๆ</p>
+            <h3 class="text-lg sm:text-xl font-bold text-inkBlue">ค่าใช้จ่ายสำหรับนักเรียน ม.4 (ภาคเรียนที่ 1/2570)</h3>
+            <p class="text-xs text-inkBlue/75">แยกค่าบำรุงการศึกษา (ชำระผ่านธนาคาร/QR) และค่าเสื้อผ้าอุปกรณ์ (ชำระวันมอบตัว)</p>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -626,70 +709,102 @@
             <thead class="bg-inkBlue text-paper">
               <tr>
                 <th class="p-2.5 text-left border-r border-paper/20">แผนการเรียน</th>
-                <th class="p-2.5 text-right border-r border-paper/20">ค่าบำรุงการศึกษา</th>
-                <th class="p-2.5 text-right border-r border-paper/20">ค่าสมาคมฯ</th>
-                <th class="p-2.5 text-right border-r border-paper/20">ค่าใช้จ่ายอื่นๆ</th>
-                <th class="p-2.5 text-right">รวมทั้งสิ้น</th>
+                <th class="p-2.5 text-right border-r border-paper/20">1.1 จัดการศึกษา</th>
+                <th class="p-2.5 text-right border-r border-paper/20">1.2 สนับสนุน ร.ร.</th>
+                <th class="p-2.5 text-right border-r border-paper/20">รวม (1.1+1.2)<br><span class="text-[10px] font-normal">โอน/ธนาคาร</span></th>
+                <th class="p-2.5 text-right">2. เสื้อผ้า/อุปกรณ์<br><span class="text-[10px] font-normal">เงินสดวันมอบตัว</span></th>
               </tr>
             </thead>
             <tbody class="font-mono font-bold text-inkBlue divide-y-2 divide-inkBlue/20">
               <tr>
-                <td class="p-2.5 font-sans text-inkPink">Gifted</td>
+                <td class="p-2.5 font-sans text-inkPink">Gifted (วิทยาศาสตร์-คณิตศาสตร์)</td>
                 <td class="p-2.5 text-right">8,500</td>
-                <td class="p-2.5 text-right">250</td>
-                <td class="p-2.5 text-right">1,505</td>
-                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">10,255 บ.</td>
+                <td class="p-2.5 text-right">2,025</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">10,525 บ.</td>
+                <td class="p-2.5 text-right">1,850 บ.</td>
               </tr>
               <tr>
-                <td class="p-2.5 font-sans text-inkPink">วิทยาศาสตร์พลังสิบ</td>
+                <td class="p-2.5 font-sans text-inkPink">โครงการวิทยาศาสตร์พลังสิบ</td>
                 <td class="p-2.5 text-right">4,500</td>
-                <td class="p-2.5 text-right">250</td>
-                <td class="p-2.5 text-right">1,505</td>
-                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">6,255 บ.</td>
+                <td class="p-2.5 text-right">2,025</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">6,525 บ.</td>
+                <td class="p-2.5 text-right">1,850 บ.</td>
               </tr>
               <tr>
-                <td class="p-2.5 font-sans text-inkPink">ทั่วไป</td>
+                <td class="p-2.5 font-sans text-inkPink">ห้องเรียนทั่วไป</td>
                 <td class="p-2.5 text-right">1,800</td>
-                <td class="p-2.5 text-right">250</td>
-                <td class="p-2.5 text-right">1,505</td>
-                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">3,555 บ.</td>
+                <td class="p-2.5 text-right">2,025</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">3,825 บ.</td>
+                <td class="p-2.5 text-right">1,850 บ.</td>
               </tr>
             </tbody>
           </table>
         </div>
         <details class="mt-3 bg-white/80 border-2 border-inkBlue rounded-xl p-3 text-xs text-inkBlue">
           <summary class="font-bold cursor-pointer text-inkPink select-none">
-            <i class="fa-solid fa-circle-info mr-1.5"></i>กดดูรายละเอียดข้อย่อยค่าบำรุงการศึกษา (ม.4)
+            <i class="fa-solid fa-circle-info mr-1.5"></i>กดดูรายละเอียดข้อย่อยและวิธีชำระเงิน (ม.4 ครบทุกรายการ)
           </summary>
-          <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-dashed border-inkBlue/30">
-            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
-              <div class="font-bold text-inkBlue mb-1">1. ห้องเรียนทั่วไป (1,800 บ.)</div>
-              <ul class="space-y-0.5 text-[11px]">
-                <li class="flex justify-between"><span>1.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>1.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>1.4 ค่าสาธารณูปโภค</span><span class="font-mono">300</span></li>
-              </ul>
+          <div class="mt-3 space-y-3 pt-2 border-t border-dashed border-inkBlue/30">
+            <div class="bg-inkBlue/5 border border-inkBlue/30 rounded-lg p-2.5 text-[11px]">
+              <div class="font-bold text-inkBlue mb-1"><i class="fa-solid fa-building-columns mr-1 text-inkPink"></i>ช่องทางชำระ 1. ค่าบำรุงการศึกษา (1.1 + 1.2)</div>
+              <p>ชำระก่อนวันมอบตัวผ่านเคาน์เตอร์ธนาคารกรุงไทย หรือ Mobile Application (สแกน QR Code / Barcode) แล้วนำเอกสารการชำระเงินหรือสลิปมายื่นในวันมอบตัว</p>
             </div>
-            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
-              <div class="font-bold text-inkBlue mb-1">2. วิทยาศาสตร์พลังสิบ (4,500 บ.)</div>
-              <ul class="space-y-0.5 text-[11px]">
-                <li class="flex justify-between"><span>2.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>2.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>2.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>2.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
-                <li class="flex justify-between"><span>2.5 ค่าโครงการ/กิจกรรมพัฒนาฯ</span><span class="font-mono">2,000</span></li>
-              </ul>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkBlue mb-1">1.1 ห้องเรียนทั่วไป (1,800 บ.)</div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>1.1.1 ค่าเรียนเสริมคอมพิวเตอร์ฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.3 ค่าจ้างครูชาวต่างชาติฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">300</span></li>
+                </ul>
+              </div>
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkBlue mb-1">1.1 วิทยาศาสตร์พลังสิบ (4,500 บ.)</div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>1.1.1 ค่าเรียนเสริมคอมพิวเตอร์ฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.3 ค่าจ้างครูชาวต่างชาติฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
+                  <li class="flex justify-between"><span>1.1.5 ค่าโครงการ/กิจกรรมพัฒนาฯ</span><span class="font-mono">2,000</span></li>
+                </ul>
+              </div>
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkBlue mb-1">1.1 Gifted (8,500 บ.)</div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>1.1.1 ค่าเรียนเสริมคอมพิวเตอร์ฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.3 ค่าจ้างครูชาวต่างชาติฯ</span><span class="font-mono">500</span></li>
+                  <li class="flex justify-between"><span>1.1.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
+                  <li class="flex justify-between"><span>1.1.5 ค่าจัดการเรียนการสอน Gifted</span><span class="font-mono">6,000</span></li>
+                </ul>
+              </div>
             </div>
-            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
-              <div class="font-bold text-inkBlue mb-1">3. Gifted (8,500 บ.)</div>
-              <ul class="space-y-0.5 text-[11px]">
-                <li class="flex justify-between"><span>3.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>3.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>3.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
-                <li class="flex justify-between"><span>3.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
-                <li class="flex justify-between"><span>3.5 ค่าจัดการเรียนการสอน Gifted</span><span class="font-mono">6,000</span></li>
-              </ul>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkBlue mb-1">1.2 ค่าสนับสนุนค่าใช้จ่ายโรงเรียนฯ (2,025 บ.)</div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>1.2.1 ค่าประกันอุบัติเหตุ (รายปี)</span><span class="font-mono">300</span></li>
+                  <li class="flex justify-between"><span>1.2.2 ค่าตรวจสุขภาพประจำปี</span><span class="font-mono">100</span></li>
+                  <li class="flex justify-between"><span>1.2.3 ค่าเปิดบัญชีธนาคารโรงเรียน (แรกเข้า)</span><span class="font-mono">100</span></li>
+                  <li class="flex justify-between"><span>1.2.4 ค่าบัตรนักเรียน</span><span class="font-mono">275</span></li>
+                  <li class="flex justify-between"><span>1.2.5 ค่าเรียนปรับพื้นฐาน</span><span class="font-mono">1,000</span></li>
+                  <li class="flex justify-between"><span>1.2.6 ค่าสมัครสมาชิก/บำรุงสมาคมผู้ปกครองและครูฯ</span><span class="font-mono">250</span></li>
+                </ul>
+              </div>
+              <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+                <div class="font-bold text-inkPink mb-1">2. ค่าเสื้อผ้าและอุปกรณ์อื่นๆ (1,850 บ.) <span class="text-[10px] bg-inkPink/15 px-1.5 py-0.5 rounded">ชำระวันมอบตัว เงินสดเท่านั้น</span></div>
+                <ul class="space-y-0.5 text-[11px]">
+                  <li class="flex justify-between"><span>2.1 ค่ากระเป๋าเป้</span><span class="font-mono">260</span></li>
+                  <li class="flex justify-between"><span>2.2 ค่าเข็มกลัดเครื่องหมายมณฑป</span><span class="font-mono">50</span></li>
+                  <li class="flex justify-between"><span>2.3 ค่าเข็มขัดพร้อมหัวฯ (เฉพาะนักเรียนชาย)</span><span class="font-mono">200</span></li>
+                  <li class="flex justify-between"><span>2.4 สมุด (แพค: บาง 6 เล่ม หนา 2 เล่ม)</span><span class="font-mono">150</span></li>
+                  <li class="flex justify-between"><span>2.5 โบว์ติดผม (เฉพาะนักเรียนหญิง)</span><span class="font-mono">30</span></li>
+                  <li class="flex justify-between"><span>2.6 ค่าชุดพละ</span><span class="font-mono">490</span></li>
+                  <li class="flex justify-between"><span>2.7 สายคล้องบัตรนักเรียน</span><span class="font-mono">50</span></li>
+                  <li class="flex justify-between"><span>2.8 ค่าชุดนักเรียนพร้อมปักชื่อ (ตามความสมัครใจ)</span><span class="font-mono">620</span></li>
+                </ul>
+              </div>
             </div>
           </div>
         </details>
@@ -783,6 +898,28 @@
         </div>
       </div>
     </section>
+
+    <!-- Q&A (FAQ) Section -->
+    <section id="faq-section" class="riso-card-blue rounded-2xl p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-dashed border-inkBlue/30 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 shrink-0 rounded-xl bg-inkBlue border-2 border-inkBlue text-paper flex items-center justify-center text-lg shadow-[3px_3px_0_#FF2E93]">
+            <i class="fa-solid fa-circle-question"></i>
+          </span>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-inkBlue">Q&amp;A คำถามที่พบบ่อย</h3>
+            <p class="text-xs sm:text-sm text-inkBlue/80">รวมคำถามและคำตอบสำคัญเกี่ยวกับการรับสมัครนักเรียน ปีการศึกษา 2570</p>
+          </div>
+        </div>
+        <button onclick="openAddFaqShortcut()" class="shrink-0 riso-btn-pink px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5" title="เพิ่มคำถาม-ตอบใหม่">
+          <i class="fa-solid fa-plus"></i>
+          <span>เพิ่ม Q&amp;A</span>
+        </button>
+      </div>
+      <div id="faqContainer" class="space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
   </main>
 
   <!-- Main Content: Admin Dashboard View -->
@@ -814,6 +951,9 @@
       </button>
       <button onclick="switchAdminTab('videos')" id="adminTabVideos" class="riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold">
         <i class="fa-solid fa-circle-play mr-1"></i> จัดการวิดีโอ
+      </button>
+      <button onclick="switchAdminTab('faqs')" id="adminTabFaqs" class="riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold">
+        <i class="fa-solid fa-circle-question mr-1"></i> จัดการ Q&amp;A
       </button>
     </div>
 
@@ -1042,6 +1182,31 @@
       </form>
       <div id="adminVideoList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </div>
+
+    <!-- Admin Panel 6: Q&A (FAQs) -->
+    <div id="adminFaqsPanel" class="hidden space-y-6">
+      <form id="faqForm" onsubmit="handleSaveFaq(event)" class="riso-card rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-bold text-inkBlue" id="faqFormTitle">เพิ่มคำถาม-คำตอบใหม่ (Q&amp;A)</h3>
+        <input type="hidden" id="faqId" />
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold mb-1">คำถาม (Q)</label>
+            <input type="text" id="faqQuestion" placeholder="เช่น สมัครออนไลน์ได้ที่ไหน และต้องชำระเงินเมื่อไหร่?" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">คำตอบ (A)</label>
+            <textarea id="faqAnswer" rows="3" placeholder="กรอกคำตอบอย่างละเอียด..." required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm"></textarea>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="riso-btn-pink px-5 py-2.5 rounded-xl text-sm font-bold">
+            <i class="fa-solid fa-save mr-1"></i> บันทึก Q&amp;A
+          </button>
+          <button type="button" onclick="clearFaqForm()" class="riso-btn-paper px-4 py-2.5 rounded-xl text-sm font-bold">ยกเลิก</button>
+        </div>
+      </form>
+      <div id="adminFaqList" class="grid grid-cols-1 gap-4"></div>
+    </div>
   </section>
 
   <!-- Pop-up Announcement Carousel Modal -->
@@ -1093,6 +1258,30 @@
     <span id="toastMsg">บันทึกสำเร็จ</span>
   </div>
 
+  <!-- PDF Preview Modal (ดูระเบียบการได้ทั้งบนมือถือและคอมพิวเตอร์) -->
+  <div id="pdfPreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-inkBlue/75 backdrop-blur-sm">
+    <div class="animate-pop relative w-full max-w-4xl h-[88vh] riso-card rounded-2xl overflow-hidden bg-paper flex flex-col">
+      <div class="bg-inkBlue text-paper px-4 py-3 flex items-center justify-between gap-3 border-b-3 border-inkBlue shrink-0">
+        <div class="flex items-center gap-2 font-bold text-xs sm:text-sm truncate">
+          <i class="fa-solid fa-file-pdf text-inkPink"></i>
+          <span id="pdfPreviewTitle" class="truncate">ระเบียบการรับสมัคร</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="pdfDownloadLink" href="#" target="_blank" rel="noopener noreferrer" download class="bg-inkPink text-paper border-2 border-paper px-3 py-1 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-90">
+            <i class="fa-solid fa-download"></i>
+            <span class="hidden sm:inline">ดาวน์โหลด / เปิดเต็มจอ</span>
+          </a>
+          <button onclick="closePdfPreview()" class="w-8 h-8 rounded-lg bg-paper text-inkBlue border-2 border-paper flex items-center justify-center hover:bg-inkPink hover:text-paper transition-colors" aria-label="ปิดหน้าต่าง">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 bg-white relative">
+        <iframe id="pdfPreviewFrame" src="" class="w-full h-full border-0" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </div>
+
   <!-- Admin Password Modal -->
   <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-inkBlue/65 backdrop-blur-sm">
     <div class="animate-pop relative w-full max-w-sm riso-card rounded-2xl overflow-hidden bg-paper">
@@ -1131,7 +1320,7 @@
       โรงเรียนชลบุรี “สุขบท” • สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาชลบุรี ระยอง
     </p>
     <p class="text-[11px] text-inkBlue/70 mt-1">
-      ต้นแบบเว็บไซต์สไตล์ Risograph / Indie Zine UI — ปีการศึกษา 2570
+      งานรับนักเรียน | กลุ่มบริหารวิชาการ | โรงเรียนชลบุรี "สุขบท" ปีการศึกษา 2570 | สพม.ชบ รย
     </p>
   </footer>
 
@@ -1236,8 +1425,24 @@
       {
         id: 'r1',
         level: 'ม.1',
-        title: 'ระเบียบการรับสมัคร ระดับชั้น ม.1',
-        desc: 'ห้องเรียนพิเศษ (Gifted) / ความสามารถพิเศษ / ทั่วไป & EIS',
+        title: 'ระเบียบการรับสมัคร ระดับชั้น ม.1 (ห้องเรียนทั่วไป & EIS)',
+        desc: 'ความสามารถพิเศษ / ห้องเรียนทั่วไป & EIS',
+        url: '',
+        status: 'กำลังจัดทำ'
+      },
+      {
+        id: 'r_m1_gifted',
+        level: 'ม.1',
+        title: 'ระเบียบการรับสมัคร ม.1 ห้องเรียนพิเศษ (Gifted)',
+        desc: 'วิทยาศาสตร์-คณิตศาสตร์ (Gifted) • รับสมัคร 18 – 22 ก.พ. 2570',
+        url: '',
+        status: 'กำลังจัดทำ'
+      },
+      {
+        id: 'r_m4_gifted',
+        level: 'ม.4',
+        title: 'ระเบียบการรับสมัคร ม.4 ห้องเรียนพิเศษ (Gifted)',
+        desc: 'วิทยาศาสตร์-คณิตศาสตร์ (Gifted) • รับสมัคร 18 – 22 ก.พ. 2570',
         url: '',
         status: 'กำลังจัดทำ'
       },
@@ -1253,12 +1458,26 @@
 
     const DEFAULT_VIDEOS = [];
 
+    const DEFAULT_FAQS = [
+      {
+        id: 'f1',
+        question: 'สมัครออนไลน์ได้ที่เว็บไซต์ไหน?',
+        answer: 'สามารถยื่นใบสมัครออนไลน์ได้ที่ skb70.nextschool.io หรือกดปุ่ม "สมัครออนไลน์ที่นี่" ด้านบนของหน้าเว็บได้เลยครับ'
+      },
+      {
+        id: 'f2',
+        question: 'ค่าบำรุงการศึกษาและค่าเสื้อผ้าอุปกรณ์ ชำระคนละช่องทางใช่ไหม?',
+        answer: 'ใช่ครับ 1. ค่าบำรุงการศึกษา (1.1 + 1.2) ชำระก่อนวันมอบตัวผ่านเคาน์เตอร์ธนาคารกรุงไทย หรือ Mobile App (สแกน QR Code / Barcode) ส่วน 2. ค่าเสื้อผ้าและอุปกรณ์อื่นๆ ชำระในวันมอบตัว (ม.1 เฉพาะโอน / ม.4 เฉพาะเงินสด)'
+      }
+    ];
+
     // --- State Management ---
     let schedules = JSON.parse(localStorage.getItem('sukhabot_schedules')) || DEFAULT_SCHEDULES;
     let newsList = JSON.parse(localStorage.getItem('sukhabot_news')) || DEFAULT_NEWS;
     let regulations = JSON.parse(localStorage.getItem('sukhabot_regulations')) || DEFAULT_REGULATIONS;
     let checklistItems = JSON.parse(localStorage.getItem('sukhabot_checklist_items')) || DEFAULT_CHECKLIST;
     let videos = JSON.parse(localStorage.getItem('sukhabot_videos')) || DEFAULT_VIDEOS;
+    let faqs = JSON.parse(localStorage.getItem('sukhabot_faqs')) || DEFAULT_FAQS;
     let checkedItems = JSON.parse(localStorage.getItem('sukhabot_checks')) || {};
     let isAdminView = false;
     let currentFilter = 'ALL';
@@ -1271,6 +1490,7 @@
       localStorage.setItem('sukhabot_regulations', JSON.stringify(regulations));
       localStorage.setItem('sukhabot_checklist_items', JSON.stringify(checklistItems));
       localStorage.setItem('sukhabot_videos', JSON.stringify(videos));
+      localStorage.setItem('sukhabot_faqs', JSON.stringify(faqs));
 
       if (!GOOGLE_SHEET_API_URL || !syncSheetName) return;
       const map = {
@@ -1278,7 +1498,8 @@
         news: newsList,
         regulations,
         checklist: checklistItems,
-        videos
+        videos,
+        faqs
       };
       if (!map[syncSheetName]) return;
       fetch(GOOGLE_SHEET_API_URL, {
@@ -1473,11 +1694,13 @@
           if (json.data.regulations && json.data.regulations.length) regulations = json.data.regulations;
           if (json.data.checklist && json.data.checklist.length) checklistItems = json.data.checklist;
           if (json.data.videos && json.data.videos.length) videos = json.data.videos;
+          if (json.data.faqs && json.data.faqs.length) faqs = json.data.faqs;
           persistData();
           renderSchedules();
           renderRegulations();
           renderChecklist();
           renderVideos();
+          renderFaqs();
           renderSlides();
         }
       } catch (err) {
@@ -1620,6 +1843,38 @@
     }
 
     // --- Render Public Regulations ---
+    function getPdfEmbedUrl(url) {
+      if (!url) return '';
+      const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([a-zA-Z0-9_-]+)/);
+      if (driveMatch) {
+        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      }
+      return url;
+    }
+
+    function openPdfPreview(title, url) {
+      const modal = document.getElementById('pdfPreviewModal');
+      const frame = document.getElementById('pdfPreviewFrame');
+      const titleEl = document.getElementById('pdfPreviewTitle');
+      const dlLink = document.getElementById('pdfDownloadLink');
+      if (!modal || !frame) return;
+
+      titleEl.textContent = title;
+      dlLink.href = url;
+      frame.src = getPdfEmbedUrl(url);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePdfPreview() {
+      const modal = document.getElementById('pdfPreviewModal');
+      const frame = document.getElementById('pdfPreviewFrame');
+      if (!modal || !frame) return;
+      frame.src = '';
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     function renderRegulations() {
       const container = document.getElementById('regulationsContainer');
       const overallBadge = document.getElementById('regOverallBadge');
@@ -1642,8 +1897,10 @@
 
       container.innerHTML = regulations.map(item => {
         const isReady = item.status === 'พร้อมดาวน์โหลด' && item.url;
+        const safeTitle = item.title.replace(/'/g, "\\'");
+        const safeUrl = (item.url || '').replace(/'/g, "\\'");
         return `
-          <div class="bg-white/80 border-2 border-inkBlue rounded-xl p-4 flex items-center justify-between gap-3">
+          <div class="bg-white/80 border-2 border-inkBlue rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-1.5">
                 <span class="bg-inkBlue text-paper text-[10px] font-mono font-bold px-2 py-0.5 rounded">${item.level}</span>
@@ -1655,11 +1912,16 @@
               <p class="text-xs text-inkBlue/70 mt-0.5">${item.desc}</p>
             </div>
             ${isReady ? `
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 riso-btn-pink px-3.5 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5">
-                <i class="fa-solid fa-download"></i>ดาวน์โหลด
-              </a>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button onclick="openPdfPreview('${safeTitle}', '${safeUrl}')" class="riso-btn-blue px-3 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-eye"></i>ดูออนไลน์
+                </button>
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" download class="riso-btn-pink px-3 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-download"></i>ดาวน์โหลด
+                </a>
+              </div>
             ` : `
-              <button onclick="showToast('${item.title} กำลังอยู่ระหว่างจัดทำ จะเปิดให้ดาวน์โหลดเร็วๆ นี้')" class="shrink-0 riso-btn-paper px-3 py-2 rounded-lg text-xs font-bold opacity-80">
+              <button onclick="showToast('${safeTitle} กำลังอยู่ระหว่างจัดทำ จะเปิดให้ดาวน์โหลดเร็วๆ นี้')" class="shrink-0 riso-btn-paper px-3 py-2 rounded-lg text-xs font-bold opacity-80">
                 <i class="fa-solid fa-clock mr-1 text-inkPink"></i>เร็วๆ นี้
               </button>
             `}
@@ -1758,39 +2020,62 @@
       }).join('');
     }
 
+    // --- Render Public FAQs (Q&A) ---
+    function renderFaqs() {
+      const container = document.getElementById('faqContainer');
+      if (!container) return;
+      if (faqs.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 bg-white/70 border-2 border-dashed border-inkBlue/30 rounded-xl font-bold text-inkBlue/70">ยังไม่มีคำถามที่พบบ่อยในขณะนี้</div>`;
+        return;
+      }
+      container.innerHTML = faqs.map(item => `
+        <details class="group bg-white/90 border-2 border-inkBlue rounded-xl overflow-hidden shadow-[3px_3px_0_#1E3A8A]">
+          <summary class="p-4 font-bold text-sm sm:text-base text-inkBlue cursor-pointer select-none flex items-center justify-between gap-3 hover:bg-inkPink/10 transition-colors">
+            <span class="flex items-start gap-2.5">
+              <span class="shrink-0 bg-inkPink text-paper text-xs font-mono px-2 py-0.5 rounded border border-inkBlue mt-0.5">Q</span>
+              <span>${item.question}</span>
+            </span>
+            <i class="fa-solid fa-chevron-down text-inkPink text-xs transition-transform group-open:rotate-180 shrink-0"></i>
+          </summary>
+          <div class="px-4 pb-4 pt-2 border-t border-dashed border-inkBlue/25 text-xs sm:text-sm text-inkBlue/90 flex items-start gap-2.5 bg-paper/50">
+            <span class="shrink-0 bg-inkBlue text-paper text-xs font-mono px-2 py-0.5 rounded mt-0.5">A</span>
+            <p class="leading-relaxed whitespace-pre-line">${item.answer}</p>
+          </div>
+        </details>
+      `).join('');
+    }
+
     // --- Pop-up Announcement Carousel ---
     function renderSlides() {
       const track = document.getElementById('slideTrack');
       const dots = document.getElementById('slideDots');
-      document.getElementById('newsBadgeCount').textContent = newsList.length;
+      const badge = document.getElementById('newsBadgeCount');
+      if (badge) badge.textContent = newsList.length;
+      if (!track || !dots) return;
 
       if (newsList.length === 0) {
-        track.innerHTML = `<div class="w-full shrink-0 p-10 text-center font-bold">ยังไม่มีข่าวประกาศในขณะนี้</div>`;
+        track.innerHTML = `<div class="w-full shrink-0 p-8 text-center font-bold text-inkBlue">ยังไม่มีข่าวประกาศ</div>`;
         dots.innerHTML = '';
         return;
       }
 
       if (currentSlide >= newsList.length) currentSlide = 0;
 
-      track.innerHTML = newsList.map(item => `
+      track.innerHTML = newsList.map(n => `
         <div class="w-full shrink-0 flex flex-col">
-          ${item.image ? `
-            <div class="w-full h-48 sm:h-56 bg-inkBlue/10 border-b-3 border-inkBlue overflow-hidden">
-              <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/640x320/1E3A8A/F7F3E9?text=NEWS+UPDATE';" />
-            </div>
-          ` : ''}
-          <div class="p-5 sm:p-6 space-y-3 bg-paper">
+          ${n.image ? `<img src="${n.image}" alt="${n.title}" class="w-full h-48 sm:h-56 object-cover border-b-3 border-inkBlue bg-white" />` : ''}
+          <div class="p-5 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="bg-inkPink text-paper text-xs font-bold px-3 py-1 rounded-full border-2 border-inkBlue">${item.tag}</span>
-              <span class="text-xs font-mono font-bold text-inkBlue/70">${item.meta || ''}</span>
+              <span class="bg-inkPink text-paper text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-inkBlue">${n.tag || 'ประกาศ'}</span>
+              ${n.meta ? `<span class="text-[11px] font-mono text-inkBlue/70">${n.meta}</span>` : ''}
             </div>
-            <h3 class="text-xl sm:text-2xl font-bold text-inkBlue leading-snug">${item.title}</h3>
-            <p class="text-sm text-inkBlue/90 leading-relaxed">${item.desc}</p>
-            ${item.linkUrl && item.linkText ? `
+            <h4 class="text-lg font-bold text-inkBlue leading-snug">${n.title}</h4>
+            <p class="text-xs sm:text-sm text-inkBlue/85 leading-relaxed">${n.desc}</p>
+            ${n.linkUrl ? `
               <div class="pt-1">
-                <a href="${item.linkUrl}" ${item.linkUrl.startsWith('#') ? 'onclick="closeAnnouncementModal()"' : 'target="_blank" rel="noopener noreferrer"'} class="riso-btn-pink px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2">
-                  <span>${item.linkText}</span>
-                  <i class="fa-solid fa-arrow-right"></i>
+                <a href="${n.linkUrl}" ${n.linkUrl.startsWith('#') ? 'onclick="closeAnnouncementModal()"' : 'target="_blank" rel="noopener noreferrer"'} class="inline-flex items-center gap-1.5 riso-btn-pink px-4 py-2 rounded-xl text-xs font-bold">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <span>${n.linkText || 'ดูรายละเอียดเพิ่มเติม'}</span>
                 </a>
               </div>
             ` : ''}
@@ -1798,8 +2083,8 @@
         </div>
       `).join('');
 
-      dots.innerHTML = newsList.map((_, idx) => `
-        <button onclick="goToSlide(${idx})" class="h-3 rounded-full border-2 border-inkBlue transition-all ${idx === currentSlide ? 'w-7 bg-inkPink' : 'w-3 bg-paper'}" aria-label="สไลด์ที่ ${idx + 1}"></button>
+      dots.innerHTML = newsList.map((_, i) => `
+        <button onclick="goToSlide(${i})" class="h-2.5 rounded-full border-2 border-inkBlue transition-all ${i === currentSlide ? 'w-6 bg-inkPink' : 'w-2.5 bg-paper'}" aria-label="สไลด์ที่ ${i + 1}"></button>
       `).join('');
 
       updateSlidePosition();
@@ -1807,17 +2092,14 @@
 
     function updateSlidePosition() {
       const track = document.getElementById('slideTrack');
+      const dots = document.getElementById('slideDots');
+      if (!track) return;
       track.style.transform = `translateX(-${currentSlide * 100}%)`;
-      const dots = document.querySelectorAll('#slideDots button');
-      dots.forEach((dot, idx) => {
-        if (idx === currentSlide) {
-          dot.classList.add('w-7', 'bg-inkPink');
-          dot.classList.remove('w-3', 'bg-paper');
-        } else {
-          dot.classList.remove('w-7', 'bg-inkPink');
-          dot.classList.add('w-3', 'bg-paper');
-        }
-      });
+      if (dots) {
+        dots.querySelectorAll('button').forEach((btn, i) => {
+          btn.className = `h-2.5 rounded-full border-2 border-inkBlue transition-all ${i === currentSlide ? 'w-6 bg-inkPink' : 'w-2.5 bg-paper'}`;
+        });
+      }
     }
 
     function nextSlide() {
@@ -1832,135 +2114,44 @@
       updateSlidePosition();
     }
 
-    function goToSlide(idx) {
-      currentSlide = idx;
+    function goToSlide(index) {
+      currentSlide = index;
       updateSlidePosition();
     }
 
     function openAnnouncementModal() {
-      renderSlides();
       const modal = document.getElementById('announcementModal');
+      if (!modal) return;
+      renderSlides();
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
     function closeAnnouncementModal() {
-      const hideCheckbox = document.getElementById('hideTodayCheckbox');
-      if (hideCheckbox && hideCheckbox.checked) {
+      const modal = document.getElementById('announcementModal');
+      if (!modal) return;
+      const checkbox = document.getElementById('hideTodayCheckbox');
+      if (checkbox && checkbox.checked) {
         const todayStr = new Date().toISOString().split('T')[0];
         localStorage.setItem('sukhabot_hide_popup_date', todayStr);
       }
-      const modal = document.getElementById('announcementModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    // Touch swipe support for Pop-up Carousel
-    let touchStartX = 0;
-    const slideViewport = document.getElementById('slideViewport');
-    slideViewport.addEventListener('touchstart', e => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-    slideViewport.addEventListener('touchend', e => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (diff < -45) nextSlide();
-      if (diff > 45) prevSlide();
-    }, { passive: true });
-
-    // --- Admin View & CRUD ---
-    const ADMIN_PASSWORD = 'skb2570';
-
-    function openAdminLoginModal() {
-      const modal = document.getElementById('adminLoginModal');
-      const input = document.getElementById('adminPasswordInput');
-      const err = document.getElementById('adminLoginError');
-      input.value = '';
-      err.classList.add('hidden');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => input.focus(), 100);
-    }
-
-    function closeAdminLoginModal() {
-      const modal = document.getElementById('adminLoginModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function handleAdminLogin(e) {
-      e.preventDefault();
-      const input = document.getElementById('adminPasswordInput');
-      const err = document.getElementById('adminLoginError');
-      if (input.value === ADMIN_PASSWORD) {
-        closeAdminLoginModal();
-        enterAdminView(true);
-        showToast('เข้าสู่ระบบ Admin สำเร็จ');
-      } else {
-        err.classList.remove('hidden');
-        input.focus();
-        input.select();
-      }
-    }
-
-    function enterAdminView(showAdmin) {
-      isAdminView = showAdmin;
-      document.getElementById('publicView').classList.toggle('hidden', isAdminView);
-      document.getElementById('adminView').classList.toggle('hidden', !isAdminView);
-      document.getElementById('toggleAdminText').textContent = isAdminView ? 'กลับหน้าเว็บ' : 'โหมด Admin';
-      if (isAdminView) {
-        renderAdminNewsList();
-        renderAdminScheduleList();
-        renderAdminRegList();
-        renderAdminChecklistList();
-        renderAdminVideoList();
-      } else {
-        renderSchedules();
-        renderRegulations();
-        renderChecklist();
-        renderVideos();
-        renderSlides();
-      }
-    }
-
-    function toggleAdminView() {
-      if (!isAdminView) {
-        openAdminLoginModal();
-      } else {
-        enterAdminView(false);
-      }
-    }
-
-    function switchAdminTab(tab) {
-      const isNews = tab === 'announcements';
-      const isSched = tab === 'schedules';
-      const isReg = tab === 'regulations';
-      const isCheck = tab === 'checklist';
-      const isVideo = tab === 'videos';
-      document.getElementById('adminNewsPanel').classList.toggle('hidden', !isNews);
-      document.getElementById('adminSchedulesPanel').classList.toggle('hidden', !isSched);
-      document.getElementById('adminRegsPanel').classList.toggle('hidden', !isReg);
-      document.getElementById('adminChecklistPanel').classList.toggle('hidden', !isCheck);
-      document.getElementById('adminVideosPanel').classList.toggle('hidden', !isVideo);
-      document.getElementById('adminTabNews').className = isNews ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
-      document.getElementById('adminTabSchedules').className = isSched ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
-      document.getElementById('adminTabRegs').className = isReg ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
-      document.getElementById('adminTabChecklist').className = isCheck ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
-      document.getElementById('adminTabVideos').className = isVideo ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
-    }
-
-    // Admin News CRUD
     function renderAdminNewsList() {
       const list = document.getElementById('adminNewsList');
-      list.innerHTML = newsList.map(item => `
-        <div class="riso-card rounded-xl p-4 flex flex-col justify-between gap-3">
+      if (!list) return;
+      list.innerHTML = newsList.map(n => `
+        <div class="riso-card rounded-xl p-4 flex flex-col justify-between gap-2">
           <div>
-            <span class="bg-inkPink text-paper text-[10px] font-bold px-2 py-0.5 rounded-full">${item.tag}</span>
-            <h4 class="font-bold text-inkBlue mt-1">${item.title}</h4>
-            <p class="text-xs text-inkBlue/80 mt-1 line-clamp-2">${item.desc}</p>
+            <span class="bg-inkPink text-paper text-[10px] font-bold px-2 py-0.5 rounded">${n.tag}</span>
+            <h4 class="font-bold text-inkBlue mt-1">${n.title}</h4>
+            <p class="text-xs text-inkBlue/80 mt-0.5 line-clamp-2">${n.desc}</p>
           </div>
           <div class="flex gap-2 pt-2 border-t border-inkBlue/20">
-            <button onclick="editNews('${item.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold hover:opacity-90">แก้ไข</button>
-            <button onclick="deleteNews('${item.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold hover:bg-inkPink hover:text-paper">ลบ</button>
+            <button onclick="editNews('${n.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข</button>
+            <button onclick="deleteNews('${n.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button>
           </div>
         </div>
       `).join('');
@@ -2285,6 +2476,49 @@
       document.getElementById('videoFormTitle').textContent = 'เพิ่มวิดีโอใหม่ (YouTube)';
     }
 
+    function setAdminView(show) {
+      isAdminView = show;
+      document.getElementById('publicView').classList.toggle('hidden', isAdminView);
+      document.getElementById('adminView').classList.toggle('hidden', !isAdminView);
+      document.getElementById('toggleAdminText').textContent = isAdminView ? 'กลับหน้าหลัก' : 'โหมด Admin';
+
+      if (isAdminView) {
+        renderAdminNewsList();
+        renderAdminScheduleList();
+        renderAdminRegList();
+        renderAdminChecklistList();
+        renderAdminVideoList();
+        renderAdminFaqList();
+      } else {
+        renderSchedules();
+        renderRegulations();
+        renderChecklist();
+        renderVideos();
+        renderFaqs();
+        renderSlides();
+      }
+    }
+
+    function switchAdminTab(tab) {
+      const isNews = tab === 'announcements';
+      const isSched = tab === 'schedules';
+      const isReg = tab === 'regulations';
+      const isCheck = tab === 'checklist';
+      const isVideo = tab === 'videos';
+      const isFaq = tab === 'faqs';
+      document.getElementById('adminNewsPanel').classList.toggle('hidden', !isNews);
+      document.getElementById('adminSchedulesPanel').classList.toggle('hidden', !isSched);
+      document.getElementById('adminRegsPanel').classList.toggle('hidden', !isReg);
+      document.getElementById('adminChecklistPanel').classList.toggle('hidden', !isCheck);
+      document.getElementById('adminVideosPanel').classList.toggle('hidden', !isVideo);
+      document.getElementById('adminFaqsPanel').classList.toggle('hidden', !isFaq);
+      document.getElementById('adminTabNews').className = isNews ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
+      document.getElementById('adminTabSchedules').className = isSched ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
+      document.getElementById('adminTabRegs').className = isReg ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
+      document.getElementById('adminTabChecklist').className = isCheck ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
+      document.getElementById('adminTabVideos').className = isVideo ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
+      document.getElementById('adminTabFaqs').className = isFaq ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
+    }
     function openAddVideoShortcut() {
       if (!isAdminView) {
         openAdminLoginModal();
@@ -2296,12 +2530,86 @@
       }
     }
 
+    // Admin FAQs (Q&A) CRUD
+    function renderAdminFaqList() {
+      const list = document.getElementById('adminFaqList');
+      if (!list) return;
+      list.innerHTML = faqs.map(f => `
+        <div class="riso-card rounded-xl p-4 flex flex-col justify-between gap-2">
+          <div>
+            <h4 class="font-bold text-inkBlue"><span class="text-inkPink font-mono mr-1.5">Q:</span>${f.question}</h4>
+            <p class="text-xs text-inkBlue/85 mt-1.5 whitespace-pre-line"><span class="text-inkBlue font-bold font-mono mr-1.5">A:</span>${f.answer}</p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-inkBlue/20">
+            <button onclick="editFaq('${f.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข</button>
+            <button onclick="deleteFaq('${f.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleSaveFaq(e) {
+      e.preventDefault();
+      const id = document.getElementById('faqId').value;
+      const item = {
+        id: id || 'f_' + Date.now(),
+        question: document.getElementById('faqQuestion').value.trim(),
+        answer: document.getElementById('faqAnswer').value.trim()
+      };
+      if (id) {
+        faqs = faqs.map(f => f.id === id ? item : f);
+      } else {
+        faqs.push(item);
+      }
+      persistData('faqs');
+      clearFaqForm();
+      renderAdminFaqList();
+      renderFaqs();
+      showToast('บันทึกคำถาม-คำตอบ (Q&A) เรียบร้อยแล้ว');
+    }
+
+    function editFaq(id) {
+      const f = faqs.find(item => item.id === id);
+      if (!f) return;
+      document.getElementById('faqId').value = f.id;
+      document.getElementById('faqQuestion').value = f.question;
+      document.getElementById('faqAnswer').value = f.answer;
+      document.getElementById('faqFormTitle').textContent = 'แก้ไขคำถาม-คำตอบ (Q&A)';
+      document.getElementById('faqQuestion').focus();
+    }
+
+    function deleteFaq(id) {
+      faqs = faqs.filter(f => f.id !== id);
+      persistData('faqs');
+      renderAdminFaqList();
+      renderFaqs();
+      showToast('ลบคำถาม-คำตอบแล้ว');
+    }
+
+    function clearFaqForm() {
+      document.getElementById('faqForm').reset();
+      document.getElementById('faqId').value = '';
+      document.getElementById('faqFormTitle').textContent = 'เพิ่มคำถาม-คำตอบใหม่ (Q&A)';
+    }
+
+    function openAddFaqShortcut() {
+      if (!isAdminView) {
+        openAdminLoginModal();
+        showToast('กรุณาเข้าสู่ระบบ Admin เพื่อเพิ่ม Q&A');
+      } else {
+        switchAdminTab('faqs');
+        clearFaqForm();
+        document.getElementById('faqQuestion').focus();
+      }
+    }
+
     function resetToDefaultData() {
       schedules = [...DEFAULT_SCHEDULES];
       newsList = [...DEFAULT_NEWS];
       regulations = [...DEFAULT_REGULATIONS];
       checklistItems = [...DEFAULT_CHECKLIST];
       videos = [...DEFAULT_VIDEOS];
+      faqs = [...DEFAULT_FAQS];
       localStorage.removeItem('sukhabot_hide_popup_date');
       persistData();
       renderAdminNewsList();
@@ -2309,10 +2617,12 @@
       renderAdminRegList();
       renderAdminChecklistList();
       renderAdminVideoList();
+      renderAdminFaqList();
       renderSchedules();
       renderRegulations();
       renderChecklist();
       renderVideos();
+      renderFaqs();
       renderSlides();
       showToast('คืนค่าข้อมูลเริ่มต้นเรียบร้อย');
     }
@@ -2324,6 +2634,7 @@
       renderRegulations();
       renderChecklist();
       renderVideos();
+      renderFaqs();
       renderSlides();
       loadFromGoogleSheet();
 
