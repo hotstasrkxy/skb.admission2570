@@ -1731,6 +1731,16 @@
         return;
       }
 
+      // ตรวจสอบขนาดไฟล์ (Apps Script รองรับการส่ง base64 ได้ดีที่ไม่เกิน ~15 MB)
+      const maxSizeMB = 15;
+      if (file.size > maxSizeMB * 1024 * 1024) {
+        statusEl.textContent = `⚠️ ไฟล์มีขนาดใหญ่เกิน ${maxSizeMB} MB กรุณาอัปโหลดเข้า Google Drive เองแล้วนำลิงก์มาวางแทนครับ`;
+        statusEl.classList.remove('hidden');
+        showToast(`ไฟล์ใหญ่เกิน ${maxSizeMB} MB`);
+        event.target.value = '';
+        return;
+      }
+
       statusEl.textContent = `กำลังอัปโหลด "${file.name}" เข้าโฟลเดอร์ admission2570...`;
       statusEl.classList.remove('hidden');
 
@@ -1767,8 +1777,13 @@
         }
       } catch (err) {
         console.error(err);
-        statusEl.textContent = '❌ อัปโหลดไม่สำเร็จ: ' + err.message;
-        showToast('อัปโหลดไฟล์ไม่สำเร็จ กรุณาลองใหม่');
+        const isFetchError = err.name === 'TypeError' && /failed to fetch/i.test(err.message);
+        if (isFetchError) {
+          statusEl.textContent = '❌ เชื่อมต่อ Google Drive ไม่ได้ (Failed to fetch) — หากทดสอบในหน้า Preview อาจติดข้อจำกัด CORS แนะนำให้อัปโหลดไฟล์เข้า Drive เองแล้ววางลิงก์แทน หรือใช้งานบนเว็บจริง (Vercel) ครับ';
+        } else {
+          statusEl.textContent = '❌ อัปโหลดไม่สำเร็จ: ' + err.message;
+        }
+        showToast('อัปโหลดไฟล์ไม่สำเร็จ กรุณาลองวางลิงก์แทน');
       } finally {
         event.target.value = '';
       }
@@ -2474,6 +2489,49 @@
       document.getElementById('videoForm').reset();
       document.getElementById('videoId').value = '';
       document.getElementById('videoFormTitle').textContent = 'เพิ่มวิดีโอใหม่ (YouTube)';
+    }
+
+    // --- Admin Authentication & View Toggle ---
+    const ADMIN_PASSWORD = 'skb2570';
+
+    function openAdminLoginModal() {
+      const modal = document.getElementById('adminLoginModal');
+      const input = document.getElementById('adminPasswordInput');
+      const err = document.getElementById('adminLoginError');
+      if (!modal) return;
+      if (input) input.value = '';
+      if (err) err.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (input) setTimeout(() => input.focus(), 100);
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById('adminLoginModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('adminPasswordInput');
+      const err = document.getElementById('adminLoginError');
+      if (input && input.value === ADMIN_PASSWORD) {
+        closeAdminLoginModal();
+        setAdminView(true);
+        showToast('เข้าสู่ระบบ Admin เรียบร้อยแล้ว');
+      } else if (err) {
+        err.classList.remove('hidden');
+      }
+    }
+
+    function toggleAdminView() {
+      if (isAdminView) {
+        setAdminView(false);
+      } else {
+        openAdminLoginModal();
+      }
     }
 
     function setAdminView(show) {
