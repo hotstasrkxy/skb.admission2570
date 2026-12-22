@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รับสมัครนักเรียน ปีการศึกษา 2570 | โรงเรียนชลบุรี “สุขบท”</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Anuphan (Thai modern zine feel) & Space Mono (for numbers/dates) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F3E9',
+            inkPink: '#FF2E93',
+            inkBlue: '#1E3A8A',
+          },
+          fontFamily: {
+            sans: ['Anuphan', 'sans-serif'],
+            mono: ['Space Mono', 'Anuphan', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* พื้นหลังกระดาษและลายจุด Halftone */
+    body {
+      background-color: #F7F3E9;
+      color: #1E3A8A;
+      background-image:
+        radial-gradient(rgba(30, 58, 138, 0.12) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(255, 46, 147, 0.08) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      overflow-x: hidden;
+    }
+
+    /* เอฟเฟกต์ Overprint สำหรับหัวข้อ */
+    .riso-title {
+      color: #1E3A8A;
+      text-shadow: 3px 3px 0px rgba(255, 46, 147, 0.8);
+    }
+
+    .riso-title-white {
+      color: #F7F3E9;
+      text-shadow: 3px 3px 0px #FF2E93;
+    }
+
+    /* กรอบการ์ดสไตล์ Zine */
+    .riso-card {
+      background-color: #F7F3E9;
+      border: 3px solid #1E3A8A;
+      box-shadow: 6px 6px 0px #FF2E93;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .riso-card-blue {
+      background-color: #F7F3E9;
+      border: 3px solid #1E3A8A;
+      box-shadow: 6px 6px 0px #1E3A8A;
+    }
+
+    .riso-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0px #FF2E93;
+    }
+
+    /* ปุ่มสไตล์ Risograph */
+    .riso-btn-pink {
+      background-color: #FF2E93;
+      color: #F7F3E9;
+      border: 3px solid #1E3A8A;
+      box-shadow: 4px 4px 0px #1E3A8A;
+      transition: all 0.12s ease;
+    }
+
+    .riso-btn-pink:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #1E3A8A;
+    }
+
+    .riso-btn-pink:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #1E3A8A;
+    }
+
+    .riso-btn-blue {
+      background-color: #1E3A8A;
+      color: #F7F3E9;
+      border: 3px solid #1E3A8A;
+      box-shadow: 4px 4px 0px #FF2E93;
+      transition: all 0.12s ease;
+    }
+
+    .riso-btn-blue:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #FF2E93;
+    }
+
+    .riso-btn-paper {
+      background-color: #F7F3E9;
+      color: #1E3A8A;
+      border: 3px solid #1E3A8A;
+      box-shadow: 4px 4px 0px #1E3A8A;
+      transition: all 0.12s ease;
+    }
+
+    .riso-btn-paper:hover {
+      background-color: #FF2E93;
+      color: #F7F3E9;
+    }
+
+    /* ลายเส้น Halftone มุมกรอบ */
+    .halftone-strip {
+      background-image: radial-gradient(#FF2E93 2px, transparent 2px);
+      background-size: 8px 8px;
+    }
+
+    /* แอนิเมชัน Pop-up */
+    @keyframes popIn {
+      0% { transform: scale(0.92) rotate(-1deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    /* แอนิเมชันปุ่มสมัครออนไลน์เด่นๆ ใน Hero */
+    @keyframes heroCtaPulse {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+        box-shadow: 6px 6px 0px #1E3A8A, 0 0 0 0 rgba(255, 46, 147, 0.55);
+      }
+      50% {
+        transform: translate(-2px, -2px) scale(1.03);
+        box-shadow: 8px 8px 0px #1E3A8A, 0 0 0 12px rgba(255, 46, 147, 0);
+      }
+    }
+    @keyframes heroShimmer {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    .riso-cta-hero {
+      position: relative;
+      overflow: hidden;
+      background-color: #FF2E93;
+      color: #F7F3E9;
+      border: 3px solid #1E3A8A;
+      animation: heroCtaPulse 2s ease-in-out infinite;
+    }
+    .riso-cta-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(247, 243, 233, 0.45), transparent);
+      animation: heroShimmer 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .riso-cta-hero:hover {
+      animation-play-state: paused;
+      transform: translate(-3px, -3px) scale(1.04);
+      box-shadow: 9px 9px 0px #1E3A8A;
+    }
+
+    /* Hide scrollbar for clean look in modals */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* แถบ Marquee ด้านบนสุด */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Marquee Bar -->
+  <div class="marquee-wrapper bg-inkPink text-paper border-b-3 border-inkBlue overflow-hidden py-2 select-none">
+    <div class="marquee-track text-xs sm:text-sm font-bold tracking-wide flex items-center">
+      <!-- ชุดที่ 1 -->
+      <div class="flex items-center gap-8 pr-8 shrink-0">
+        <span class="inline-flex items-center gap-2"><i class="fa-solid fa-star text-paper"></i>เปิดรับสมัครนักเรียนใหม่ ปีการศึกษา 2570 โรงเรียนชลบุรี “สุขบท”</span>
+        <span class="inline-flex items-center gap-2"><i class="fa-solid fa-bolt text-paper"></i>ห้องเรียนพิเศษ (Gifted) ม.1 &amp; ม.4 รับสมัคร 18 – 22 ก.พ. 2570</span>
+        <span class="inline-flex items-center gap-2"><i class="fa-solid fa-bullhorn text-paper"></i>รอบโควตา ม.4 (ม.3 โรงเรียนเดิม) รับสมัครออนไลน์ 11 – 15 ม.ค. 2570</span>
+        <span class="inline-flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-paper"></i>ห้องเรียนทั่วไป / EIS / ความสามารถพิเศษ เปิดรับสมัคร มี.ค. 2570</span>
+      </div>
+      <!-- ชุดที่ 2 (ซ้ำเพื่อให้เลื่อนวนต่อเนื่องไม่มีรอยต่อ) -->
+      <div class="flex items-center gap-8 pr-8 shrink-0" aria-hidden="true">
+        <span class="inline-flex items-center gap-2"><i class="fa-solid fa-star text-paper"></i>เปิดรับสมัครนักเรียนใหม่ ปีการศึกษา 2570 โรงเรียนชลบุรี “สุขบท”</span>
+        <span class="inline-flex items-center gap-2"><i class="fa-solid fa-bolt text-paper"></i>ห้องเรียนพิเศษ (Gifted) ม.1 &amp; ม.4 รับสมัคร 18 – 22 ก.พ. 2570</span>
+        <span class="inline-flex items-center gap-2"><i class="fa-solid fa-bullhorn text-paper"></i>รอบโควตา ม.4 (ม.3 โรงเรียนเดิม) รับสมัครออนไลน์ 11 – 15 ม.ค. 2570</span>
+        <span class="inline-flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-paper"></i>ห้องเรียนทั่วไป / EIS / ความสามารถพิเศษ เปิดรับสมัคร มี.ค. 2570</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b-4 border-inkBlue">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / School Name -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-lg bg-inkPink border-2 border-inkBlue flex items-center justify-center text-paper font-bold text-xl shadow-[3px_3px_0_#1E3A8A]">
+        ชสบ
+        </div>
+        <div>
+          <h1 class="font-bold text-lg sm:text-xl leading-tight text-inkBlue">
+            โรงเรียนชลบุรี “สุขบท”
+          </h1>
+          <p class="text-[11px] sm:text-xs font-medium text-inkPink tracking-wide">
+            สพม. ชลบุรี ระยอง • รับสมัครปีการศึกษา 2570
+          </p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="#videos-section" onclick="if(isAdminView) toggleAdminView();" class="riso-btn-paper px-3 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-circle-play text-inkPink"></i>
+          <span>วิดีโอ</span>
+        </a>
+
+        <a href="#regulations-section" onclick="if(isAdminView) toggleAdminView();" class="riso-btn-paper px-3 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-file-lines text-inkBlue"></i>
+          <span>ระเบียบการสมัคร</span>
+        </a>
+
+        <button onclick="openAnnouncementModal()" class="riso-btn-paper px-3 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-bullhorn text-inkPink"></i>
+          <span>ข่าวประกาศ</span>
+          <span id="newsBadgeCount" class="bg-inkPink text-paper text-[10px] px-1.5 py-0.5 rounded-full font-mono">3</span>
+        </button>
+
+        <button id="toggleAdminBtn" onclick="toggleAdminView()" class="riso-btn-blue px-3 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-sliders"></i>
+          <span id="toggleAdminText">โหมด Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content: Public Landing Page -->
+  <main id="publicView" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-10 space-y-10">
+
+    <!-- Hero Section -->
+    <section class="relative riso-card rounded-2xl p-6 sm:p-10 overflow-hidden">
+      <!-- Halftone Accent Corner -->
+      <div class="absolute -top-6 -right-6 w-36 h-36 halftone-strip opacity-30 rotate-12 pointer-events-none"></div>
+      <div class="absolute bottom-0 left-0 w-full h-3 bg-inkPink border-t-2 border-inkBlue"></div>
+
+      <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-4 max-w-2xl">
+          <div class="inline-flex items-center gap-2 bg-inkBlue text-paper px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-inkPink animate-pulse"></span>
+            ADMISSIONS 2570
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-bold leading-tight riso-title">
+            ปฏิทินการรับสมัครนักเรียน<br />เข้าศึกษาต่อ ม.1 และ ม.4
+          </h2>
+          <p class="text-sm sm:text-base font-medium text-inkBlue/90 max-w-xl">
+            ตรวจสอบกำหนดการรับสมัคร วันสอบคัดเลือก ประกาศผล รายงานตัว และมอบตัว ประจำปีการศึกษา 2570 พร้อมอัปเดตข่าวประกาศล่าสุดได้ตลอดเวลา
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="https://skb70.nextschool.io/" target="_blank" rel="noopener noreferrer" class="riso-cta-hero px-7 py-3.5 rounded-xl text-base sm:text-lg font-bold inline-flex items-center gap-2.5">
+              <i class="fa-solid fa-paper-plane animate-bounce"></i>
+              <span>สมัครออนไลน์ที่นี่</span>
+              <span class="bg-paper text-inkBlue text-[10px] font-mono px-2 py-0.5 rounded-full border border-inkBlue">OPEN</span>
+            </a>
+            <button onclick="openAnnouncementModal()" class="riso-btn-paper px-5 py-3 rounded-xl text-sm sm:text-base font-bold inline-flex items-center gap-2">
+              <i class="fa-solid fa-images"></i>
+              เปิดดูสไลด์ข่าวประกาศ
+            </button>
+          </div>
+        </div>
+
+        <!-- Year Stamp Badge -->
+        <div class="self-center md:self-auto shrink-0 w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-inkPink border-4 border-inkBlue shadow-[6px_6px_0_#1E3A8A] flex flex-col items-center justify-center text-paper rotate-3 hover:rotate-0 transition-transform">
+          <span class="text-xs sm:text-sm font-bold tracking-widest">ปีการศึกษา</span>
+          <span class="text-4xl sm:text-5xl font-mono font-bold leading-none riso-title-white mt-1">2570</span>
+          <span class="text-[11px] font-bold mt-2 bg-paper text-inkBlue px-2 py-0.5 rounded-full border border-inkBlue">ม.1 & ม.4</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Strip Gallery (แบบที่ 2: แถบสรุปปฏิทินรับสมัครแบบภาพ GIF เลื่อนข้าง) -->
+    <section class="riso-card-blue rounded-2xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="font-bold text-base sm:text-lg text-inkBlue flex items-center gap-2">
+          <i class="fa-solid fa-images text-inkPink"></i>
+          สรุปปฏิทินรับสมัครแบบภาพ
+        </h3>
+        <span class="text-xs font-bold text-inkPink bg-inkPink/10 border border-inkPink px-2.5 py-0.5 rounded-full">
+          เลื่อนดูซ้าย-ขวา →
+        </span>
+      </div>
+      <div id="storyStrip" class="flex gap-3 overflow-x-auto no-scrollbar pb-2 touch-pan-x">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- Main Category Tabs -->
+    <div class="sticky top-[74px] z-30 py-2 bg-paper/95 backdrop-blur">
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 bg-paper border-3 border-inkBlue rounded-2xl p-2 shadow-[5px_5px_0_#1E3A8A]">
+        <button onclick="switchMainTab('quota')" id="mainTabQuota" class="main-tab-btn riso-btn-pink px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-star"></i>
+          <span>รอบโควตา ม.4</span>
+        </button>
+        <button onclick="switchMainTab('m1')" id="mainTabM1" class="main-tab-btn riso-btn-paper px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-user-graduate"></i>
+          <span>ม.1</span>
+        </button>
+        <button onclick="switchMainTab('m4')" id="mainTabM4" class="main-tab-btn riso-btn-paper px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>ม.4</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab Panel 1: รอบโควตา ม.4 -->
+    <div id="tabPanelQuota" class="space-y-8">
+      <!-- Quota Schedule -->
+      <section class="space-y-4">
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-bold riso-title">กำหนดการรับสมัคร รอบโควตา ม.4</h3>
+          <p class="text-sm text-inkBlue/80 mt-1">สำหรับนักเรียนชั้น ม.3 เดิม โรงเรียนชลบุรี “สุขบท”</p>
+        </div>
+        <div id="quotaScheduleContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- 11 Rooms Summary -->
+      <section class="riso-card-blue rounded-2xl p-6 sm:p-8 space-y-4">
+        <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-inkBlue/30 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-lg bg-inkBlue text-paper flex items-center justify-center font-bold">
+              <i class="fa-solid fa-layer-group"></i>
+            </span>
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-inkBlue">แผนการเรียน ม.4 (โควตา)</h3>
+              <p class="text-xs text-inkBlue/75">เปิดรับทั้งหมด 11 ห้องเรียน (ห้องละ 40 คน)</p>
+            </div>
+          </div>
+          <span class="bg-inkPink text-paper text-xs font-mono font-bold px-2.5 py-1 rounded-full border-2 border-inkBlue">11 ห้อง • 440 คน</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs font-bold">
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนวิทยาศาสตร์พลังสิบ</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมวิศวกรรมศาสตร์</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมพยาบาลและการแพทย์</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมวิทยาการสารสนเทศ</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมบริหารธุรกิจ</span><span class="text-inkPink font-mono shrink-0 ml-2">3 ห้อง (120 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมสังคมศาสตร์และภาษาศาสตร์ (ภาษาจีน)</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมสังคมศาสตร์และภาษาศาสตร์ (ภาษาญี่ปุ่น)</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมดนตรีและการแสดง</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมนิติศาสตร์ - รัฐศาสตร์</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+        </div>
+        <div class="mt-3 p-3 rounded-xl bg-inkPink/10 border-2 border-inkPink text-xs sm:text-sm font-bold text-inkBlue flex items-start gap-2">
+          <i class="fa-solid fa-circle-info text-inkPink mt-0.5 shrink-0"></i>
+          <p><span class="text-inkPink">หมายเหตุ:</span> แผนการเรียน ม.4 จะรับเพิ่มจากรอบโควตาแล้ว เช่น ห้องเรียนเตรียมนิติศาสตร์ - รัฐศาสตร์ รับ 40 คน จะเกิดจากผู้ที่ได้รับโควตาแล้วและรับเพิ่มให้ครบ 40 คน เป็นต้น</p>
+        </div>
+      </section>
+
+      <!-- Tuition Fees M.4 -->
+      <section class="riso-card-blue rounded-2xl p-6 space-y-4">
+        <div class="flex items-center gap-2.5 border-b-2 border-dashed border-inkBlue/30 pb-3">
+          <span class="w-9 h-9 rounded-lg bg-inkPink text-paper border-2 border-inkBlue flex items-center justify-center font-bold">
+            <i class="fa-solid fa-coins"></i>
+          </span>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-inkBlue">ค่าใช้จ่ายสำหรับนักเรียน ม.4 (ต่อภาคเรียน)</h3>
+            <p class="text-xs text-inkBlue/75">แยกรายละเอียดค่าบำรุงการศึกษา ค่าสมาคมฯ และค่าใช้จ่ายอื่นๆ</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse bg-white/90 border-2 border-inkBlue rounded-xl overflow-hidden">
+            <thead class="bg-inkBlue text-paper">
+              <tr>
+                <th class="p-2.5 text-left border-r border-paper/20">แผนการเรียน</th>
+                <th class="p-2.5 text-right border-r border-paper/20">ค่าบำรุงการศึกษา</th>
+                <th class="p-2.5 text-right border-r border-paper/20">ค่าสมาคมฯ</th>
+                <th class="p-2.5 text-right border-r border-paper/20">ค่าใช้จ่ายอื่นๆ</th>
+                <th class="p-2.5 text-right">รวมทั้งสิ้น</th>
+              </tr>
+            </thead>
+            <tbody class="font-mono font-bold text-inkBlue divide-y-2 divide-inkBlue/20">
+              <tr>
+                <td class="p-2.5 font-sans text-inkPink">Gifted</td>
+                <td class="p-2.5 text-right">8,500</td>
+                <td class="p-2.5 text-right">250</td>
+                <td class="p-2.5 text-right">1,505</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">10,255 บ.</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-sans text-inkPink">วิทยาศาสตร์พลังสิบ</td>
+                <td class="p-2.5 text-right">4,500</td>
+                <td class="p-2.5 text-right">250</td>
+                <td class="p-2.5 text-right">1,505</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">6,255 บ.</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-sans text-inkPink">ทั่วไป</td>
+                <td class="p-2.5 text-right">1,800</td>
+                <td class="p-2.5 text-right">250</td>
+                <td class="p-2.5 text-right">1,505</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">3,555 บ.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="mt-3 bg-white/80 border-2 border-inkBlue rounded-xl p-3 text-xs text-inkBlue">
+          <summary class="font-bold cursor-pointer text-inkPink select-none">
+            <i class="fa-solid fa-circle-info mr-1.5"></i>กดดูรายละเอียดข้อย่อยค่าบำรุงการศึกษา (ม.4)
+          </summary>
+          <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-dashed border-inkBlue/30">
+            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+              <div class="font-bold text-inkBlue mb-1">1. ห้องเรียนทั่วไป (1,800 บ.)</div>
+              <ul class="space-y-0.5 text-[11px]">
+                <li class="flex justify-between"><span>1.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>1.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>1.4 ค่าสาธารณูปโภค</span><span class="font-mono">300</span></li>
+              </ul>
+            </div>
+            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+              <div class="font-bold text-inkBlue mb-1">2. วิทยาศาสตร์พลังสิบ (4,500 บ.)</div>
+              <ul class="space-y-0.5 text-[11px]">
+                <li class="flex justify-between"><span>2.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>2.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>2.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>2.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
+                <li class="flex justify-between"><span>2.5 ค่าโครงการ/กิจกรรมพัฒนาฯ</span><span class="font-mono">2,000</span></li>
+              </ul>
+            </div>
+            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+              <div class="font-bold text-inkBlue mb-1">3. Gifted (8,500 บ.)</div>
+              <ul class="space-y-0.5 text-[11px]">
+                <li class="flex justify-between"><span>3.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>3.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>3.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>3.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
+                <li class="flex justify-between"><span>3.5 ค่าจัดการเรียนการสอน Gifted</span><span class="font-mono">6,000</span></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <!-- Tab Panel 2: ม.1 -->
+    <div id="tabPanelM1" class="hidden space-y-8">
+      <section class="space-y-4">
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-bold riso-title">กำหนดการรับสมัคร ระดับชั้น ม.1</h3>
+          <p class="text-sm text-inkBlue/80 mt-1">ห้องเรียนพิเศษ (Gifted) • ความสามารถพิเศษ • ห้องเรียนทั่วไป &amp; EIS</p>
+        </div>
+        <div id="m1ScheduleContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Tuition Fees M.1 -->
+      <section class="riso-card-blue rounded-2xl p-6 space-y-4">
+        <div class="flex items-center gap-2.5 border-b-2 border-dashed border-inkBlue/30 pb-3">
+          <span class="w-9 h-9 rounded-lg bg-inkPink text-paper border-2 border-inkBlue flex items-center justify-center font-bold">
+            <i class="fa-solid fa-coins"></i>
+          </span>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-inkBlue">ค่าใช้จ่ายสำหรับนักเรียน ม.1 (ต่อภาคเรียน)</h3>
+            <p class="text-xs text-inkBlue/75">แยกรายละเอียดค่าบำรุงการศึกษา ค่าสมาคมฯ และค่าใช้จ่ายอื่นๆ</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse bg-white/90 border-2 border-inkBlue rounded-xl overflow-hidden">
+            <thead class="bg-inkBlue text-paper">
+              <tr>
+                <th class="p-2.5 text-left border-r border-paper/20">แผนการเรียน</th>
+                <th class="p-2.5 text-right border-r border-paper/20">ค่าบำรุงการศึกษา</th>
+                <th class="p-2.5 text-right border-r border-paper/20">ค่าสมาคมฯ</th>
+                <th class="p-2.5 text-right border-r border-paper/20">ค่าใช้จ่ายอื่นๆ</th>
+                <th class="p-2.5 text-right">รวมทั้งสิ้น</th>
+              </tr>
+            </thead>
+            <tbody class="font-mono font-bold text-inkBlue divide-y-2 divide-inkBlue/20">
+              <tr>
+                <td class="p-2.5 font-sans text-inkPink">Gifted</td>
+                <td class="p-2.5 text-right">8,500</td>
+                <td class="p-2.5 text-right">250</td>
+                <td class="p-2.5 text-right">1,505</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">10,255 บ.</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-sans text-inkPink">EIS (English Integrated Study)</td>
+                <td class="p-2.5 text-right">4,500</td>
+                <td class="p-2.5 text-right">250</td>
+                <td class="p-2.5 text-right">1,505</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">6,255 บ.</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-sans text-inkPink">ทั่วไป</td>
+                <td class="p-2.5 text-right">1,800</td>
+                <td class="p-2.5 text-right">250</td>
+                <td class="p-2.5 text-right">1,505</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">3,555 บ.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="mt-3 bg-white/80 border-2 border-inkBlue rounded-xl p-3 text-xs text-inkBlue">
+          <summary class="font-bold cursor-pointer text-inkPink select-none">
+            <i class="fa-solid fa-circle-info mr-1.5"></i>กดดูรายละเอียดข้อย่อยค่าบำรุงการศึกษา (ม.1)
+          </summary>
+          <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-dashed border-inkBlue/30">
+            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+              <div class="font-bold text-inkBlue mb-1">1. ห้องเรียนทั่วไป (1,800 บ.)</div>
+              <ul class="space-y-0.5 text-[11px]">
+                <li class="flex justify-between"><span>1.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>1.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>1.4 ค่าสาธารณูปโภค</span><span class="font-mono">300</span></li>
+              </ul>
+            </div>
+            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+              <div class="font-bold text-inkBlue mb-1">2. ห้องเรียน EIS (4,500 บ.)</div>
+              <ul class="space-y-0.5 text-[11px]">
+                <li class="flex justify-between"><span>2.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>2.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>2.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>2.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
+                <li class="flex justify-between"><span>2.5 ค่าโครงการ/กิจกรรมพัฒนาฯ</span><span class="font-mono">2,000</span></li>
+              </ul>
+            </div>
+            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+              <div class="font-bold text-inkBlue mb-1">3. Gifted (8,500 บ.)</div>
+              <ul class="space-y-0.5 text-[11px]">
+                <li class="flex justify-between"><span>3.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>3.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>3.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>3.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
+                <li class="flex justify-between"><span>3.5 ค่าจัดการเรียนการสอน Gifted</span><span class="font-mono">6,000</span></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <!-- Tab Panel 3: ม.4 -->
+    <div id="tabPanelM4" class="hidden space-y-8">
+      <section class="space-y-4">
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-bold riso-title">กำหนดการรับสมัคร ระดับชั้น ม.4</h3>
+          <p class="text-sm text-inkBlue/80 mt-1">ห้องเรียนพิเศษ (Gifted) • โควตา ม.3 เดิม • ความสามารถพิเศษ • ห้องเรียนทั่วไป</p>
+        </div>
+        <div id="m4ScheduleContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- 11 Rooms Summary (M.4) -->
+      <section class="riso-card-blue rounded-2xl p-6 sm:p-8 space-y-4">
+        <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-inkBlue/30 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-lg bg-inkBlue text-paper flex items-center justify-center font-bold">
+              <i class="fa-solid fa-layer-group"></i>
+            </span>
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-inkBlue">แผนการเรียน ม.4</h3>
+              <p class="text-xs text-inkBlue/75">เปิดรับทั้งหมด 11 ห้องเรียน (ห้องละ 40 คน)</p>
+            </div>
+          </div>
+          <span class="bg-inkPink text-paper text-xs font-mono font-bold px-2.5 py-1 rounded-full border-2 border-inkBlue">11 ห้อง • 440 คน</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs font-bold">
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนวิทยาศาสตร์พลังสิบ</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมวิศวกรรมศาสตร์</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมพยาบาลและการแพทย์</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมวิทยาการสารสนเทศ</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมบริหารธุรกิจ</span><span class="text-inkPink font-mono shrink-0 ml-2">3 ห้อง (120 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมสังคมศาสตร์และภาษาศาสตร์ (ภาษาจีน)</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมสังคมศาสตร์และภาษาศาสตร์ (ภาษาญี่ปุ่น)</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมดนตรีและการแสดง</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+          <div class="flex justify-between items-center bg-white/85 p-2.5 rounded-lg border border-inkBlue/30"><span>ห้องเรียนเตรียมนิติศาสตร์ - รัฐศาสตร์</span><span class="text-inkPink font-mono shrink-0 ml-2">1 ห้อง (40 คน)</span></div>
+        </div>
+        <div class="mt-3 p-3 rounded-xl bg-inkPink/10 border-2 border-inkPink text-xs sm:text-sm font-bold text-inkBlue flex items-start gap-2">
+          <i class="fa-solid fa-circle-info text-inkPink mt-0.5 shrink-0"></i>
+          <p><span class="text-inkPink">หมายเหตุ:</span> แผนการเรียน ม.4 จะรับเพิ่มจากรอบโควตาแล้ว เช่น ห้องเรียนเตรียมนิติศาสตร์ - รัฐศาสตร์ รับ 40 คน จะเกิดจากผู้ที่ได้รับโควตาแล้วและรับเพิ่มให้ครบ 40 คน เป็นต้น</p>
+        </div>
+      </section>
+
+      <!-- Tuition Fees M.4 -->
+      <section class="riso-card-blue rounded-2xl p-6 space-y-4">
+        <div class="flex items-center gap-2.5 border-b-2 border-dashed border-inkBlue/30 pb-3">
+          <span class="w-9 h-9 rounded-lg bg-inkPink text-paper border-2 border-inkBlue flex items-center justify-center font-bold">
+            <i class="fa-solid fa-coins"></i>
+          </span>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-inkBlue">ค่าใช้จ่ายสำหรับนักเรียน ม.4 (ต่อภาคเรียน)</h3>
+            <p class="text-xs text-inkBlue/75">แยกรายละเอียดค่าบำรุงการศึกษา ค่าสมาคมฯ และค่าใช้จ่ายอื่นๆ</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse bg-white/90 border-2 border-inkBlue rounded-xl overflow-hidden">
+            <thead class="bg-inkBlue text-paper">
+              <tr>
+                <th class="p-2.5 text-left border-r border-paper/20">แผนการเรียน</th>
+                <th class="p-2.5 text-right border-r border-paper/20">ค่าบำรุงการศึกษา</th>
+                <th class="p-2.5 text-right border-r border-paper/20">ค่าสมาคมฯ</th>
+                <th class="p-2.5 text-right border-r border-paper/20">ค่าใช้จ่ายอื่นๆ</th>
+                <th class="p-2.5 text-right">รวมทั้งสิ้น</th>
+              </tr>
+            </thead>
+            <tbody class="font-mono font-bold text-inkBlue divide-y-2 divide-inkBlue/20">
+              <tr>
+                <td class="p-2.5 font-sans text-inkPink">Gifted</td>
+                <td class="p-2.5 text-right">8,500</td>
+                <td class="p-2.5 text-right">250</td>
+                <td class="p-2.5 text-right">1,505</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">10,255 บ.</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-sans text-inkPink">วิทยาศาสตร์พลังสิบ</td>
+                <td class="p-2.5 text-right">4,500</td>
+                <td class="p-2.5 text-right">250</td>
+                <td class="p-2.5 text-right">1,505</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">6,255 บ.</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-sans text-inkPink">ทั่วไป</td>
+                <td class="p-2.5 text-right">1,800</td>
+                <td class="p-2.5 text-right">250</td>
+                <td class="p-2.5 text-right">1,505</td>
+                <td class="p-2.5 text-right text-inkPink bg-inkPink/10">3,555 บ.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="mt-3 bg-white/80 border-2 border-inkBlue rounded-xl p-3 text-xs text-inkBlue">
+          <summary class="font-bold cursor-pointer text-inkPink select-none">
+            <i class="fa-solid fa-circle-info mr-1.5"></i>กดดูรายละเอียดข้อย่อยค่าบำรุงการศึกษา (ม.4)
+          </summary>
+          <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-dashed border-inkBlue/30">
+            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+              <div class="font-bold text-inkBlue mb-1">1. ห้องเรียนทั่วไป (1,800 บ.)</div>
+              <ul class="space-y-0.5 text-[11px]">
+                <li class="flex justify-between"><span>1.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>1.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>1.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>1.4 ค่าสาธารณูปโภค</span><span class="font-mono">300</span></li>
+              </ul>
+            </div>
+            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+              <div class="font-bold text-inkBlue mb-1">2. วิทยาศาสตร์พลังสิบ (4,500 บ.)</div>
+              <ul class="space-y-0.5 text-[11px]">
+                <li class="flex justify-between"><span>2.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>2.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>2.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>2.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
+                <li class="flex justify-between"><span>2.5 ค่าโครงการ/กิจกรรมพัฒนาฯ</span><span class="font-mono">2,000</span></li>
+              </ul>
+            </div>
+            <div class="bg-paper/70 p-2.5 rounded-lg border border-inkBlue/20">
+              <div class="font-bold text-inkBlue mb-1">3. Gifted (8,500 บ.)</div>
+              <ul class="space-y-0.5 text-[11px]">
+                <li class="flex justify-between"><span>3.1 ค่าสอนคอมฯ เกินมาตรฐาน</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>3.2 ค่าจ้างบุคลากรฯ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>3.3 ค่าจ้างครูชาวต่างประเทศ</span><span class="font-mono">500</span></li>
+                <li class="flex justify-between"><span>3.4 ค่าสาธารณูปโภคห้องแอร์</span><span class="font-mono">1,000</span></li>
+                <li class="flex justify-between"><span>3.5 ค่าจัดการเรียนการสอน Gifted</span><span class="font-mono">6,000</span></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <!-- Regulations Section (Dynamic: Ready for PDF links via Admin) -->
+    <section id="regulations-section" class="riso-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+      <div class="absolute -bottom-4 -right-4 w-28 h-28 halftone-strip opacity-25 -rotate-12 pointer-events-none"></div>
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-3 border-dashed border-inkBlue/30 pb-5 mb-5">
+        <div class="flex items-start gap-3">
+          <span class="w-11 h-11 shrink-0 rounded-xl bg-inkBlue border-2 border-inkBlue text-paper flex items-center justify-center text-lg shadow-[3px_3px_0_#FF2E93]">
+            <i class="fa-solid fa-file-pdf"></i>
+          </span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-xl sm:text-2xl font-bold text-inkBlue">ระเบียบการรับสมัคร ปีการศึกษา 2570</h3>
+              <span id="regOverallBadge" class="bg-inkPink text-paper text-[11px] font-bold px-2.5 py-0.5 rounded-full border-2 border-inkBlue animate-pulse">
+                กำลังจัดทำ
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-inkBlue/80 mt-1">
+              สามารถอัปเดตลิงก์ไฟล์ PDF ระเบียบการแต่ละระดับชั้นได้เองผ่านโหมด Admin
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="regulationsContainer" class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos-section" class="riso-card-blue rounded-2xl p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-dashed border-inkBlue/30 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 shrink-0 rounded-xl bg-inkPink border-2 border-inkBlue text-paper flex items-center justify-center text-lg shadow-[3px_3px_0_#1E3A8A]">
+            <i class="fa-solid fa-circle-play"></i>
+          </span>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-inkBlue">วิดีโอแนะนำโรงเรียน &amp; การรับสมัคร</h3>
+            <p class="text-xs sm:text-sm text-inkBlue/80">รับชมคลิปแนะนำแผนการเรียนและขั้นตอนการสมัครได้ภายในหน้านี้</p>
+          </div>
+        </div>
+        <button onclick="openAddVideoShortcut()" class="shrink-0 riso-btn-pink px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5" title="เพิ่มวิดีโอใหม่">
+          <i class="fa-solid fa-plus"></i>
+          <span>เพิ่มวิดีโอ</span>
+        </button>
+      </div>
+      <div id="videosContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section id="contact-section" class="riso-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+      <div class="absolute -top-5 -right-5 w-28 h-28 halftone-strip opacity-20 rotate-12 pointer-events-none"></div>
+      <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 bg-inkPink text-paper px-3 py-1 rounded-full text-xs font-bold border-2 border-inkBlue">
+            <i class="fa-solid fa-location-dot"></i>
+            CONTACT & LOCATION
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-bold text-inkBlue">ติดต่อสอบถาม / แผนที่โรงเรียน</h3>
+          <p class="text-sm text-inkBlue/85 font-medium">
+            โรงเรียนชลบุรี “สุขบท” สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาชลบุรี ระยอง
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="tel:038282294" class="riso-btn-paper px-4 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+              <i class="fa-solid fa-phone text-inkPink"></i>
+              038-282-294
+            </a>
+            <a href="tel:0965964728" class="riso-btn-paper px-4 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+              <i class="fa-solid fa-mobile-screen-button text-inkPink"></i>
+              096-596-4728
+            </a>
+            <a href="https://www.skb.ac.th" target="_blank" rel="noopener noreferrer" class="riso-btn-paper px-4 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+              <i class="fa-solid fa-school text-inkBlue"></i>
+              www.skb.ac.th
+            </a>
+            <a href="https://maps.app.goo.gl/FX6cSxMjaKTgVkDj7" target="_blank" rel="noopener noreferrer" class="riso-btn-blue px-4 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+              <i class="fa-solid fa-map-location-dot"></i>
+              เปิดแผนที่ Google Maps
+            </a>
+            <a href="https://skb70.nextschool.io/" target="_blank" rel="noopener noreferrer" class="riso-btn-pink px-4 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+              <i class="fa-solid fa-globe"></i>
+              สมัครออนไลน์ (skb70.nextschool.io)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Main Content: Admin Dashboard View -->
+  <section id="adminView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-10 space-y-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-inkBlue text-paper p-5 rounded-2xl border-3 border-inkBlue shadow-[6px_6px_0_#FF2E93]">
+      <div>
+        <div class="inline-block bg-inkPink text-paper text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">ADMIN PANEL</div>
+        <h2 class="text-2xl font-bold">ระบบจัดการข้อมูลการรับสมัคร & ข่าวประกาศ Pop-up</h2>
+        <p class="text-xs sm:text-sm text-paper/80">เพิ่ม แก้ไข หรือลบข้อมูลได้ทันที (ข้อมูลจะบันทึกไว้ในเบราว์เซอร์ของคุณ)</p>
+      </div>
+      <button onclick="resetToDefaultData()" class="bg-paper text-inkBlue border-2 border-inkBlue px-4 py-2 rounded-xl text-xs font-bold hover:bg-inkPink hover:text-paper transition-colors shrink-0">
+        <i class="fa-solid fa-rotate-left mr-1"></i> คืนค่าเริ่มต้น
+      </button>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div class="flex flex-wrap gap-3 border-b-3 border-inkBlue pb-3">
+      <button onclick="switchAdminTab('announcements')" id="adminTabNews" class="riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold">
+        <i class="fa-solid fa-bullhorn mr-1"></i> จัดการสไลด์ข่าวประกาศ Pop-up
+      </button>
+      <button onclick="switchAdminTab('schedules')" id="adminTabSchedules" class="riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold">
+        <i class="fa-solid fa-calendar-days mr-1"></i> จัดการตารางรับสมัคร
+      </button>
+      <button onclick="switchAdminTab('regulations')" id="adminTabRegs" class="riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold">
+        <i class="fa-solid fa-file-pdf mr-1"></i> จัดการระเบียบการ (PDF)
+      </button>
+      <button onclick="switchAdminTab('checklist')" id="adminTabChecklist" class="riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold">
+        <i class="fa-solid fa-check-double mr-1"></i> จัดการเช็กลิสต์เอกสาร
+      </button>
+      <button onclick="switchAdminTab('videos')" id="adminTabVideos" class="riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold">
+        <i class="fa-solid fa-circle-play mr-1"></i> จัดการวิดีโอ
+      </button>
+    </div>
+
+    <!-- Admin Panel 1: Announcements (Pop-up Slides) -->
+    <div id="adminNewsPanel" class="space-y-6">
+      <!-- Add Announcement Form -->
+      <form id="newsForm" onsubmit="handleSaveNews(event)" class="riso-card rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-bold text-inkBlue" id="newsFormTitle">เพิ่มสไลด์ข่าวประกาศใหม่</h3>
+        <input type="hidden" id="newsId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold mb-1">ป้ายกำกับ (Tag)</label>
+            <input type="text" id="newsTag" placeholder="เช่น ประกาศด่วน, อัปเดต" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">หัวข้อข่าวประกาศ</label>
+            <input type="text" id="newsTitle" placeholder="กรอกหัวข้อข่าว..." required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold mb-1">รายละเอียดข่าว</label>
+            <textarea id="newsDesc" rows="2" placeholder="กรอกรายละเอียดประกาศ..." required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ลิงก์รูปภาพ (ไม่บังคับ)</label>
+            <div class="flex gap-2">
+              <input type="url" id="newsImage" placeholder="https://..." class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm" />
+              <label class="shrink-0 riso-btn-blue px-3 py-2 rounded-lg text-xs font-bold cursor-pointer inline-flex items-center gap-1.5" title="อัปโหลดรูปเข้าโฟลเดอร์ admission2570">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>อัปโหลด</span>
+                <input type="file" accept="image/*" class="hidden" onchange="handleFileUpload(event, 'newsImage', 'newsUploadStatus')" />
+              </label>
+            </div>
+            <p id="newsUploadStatus" class="hidden text-[11px] font-bold text-inkPink mt-1"></p>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ข้อความปุ่ม / วันที่อัปเดต</label>
+            <input type="text" id="newsMeta" placeholder="เช่น 18 ก.พ. 2570 หรือ ดาวน์โหลดเอกสาร" class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ข้อความปุ่มลิงก์ใน Pop-up (ไม่บังคับ)</label>
+            <input type="text" id="newsLinkText" placeholder="เช่น ดูระเบียบการ / สมัครที่นี่" class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ลิงก์ปลายทาง (URL เช่น #regulations-section หรือ https://...)</label>
+            <input type="text" id="newsLinkUrl" placeholder="https://... หรือ #regulations-section" class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm" />
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="riso-btn-pink px-5 py-2.5 rounded-xl text-sm font-bold">
+            <i class="fa-solid fa-save mr-1"></i> บันทึกสไลด์ข่าว
+          </button>
+          <button type="button" onclick="clearNewsForm()" class="riso-btn-paper px-4 py-2.5 rounded-xl text-sm font-bold">ยกเลิก</button>
+        </div>
+      </form>
+
+      <div id="adminNewsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- Admin Panel 2: Schedules -->
+    <div id="adminSchedulesPanel" class="hidden space-y-6">
+      <form id="scheduleForm" onsubmit="handleSaveSchedule(event)" class="riso-card rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-bold text-inkBlue" id="scheduleFormTitle">เพิ่มรายการปฏิทินรับสมัคร</h3>
+        <input type="hidden" id="schedId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold mb-1">ระดับชั้น</label>
+            <select id="schedLevel" class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm font-bold">
+              <option value="ม.1">ม.1</option>
+              <option value="ม.4">ม.4</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">กลุ่มห้องเรียน</label>
+            <input type="text" id="schedCategory" placeholder="เช่น 1. ห้องเรียนพิเศษ" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold mb-1">ประเภทห้องเรียน / แผนการเรียน</label>
+            <input type="text" id="schedProgram" placeholder="เช่น วิทยาศาสตร์-คณิตศาสตร์ (Gifted)" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">วันรับสมัคร</label>
+            <input type="text" id="schedRegister" placeholder="เช่น 18 – 22 ก.พ. 2570" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">วันสอบคัดเลือก</label>
+            <input type="text" id="schedExam" placeholder="เช่น 27 ก.พ. 2570" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">วันประกาศผล</label>
+            <input type="text" id="schedAnnounce" placeholder="เช่น 4 มี.ค. 2570" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">วันรายงานตัว</label>
+            <input type="text" id="schedReport" placeholder="เช่น 4 มี.ค. 2570" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">วันมอบตัว</label>
+            <input type="text" id="schedEnroll" placeholder="เช่น 6 มี.ค. 2570" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">สถานะ (สำรองกรณีคำนวณวันที่ไม่ได้)</label>
+            <select id="schedStatus" class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm font-bold">
+              <option value="กำลังจะเปิด">กำลังจะเปิด</option>
+              <option value="เปิดรับสมัคร">เปิดรับสมัคร</option>
+              <option value="ปิดรับแล้ว">ปิดรับแล้ว</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="riso-btn-pink px-5 py-2.5 rounded-xl text-sm font-bold">
+            <i class="fa-solid fa-save mr-1"></i> บันทึกข้อมูลตาราง
+          </button>
+          <button type="button" onclick="clearScheduleForm()" class="riso-btn-paper px-4 py-2.5 rounded-xl text-sm font-bold">ยกเลิก</button>
+        </div>
+      </form>
+
+      <div id="adminScheduleList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- Admin Panel 3: Regulations (PDF Links) -->
+    <div id="adminRegsPanel" class="hidden space-y-6">
+      <form id="regForm" onsubmit="handleSaveRegulation(event)" class="riso-card rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-bold text-inkBlue" id="regFormTitle">เพิ่ม / แก้ไขไฟล์ระเบียบการ</h3>
+        <input type="hidden" id="regId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold mb-1">ระดับชั้น</label>
+            <select id="regLevel" class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm font-bold">
+              <option value="ม.1">ม.1</option>
+              <option value="ม.4">ม.4</option>
+              <option value="ทั้งหมด">ทั้งหมด</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">สถานะไฟล์</label>
+            <select id="regStatus" class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm font-bold">
+              <option value="กำลังจัดทำ">กำลังจัดทำ (ยังไม่เสร็จ)</option>
+              <option value="พร้อมดาวน์โหลด">พร้อมดาวน์โหลด</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold mb-1">ชื่อเอกสารระเบียบการ</label>
+            <input type="text" id="regTitle" placeholder="เช่น ระเบียบการรับสมัคร ระดับชั้น ม.1" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold mb-1">รายละเอียดสั้นๆ</label>
+            <input type="text" id="regDesc" placeholder="เช่น ห้องเรียนพิเศษ (Gifted) / ความสามารถพิเศษ / ทั่วไป" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold mb-1">ลิงก์ไฟล์ PDF (Google Drive / เว็บไซต์) — เว้นว่างไว้ได้หากยังไม่เสร็จ</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" id="regUrl" placeholder="https://drive.google.com/file/d/..." class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+              <label class="shrink-0 riso-btn-blue px-4 py-2 rounded-lg text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5" title="อัปโหลดไฟล์ PDF เข้าโฟลเดอร์ admission2570">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>อัปโหลด PDF เข้า Drive</span>
+                <input type="file" accept="application/pdf,image/*" class="hidden" onchange="handleFileUpload(event, 'regUrl', 'regUploadStatus', 'regStatus')" />
+              </label>
+            </div>
+            <p id="regUploadStatus" class="hidden text-[11px] font-bold text-inkPink mt-1"></p>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="riso-btn-pink px-5 py-2.5 rounded-xl text-sm font-bold">
+            <i class="fa-solid fa-save mr-1"></i> บันทึกระเบียบการ
+          </button>
+          <button type="button" onclick="clearRegForm()" class="riso-btn-paper px-4 py-2.5 rounded-xl text-sm font-bold">ยกเลิก</button>
+        </div>
+      </form>
+
+      <div id="adminRegList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- Admin Panel 4: Checklist -->
+    <div id="adminChecklistPanel" class="hidden space-y-6">
+      <form id="checklistForm" onsubmit="handleSaveChecklistItem(event)" class="riso-card rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-bold text-inkBlue" id="checklistFormTitle">เพิ่มรายการเอกสารที่ต้องเตรียม</h3>
+        <input type="hidden" id="checkId" />
+        <div>
+          <label class="block text-xs font-bold mb-1">ชื่อเอกสาร</label>
+          <input type="text" id="checkText" placeholder="เช่น สำเนาบัตรประชาชนนักเรียน" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm" />
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="riso-btn-pink px-5 py-2.5 rounded-xl text-sm font-bold">
+            <i class="fa-solid fa-save mr-1"></i> บันทึกรายการเอกสาร
+          </button>
+          <button type="button" onclick="clearChecklistForm()" class="riso-btn-paper px-4 py-2.5 rounded-xl text-sm font-bold">ยกเลิก</button>
+        </div>
+      </form>
+
+      <div id="adminChecklistList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- Admin Panel 5: Videos -->
+    <div id="adminVideosPanel" class="hidden space-y-6">
+      <form id="videoForm" onsubmit="handleSaveVideo(event)" class="riso-card rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-bold text-inkBlue" id="videoFormTitle">เพิ่มวิดีโอใหม่ (YouTube)</h3>
+        <input type="hidden" id="videoId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold mb-1">ชื่อวิดีโอ</label>
+            <input type="text" id="videoTitle" placeholder="เช่น แนะนำโรงเรียนชลบุรี “สุขบท”" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ลิงก์วิดีโอ (YouTube / Google Drive / ไฟล์ .mp4)</label>
+            <div class="flex gap-2">
+              <input type="text" id="videoUrl" placeholder="YouTube, Google Drive หรือ video.mp4" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm" />
+              <label class="shrink-0 riso-btn-blue px-3 py-2 rounded-lg text-xs font-bold cursor-pointer inline-flex items-center gap-1.5" title="อัปโหลดวิดีโอเข้าโฟลเดอร์ admission2570">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>อัปโหลด</span>
+                <input type="file" accept="video/mp4,video/webm,video/*" class="hidden" onchange="handleFileUpload(event, 'videoUrl', 'videoUploadStatus')" />
+              </label>
+            </div>
+            <p id="videoUploadStatus" class="hidden text-[11px] font-bold text-inkPink mt-1"></p>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold mb-1">คำอธิบายสั้นๆ (ไม่บังคับ)</label>
+            <input type="text" id="videoDesc" placeholder="เช่น บรรยากาศการเรียนและกิจกรรมนักเรียน..." class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm" />
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="riso-btn-pink px-5 py-2.5 rounded-xl text-sm font-bold">
+            <i class="fa-solid fa-save mr-1"></i> บันทึกวิดีโอ
+          </button>
+          <button type="button" onclick="clearVideoForm()" class="riso-btn-paper px-4 py-2.5 rounded-xl text-sm font-bold">ยกเลิก</button>
+        </div>
+      </form>
+      <div id="adminVideoList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- Pop-up Announcement Carousel Modal -->
+  <div id="announcementModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-inkBlue/65 backdrop-blur-sm">
+    <div class="animate-pop relative w-full max-w-xl riso-card rounded-2xl overflow-hidden bg-paper">
+      <!-- Modal Header Bar -->
+      <div class="bg-inkBlue text-paper px-5 py-3 flex items-center justify-between border-b-3 border-inkBlue">
+        <div class="flex items-center gap-2 font-bold text-sm">
+          <i class="fa-solid fa-bullhorn text-inkPink"></i>
+          <span>ข่าวประกาศสำคัญ • โรงเรียนชลบุรี “สุขบท”</span>
+        </div>
+        <button onclick="closeAnnouncementModal()" class="w-8 h-8 rounded-lg bg-inkPink text-paper border-2 border-paper flex items-center justify-center hover:scale-105 transition-transform" aria-label="ปิดหน้าต่าง">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Slide Content Wrapper -->
+      <div id="slideViewport" class="relative overflow-hidden touch-pan-y">
+        <div id="slideTrack" class="flex transition-transform duration-300 ease-out">
+          <!-- Slides injected by JS -->
+        </div>
+
+        <!-- Prev / Next Arrows -->
+        <button onclick="prevSlide()" class="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-paper/95 text-inkBlue border-2 border-inkBlue shadow-[2px_2px_0_#FF2E93] flex items-center justify-center hover:bg-inkPink hover:text-paper transition-colors" aria-label="สไลด์ก่อนหน้า">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button onclick="nextSlide()" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-paper/95 text-inkBlue border-2 border-inkBlue shadow-[2px_2px_0_#FF2E93] flex items-center justify-center hover:bg-inkPink hover:text-paper transition-colors" aria-label="สไลด์ถัดไป">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Modal Footer: Pagination Dots & Dismiss Checkbox -->
+      <div class="px-5 py-3.5 bg-paper border-t-3 border-inkBlue flex flex-wrap items-center justify-between gap-3">
+        <!-- Dots -->
+        <div id="slideDots" class="flex items-center gap-2"></div>
+
+        <!-- Hide Today Option -->
+        <label class="flex items-center gap-2 text-xs font-bold text-inkBlue cursor-pointer select-none">
+          <input type="checkbox" id="hideTodayCheckbox" class="w-4 h-4 accent-inkPink rounded border-2 border-inkBlue" />
+          <span>ไม่ต้องแสดงอีกในวันนี้</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden bg-inkBlue text-paper border-3 border-inkBlue shadow-[4px_4px_0_#FF2E93] px-4 py-3 rounded-xl text-sm font-bold flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-inkPink"></i>
+    <span id="toastMsg">บันทึกสำเร็จ</span>
+  </div>
+
+  <!-- Admin Password Modal -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-inkBlue/65 backdrop-blur-sm">
+    <div class="animate-pop relative w-full max-w-sm riso-card rounded-2xl overflow-hidden bg-paper">
+      <div class="bg-inkBlue text-paper px-5 py-3 flex items-center justify-between border-b-3 border-inkBlue">
+        <div class="flex items-center gap-2 font-bold text-sm">
+          <i class="fa-solid fa-lock text-inkPink"></i>
+          <span>เข้าสู่ระบบ Admin</span>
+        </div>
+        <button onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-lg bg-inkPink text-paper border-2 border-paper flex items-center justify-center hover:scale-105 transition-transform" aria-label="ปิดหน้าต่าง">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+        <div>
+          <label for="adminPasswordInput" class="block text-xs font-bold text-inkBlue mb-1.5">กรุณากรอกรหัสผ่านผู้ดูแลระบบ</label>
+          <input type="password" id="adminPasswordInput" placeholder="••••••••" required autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border-3 border-inkBlue bg-white focus:outline-none focus:border-inkPink text-sm font-mono font-bold tracking-widest" />
+          <p id="adminLoginError" class="hidden text-xs font-bold text-inkPink mt-2">
+            <i class="fa-solid fa-triangle-exclamation mr-1"></i>รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
+          </p>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="submit" class="flex-1 riso-btn-pink py-2.5 rounded-xl text-sm font-bold">
+            <i class="fa-solid fa-right-to-bracket mr-1"></i> เข้าสู่โหมด Admin
+          </button>
+          <button type="button" onclick="closeAdminLoginModal()" class="riso-btn-paper px-4 py-2.5 rounded-xl text-sm font-bold">
+            ยกเลิก
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t-4 border-inkBlue bg-paper py-6 px-4 text-center">
+    <p class="text-xs sm:text-sm font-bold text-inkBlue">
+      โรงเรียนชลบุรี “สุขบท” • สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาชลบุรี ระยอง
+    </p>
+    <p class="text-[11px] text-inkBlue/70 mt-1">
+      ต้นแบบเว็บไซต์สไตล์ Risograph / Indie Zine UI — ปีการศึกษา 2570
+    </p>
+  </footer>
+
+  <script>
+    // --- การเชื่อมต่อ Google Sheets (วาง Web App URL จาก Google Apps Script ที่นี่) ---
+    const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbwFQ3HfSo0jlO_ULEG90Rfp566l-IMfweJVvYdyq9-7tZE7nftARl4fcK4kWpsF-iUD/exec';
+
+    // --- ข้อมูลเริ่มต้น (ดึงจากภาพปฏิทินจริง ปีการศึกษา 2570) ---
+    const DEFAULT_SCHEDULES = [
+      {
+        id: 's1', level: 'ม.1', category: '1. ห้องเรียนพิเศษ',
+        program: 'วิทยาศาสตร์-คณิตศาสตร์ (Gifted)',
+        registerDate: '18 – 22 ก.พ. 2570', examDate: '27 ก.พ. 2570',
+        announceDate: '4 มี.ค. 2570', reportDate: '4 มี.ค. 2570',
+        enrollDate: '6 มี.ค. 2570', status: 'เปิดรับสมัคร'
+      },
+      {
+        id: 's2', level: 'ม.1', category: '2. ห้องเรียนทั่วไป',
+        program: 'ม.1 (ความสามารถพิเศษ)',
+        registerDate: '17 – 18 มี.ค. 2570', examDate: '23 มี.ค. 2570',
+        announceDate: '25 มี.ค. 2570', reportDate: '25 มี.ค. 2570',
+        enrollDate: '3 เม.ย. 2570', status: 'กำลังจะเปิด'
+      },
+      {
+        id: 's3', level: 'ม.1', category: '2. ห้องเรียนทั่วไป',
+        program: 'ห้องเรียนทั่วไป และบูรณาการภาษาอังกฤษ (EIS)',
+        registerDate: '17 – 21 มี.ค. 2570', examDate: '27 มี.ค. 2570',
+        announceDate: '29 มี.ค. 2570', reportDate: '29 มี.ค. 2570',
+        enrollDate: '3 เม.ย. 2570', status: 'กำลังจะเปิด'
+      },
+      {
+        id: 's4', level: 'ม.4', category: '1. ห้องเรียนพิเศษ',
+        program: 'วิทยาศาสตร์-คณิตศาสตร์ (Gifted)',
+        registerDate: '18 – 22 ก.พ. 2570', examDate: '28 ก.พ. 2570',
+        announceDate: '5 มี.ค. 2570', reportDate: '5 มี.ค. 2570',
+        enrollDate: '7 มี.ค. 2570', status: 'เปิดรับสมัคร'
+      },
+      {
+        id: 's5', level: 'ม.4', category: '2. ห้องเรียนทั่วไป',
+        program: 'ม.4 (โควตา ม.3 โรงเรียนเดิม)',
+        registerDate: '11 – 15 ม.ค. 2570', examDate: '28 มี.ค. 2570',
+        announceDate: '30 มี.ค. 2570', reportDate: '30 มี.ค. 2570',
+        enrollDate: '4 เม.ย. 2570', status: 'กำลังจะเปิด'
+      },
+      {
+        id: 's6', level: 'ม.4', category: '2. ห้องเรียนทั่วไป',
+        program: 'ม.4 (ความสามารถพิเศษ)',
+        registerDate: '17 – 18 มี.ค. 2570', examDate: '24 มี.ค. 2570',
+        announceDate: '26 มี.ค. 2570', reportDate: '26 มี.ค. 2570',
+        enrollDate: '4 เม.ย. 2570', status: 'กำลังจะเปิด'
+      },
+      {
+        id: 's7', level: 'ม.4', category: '2. ห้องเรียนทั่วไป',
+        program: 'ม.4 (ทั่วไป)',
+        registerDate: '17 – 21 มี.ค. 2570', examDate: '28 มี.ค. 2570',
+        announceDate: '30 มี.ค. 2570', reportDate: '30 มี.ค. 2570',
+        enrollDate: '4 เม.ย. 2570', status: 'กำลังจะเปิด'
+      }
+    ];
+
+    const DEFAULT_NEWS = [
+      {
+        id: 'n1',
+        tag: 'ประกาศด่วน',
+        title: 'เปิดรับสมัครห้องเรียนพิเศษ (Gifted) ม.1 และ ม.4',
+        desc: 'นักเรียนที่สนใจสมัครเข้าเรียนห้องเรียนพิเศษวิทยาศาสตร์-คณิตศาสตร์ สามารถยื่นใบสมัครได้ตั้งแต่วันที่ 18 – 22 กุมภาพันธ์ 2570',
+        image: 'https://placehold.co/640x320/1E3A8A/F7F3E9?text=GIFTED+2570+%E2%80%A2+18-22+FEB',
+        meta: 'อัปเดตล่าสุด: 2570',
+        linkText: 'ดูตารางรับสมัคร',
+        linkUrl: '#schedule-section'
+      },
+      {
+        id: 'n2',
+        tag: 'โควตาภายใน',
+        title: 'กำหนดการรับสมัคร ม.4 โควตา ม.3 โรงเรียนเดิม',
+        desc: 'เปิดรับสมัครออนไลน์ วันที่ 11 – 15 มกราคม 2570 ค่าลงทะเบียนสอบ 100 บาท เลือกได้ 11 ห้องเรียน (ดูรายละเอียดในระเบียบการโควตา 70)',
+        image: 'https://placehold.co/640x320/FF2E93/F7F3E9?text=QUOTA+M.4+%E2%80%A2+11-15+JAN+2570',
+        meta: 'สำคัญสำหรับ ม.3 เดิม',
+        linkText: 'สมัครออนไลน์ทันที',
+        linkUrl: 'https://skb70.nextschool.io/'
+      },
+      {
+        id: 'n3',
+        tag: 'เตรียมความพร้อม',
+        title: 'เช็กเอกสารให้ครบก่อนวันรายงานตัวและมอบตัว',
+        desc: 'โปรดเตรียมไฟล์ ปพ.1 (5 ภาคเรียน หน้า-หลัง), รูปถ่ายชุดนักเรียนพื้นหลังสีฟ้า, รูปบัตรประชาชน และใบยืนยันโควตา',
+        image: 'https://placehold.co/640x320/F7F3E9/1E3A8A?text=CHECKLIST+%E2%80%A2+DOCS+READY',
+        meta: 'ดูเช็กลิสต์ได้ที่หน้าหลัก',
+        linkText: 'ไปที่ระเบียบการสมัคร',
+        linkUrl: '#regulations-section'
+      }
+    ];
+
+    const DEFAULT_CHECKLIST = [
+      { id: 'c1', text: 'ระเบียนแสดงผลการเรียน (ปพ.1) 5 ภาคเรียน (หน้า-หลัง)' },
+      { id: 'c2', text: 'รูปถ่ายชุดนักเรียน หน้าตรง พื้นหลังสีฟ้า (ไม่สวมหมวก/แว่น)' },
+      { id: 'c3', text: 'รูปถ่ายบัตรประจำตัวประชาชนนักเรียน (เฉพาะด้านหน้า)' },
+      { id: 'c4', text: 'รูปถ่ายใบยืนยันโควตาเข้าเรียนต่อ ม.4 ปีการศึกษา 2570' }
+    ];
+
+    const DEFAULT_REGULATIONS = [
+      {
+        id: 'r1',
+        level: 'ม.1',
+        title: 'ระเบียบการรับสมัคร ระดับชั้น ม.1',
+        desc: 'ห้องเรียนพิเศษ (Gifted) / ความสามารถพิเศษ / ทั่วไป & EIS',
+        url: '',
+        status: 'กำลังจัดทำ'
+      },
+      {
+        id: 'r2',
+        level: 'ม.4',
+        title: 'ระเบียบการ ม.4 (ประเภทโควตา) ปีการศึกษา 2570',
+        desc: '11 ห้องเรียน • รับสมัคร 11–15 ม.ค. 2570 ผ่าน skb70.nextschool.io',
+        url: '',
+        status: 'กำลังจัดทำ'
+      }
+    ];
+
+    const DEFAULT_VIDEOS = [];
+
+    // --- State Management ---
+    let schedules = JSON.parse(localStorage.getItem('sukhabot_schedules')) || DEFAULT_SCHEDULES;
+    let newsList = JSON.parse(localStorage.getItem('sukhabot_news')) || DEFAULT_NEWS;
+    let regulations = JSON.parse(localStorage.getItem('sukhabot_regulations')) || DEFAULT_REGULATIONS;
+    let checklistItems = JSON.parse(localStorage.getItem('sukhabot_checklist_items')) || DEFAULT_CHECKLIST;
+    let videos = JSON.parse(localStorage.getItem('sukhabot_videos')) || DEFAULT_VIDEOS;
+    let checkedItems = JSON.parse(localStorage.getItem('sukhabot_checks')) || {};
+    let isAdminView = false;
+    let currentFilter = 'ALL';
+    let currentMainTab = 'quota';
+    let currentSlide = 0;
+
+    function persistData(syncSheetName) {
+      localStorage.setItem('sukhabot_schedules', JSON.stringify(schedules));
+      localStorage.setItem('sukhabot_news', JSON.stringify(newsList));
+      localStorage.setItem('sukhabot_regulations', JSON.stringify(regulations));
+      localStorage.setItem('sukhabot_checklist_items', JSON.stringify(checklistItems));
+      localStorage.setItem('sukhabot_videos', JSON.stringify(videos));
+
+      if (!GOOGLE_SHEET_API_URL || !syncSheetName) return;
+      const map = {
+        schedules,
+        news: newsList,
+        regulations,
+        checklist: checklistItems,
+        videos
+      };
+      if (!map[syncSheetName]) return;
+      fetch(GOOGLE_SHEET_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ sheetName: syncSheetName, rows: map[syncSheetName] })
+      }).catch(err => console.warn('Sync to Google Sheet failed:', err));
+    }
+
+    // --- แปลงวันที่รับสมัครภาษาไทย เพื่อคำนวณสถานะอัตโนมัติ + นับถอยหลัง ---
+    const THAI_MONTHS = {
+      'ม.ค.': 0, 'มกราคม': 0,
+      'ก.พ.': 1, 'กุมภาพันธ์': 1,
+      'มี.ค.': 2, 'มีนาคม': 2,
+      'เม.ย.': 3, 'เมษายน': 3,
+      'พ.ค.': 4, 'พฤษภาคม': 4,
+      'มิ.ย.': 5, 'มิถุนายน': 5,
+      'ก.ค.': 6, 'กรกฎาคม': 6,
+      'ส.ค.': 7, 'สิงหาคม': 7,
+      'ก.ย.': 8, 'กันยายน': 8,
+      'ต.ค.': 9, 'ตุลาคม': 9,
+      'พ.ย.': 10, 'พฤศจิกายน': 10,
+      'ธ.ค.': 11, 'ธันวาคม': 11
+    };
+
+    function parseThaiDateRange(dateStr) {
+      if (!dateStr) return null;
+      const monthMatch = dateStr.match(/(ม\.ค\.|มกราคม|ก\.พ\.|กุมภาพันธ์|มี\.ค\.|มีนาคม|เม\.ย\.|เมษายน|พ\.ค\.|พฤษภาคม|มิ\.ย\.|มิถุนายน|ก\.ค\.|กรกฎาคม|ส\.ค\.|สิงหาคม|ก\.ย\.|กันยายน|ต\.ค\.|ตุลาคม|พ\.ย\.|พฤศจิกายน|ธ\.ค\.|ธันวาคม)/);
+      const yearMatch = dateStr.match(/(25\d{2})/);
+      if (!monthMatch || !yearMatch) return null;
+
+      const month = THAI_MONTHS[monthMatch[1]];
+      const yearCE = parseInt(yearMatch[1], 10) - 543;
+      const beforeMonth = dateStr.slice(0, monthMatch.index);
+      const nums = beforeMonth.match(/\d+/g);
+      if (!nums || nums.length === 0) return null;
+
+      const startDay = parseInt(nums[0], 10);
+      const endDay = parseInt(nums[nums.length - 1], 10);
+      return {
+        start: new Date(yearCE, month, startDay, 0, 0, 0),
+        end: new Date(yearCE, month, endDay, 23, 59, 59)
+      };
+    }
+
+    function getAutoScheduleStatus(item) {
+      const range = parseThaiDateRange(item.registerDate);
+      if (!range) return { status: item.status, countdownText: '' };
+
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const startDay = new Date(range.start.getFullYear(), range.start.getMonth(), range.start.getDate());
+      const endDay = new Date(range.end.getFullYear(), range.end.getMonth(), range.end.getDate());
+      const msPerDay = 86400000;
+
+      if (today < startDay) {
+        const diffDays = Math.ceil((startDay - today) / msPerDay);
+        return {
+          status: 'กำลังจะเปิด',
+          countdownText: `อีก ${diffDays} วัน เปิดรับสมัคร`
+        };
+      } else if (today >= startDay && today <= endDay) {
+        const diffDays = Math.ceil((endDay - today) / msPerDay);
+        return {
+          status: 'เปิดรับสมัคร',
+          countdownText: diffDays === 0 ? 'เปิดรับสมัครวันสุดท้าย!' : `เหลือเวลาอีก ${diffDays} วัน`
+        };
+      } else {
+        return {
+          status: 'ปิดรับแล้ว',
+          countdownText: 'ปิดรับสมัครแล้ว'
+        };
+      }
+    }
+
+    function renderScheduleCard(item) {
+      const auto = getAutoScheduleStatus(item);
+      const displayStatus = auto.status;
+      const countdownColor = displayStatus === 'เปิดรับสมัคร'
+        ? 'bg-inkPink/15 text-inkPink border-inkPink'
+        : (displayStatus === 'ปิดรับแล้ว' ? 'bg-gray-100 text-gray-600 border-gray-400' : 'bg-inkBlue/10 text-inkBlue border-inkBlue/40');
+
+      return `
+        <article class="riso-card rounded-2xl p-5 flex flex-col gap-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="bg-inkBlue text-paper text-xs font-mono font-bold px-2.5 py-0.5 rounded-md">${item.level}</span>
+                <span class="text-xs font-bold text-inkPink">${item.category}</span>
+              </div>
+              <h4 class="text-lg font-bold text-inkBlue leading-snug">${item.program}</h4>
+            </div>
+            <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full border-2 ${getStatusBadgeClass(displayStatus)}">
+              ${displayStatus}
+            </span>
+          </div>
+
+          ${auto.countdownText ? `
+            <div class="px-3 py-1.5 rounded-lg border-2 text-xs font-bold flex items-center justify-between ${countdownColor}">
+              <span><i class="fa-solid fa-hourglass-half mr-1.5"></i>${auto.countdownText}</span>
+              <span class="font-mono text-[10px] opacity-80">อัตโนมัติ</span>
+            </div>
+          ` : ''}
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2 border-t-2 border-dashed border-inkBlue/30 text-xs">
+            <div class="bg-white/70 p-2 rounded-lg border border-inkBlue/30">
+              <div class="text-inkPink font-bold mb-0.5"><i class="fa-solid fa-pen-to-square mr-1"></i>รับสมัคร</div>
+              <div class="font-mono font-bold text-inkBlue">${item.registerDate}</div>
+            </div>
+            <div class="bg-white/70 p-2 rounded-lg border border-inkBlue/30">
+              <div class="text-inkBlue/70 font-bold mb-0.5"><i class="fa-solid fa-file-pen mr-1"></i>สอบคัดเลือก</div>
+              <div class="font-mono font-bold text-inkBlue">${item.examDate}</div>
+            </div>
+            <div class="bg-white/70 p-2 rounded-lg border border-inkBlue/30">
+              <div class="text-inkBlue/70 font-bold mb-0.5"><i class="fa-solid fa-bullhorn mr-1"></i>ประกาศผล</div>
+              <div class="font-mono font-bold text-inkBlue">${item.announceDate}</div>
+            </div>
+            <div class="bg-white/70 p-2 rounded-lg border border-inkBlue/30">
+              <div class="text-inkBlue/70 font-bold mb-0.5"><i class="fa-solid fa-user-check mr-1"></i>รายงานตัว</div>
+              <div class="font-mono font-bold text-inkBlue">${item.reportDate}</div>
+            </div>
+            <div class="bg-white/70 p-2 rounded-lg border border-inkBlue/30 col-span-2 sm:col-span-2">
+              <div class="text-inkPink font-bold mb-0.5"><i class="fa-solid fa-school mr-1"></i>มอบตัว</div>
+              <div class="font-mono font-bold text-inkBlue">${item.enrollDate}</div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSchedules() {
+      const quotaContainer = document.getElementById('quotaScheduleContainer');
+      const m1Container = document.getElementById('m1ScheduleContainer');
+      const m4Container = document.getElementById('m4ScheduleContainer');
+
+      const quotaList = schedules.filter(s => s.program.includes('โควตา'));
+      const m1List = schedules.filter(s => s.level === 'ม.1');
+      const m4List = schedules.filter(s => s.level === 'ม.4');
+
+      if (quotaContainer) {
+        quotaContainer.innerHTML = quotaList.length
+          ? quotaList.map(renderScheduleCard).join('')
+          : `<div class="col-span-full text-center py-8 riso-card rounded-2xl font-bold text-inkBlue">ติดตามที่นี่เร็วๆ นี้</div>`;
+      }
+      if (m1Container) {
+        m1Container.innerHTML = m1List.length
+          ? m1List.map(renderScheduleCard).join('')
+          : `<div class="col-span-full text-center py-10 riso-card rounded-2xl">
+              <div class="text-xl sm:text-2xl font-bold text-inkBlue">ติดตามที่นี่เร็วๆ นี้</div>
+              <p class="text-xs sm:text-sm text-inkPink font-bold mt-1">รอประกาศข้อมูลอย่างเป็นทางการ</p>
+            </div>`;
+      }
+      if (m4Container) {
+        m4Container.innerHTML = m4List.length
+          ? m4List.map(renderScheduleCard).join('')
+          : `<div class="col-span-full text-center py-10 riso-card rounded-2xl">
+              <div class="text-xl sm:text-2xl font-bold text-inkBlue">ติดตามที่นี่เร็วๆ นี้</div>
+              <p class="text-xs sm:text-sm text-inkPink font-bold mt-1">รอประกาศข้อมูลอย่างเป็นทางการ</p>
+            </div>`;
+      }
+    }
+
+    function switchMainTab(tab) {
+      currentMainTab = tab;
+      const isQuota = tab === 'quota';
+      const isM1 = tab === 'm1';
+      const isM4 = tab === 'm4';
+
+      document.getElementById('tabPanelQuota').classList.toggle('hidden', !isQuota);
+      document.getElementById('tabPanelM1').classList.toggle('hidden', !isM1);
+      document.getElementById('tabPanelM4').classList.toggle('hidden', !isM4);
+
+      document.getElementById('mainTabQuota').className = isQuota
+        ? 'main-tab-btn riso-btn-pink px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2'
+        : 'main-tab-btn riso-btn-paper px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2';
+      document.getElementById('mainTabM1').className = isM1
+        ? 'main-tab-btn riso-btn-pink px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2'
+        : 'main-tab-btn riso-btn-paper px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2';
+      document.getElementById('mainTabM4').className = isM4
+        ? 'main-tab-btn riso-btn-pink px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2'
+        : 'main-tab-btn riso-btn-paper px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2';
+    }
+
+    async function loadFromGoogleSheet() {
+      if (!GOOGLE_SHEET_API_URL) return;
+      try {
+        const res = await fetch(GOOGLE_SHEET_API_URL);
+        const json = await res.json();
+        if (json.status === 'ok' && json.data) {
+          if (json.data.schedules && json.data.schedules.length) schedules = json.data.schedules;
+          if (json.data.news && json.data.news.length) newsList = json.data.news;
+          if (json.data.regulations && json.data.regulations.length) regulations = json.data.regulations;
+          if (json.data.checklist && json.data.checklist.length) checklistItems = json.data.checklist;
+          if (json.data.videos && json.data.videos.length) videos = json.data.videos;
+          persistData();
+          renderSchedules();
+          renderRegulations();
+          renderChecklist();
+          renderVideos();
+          renderSlides();
+        }
+      } catch (err) {
+        console.warn('Could not load from Google Sheet, using local data:', err);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // --- อัปโหลดไฟล์เข้า Google Drive (โฟลเดอร์ admission2570 ผ่าน Code.gs) ---
+    async function handleFileUpload(event, targetInputId, statusTextId, autoReadySelectId) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById(statusTextId);
+      const targetInput = document.getElementById(targetInputId);
+
+      if (!GOOGLE_SHEET_API_URL) {
+        statusEl.textContent = '⚠️ กรุณาใส่ GOOGLE_SHEET_API_URL ในโค้ดก่อนใช้งานอัปโหลดเข้า Drive';
+        statusEl.classList.remove('hidden');
+        showToast('ยังไม่ได้เชื่อมต่อ GOOGLE_SHEET_API_URL');
+        event.target.value = '';
+        return;
+      }
+
+      statusEl.textContent = `กำลังอัปโหลด "${file.name}" เข้าโฟลเดอร์ admission2570...`;
+      statusEl.classList.remove('hidden');
+
+      try {
+        const base64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result.split(',')[1]);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+
+        const res = await fetch(GOOGLE_SHEET_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'upload',
+            fileName: file.name,
+            mimeType: file.type || 'application/octet-stream',
+            base64
+          })
+        });
+
+        const json = await res.json();
+        if (json.status === 'ok' && json.fileUrl) {
+          targetInput.value = json.fileUrl;
+          if (autoReadySelectId) {
+            const sel = document.getElementById(autoReadySelectId);
+            if (sel) sel.value = 'พร้อมดาวน์โหลด';
+          }
+          statusEl.textContent = `✅ อัปโหลดสำเร็จ: ${json.fileName} (อยู่ในโฟลเดอร์ ${json.folderName || 'admission2570'})`;
+          showToast('อัปโหลดไฟล์เข้า Google Drive สำเร็จ');
+        } else {
+          throw new Error(json.message || 'Upload failed');
+        }
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = '❌ อัปโหลดไม่สำเร็จ: ' + err.message;
+        showToast('อัปโหลดไฟล์ไม่สำเร็จ กรุณาลองใหม่');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    // --- Render Public Schedules ---
+    function getStatusBadgeClass(status) {
+      if (status === 'เปิดรับสมัคร') return 'bg-inkPink text-paper border-inkBlue';
+      if (status === 'ปิดรับแล้ว') return 'bg-gray-200 text-gray-700 border-gray-500';
+      return 'bg-inkBlue text-paper border-inkBlue';
+    }
+
+    function setLevelFilter(level) {
+      currentFilter = level;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === level) {
+          btn.classList.add('bg-inkBlue', 'text-paper');
+          btn.classList.remove('text-inkBlue', 'hover:bg-inkPink/20');
+        } else {
+          btn.classList.remove('bg-inkBlue', 'text-paper');
+          btn.classList.add('text-inkBlue', 'hover:bg-inkPink/20');
+        }
+      });
+      renderSchedules();
+    }
+
+    // --- Story Strip Gallery (GIF 7 ใบ) ---
+    const STORY_GIFS = [
+      { file: '1..gif', title: 'ปฏิทินรับสมัคร ม.1 และ ม.4 ปี 2570', bg: 'FF2E93' },
+      { file: '2..gif', title: 'ห้องเรียนพิเศษ ม.1 และ ม.4', bg: '7C3AED' },
+      { file: '3.gif',  title: 'แยกกำหนดการพิเศษ ม.1 | ม.4', bg: '6366F1' },
+      { file: '4.gif',  title: 'ห้องเรียนทั่วไป ม.1 และ ม.4', bg: '16A34A' },
+      { file: '5.gif',  title: 'กำหนดการสอบคัดเลือก', bg: 'EC4899' },
+      { file: '6.gif',  title: 'กำหนดการมอบตัว', bg: '1E3A8A' },
+      { file: '7..gif', title: 'สมัครออนไลน์ที่ลิงก์', bg: 'DB2777' }
+    ];
+
+    function renderStoryStrip() {
+      const strip = document.getElementById('storyStrip');
+      if (!strip) return;
+      strip.innerHTML = STORY_GIFS.map(s => `
+        <a href="${s.file === '7..gif' ? 'https://skb70.nextschool.io/' : '#regulations-section'}" ${s.file === '7..gif' ? 'target="_blank" rel="noopener noreferrer"' : ''} class="w-36 sm:w-44 shrink-0 rounded-xl border-2 border-inkBlue overflow-hidden bg-white shadow-[3px_3px_0_#FF2E93] hover:-translate-y-1 transition-transform block">
+          <img src="${s.file}" alt="${s.title}" onerror="this.src='https://placehold.co/300x300/${s.bg}/FFFFFF?text=${encodeURIComponent(s.file)}';" class="w-full aspect-square object-cover border-b-2 border-inkBlue" />
+          <p class="p-2 text-[11px] font-bold text-inkBlue text-center leading-tight">${s.title}</p>
+        </a>
+      `).join('');
+
+      startStoryAutoScroll(strip);
+    }
+
+    let storyAutoScrollTimer = null;
+    function startStoryAutoScroll(strip) {
+      if (storyAutoScrollTimer) clearInterval(storyAutoScrollTimer);
+      let isPaused = false;
+
+      strip.addEventListener('mouseenter', () => { isPaused = true; });
+      strip.addEventListener('mouseleave', () => { isPaused = false; });
+      strip.addEventListener('touchstart', () => { isPaused = true; }, { passive: true });
+      strip.addEventListener('touchend', () => {
+        setTimeout(() => { isPaused = false; }, 1500);
+      }, { passive: true });
+
+      storyAutoScrollTimer = setInterval(() => {
+        if (isPaused || strip.scrollWidth <= strip.clientWidth) return;
+        const maxScroll = strip.scrollWidth - strip.clientWidth;
+        if (strip.scrollLeft >= maxScroll - 4) {
+          strip.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          strip.scrollBy({ left: 190, behavior: 'smooth' });
+        }
+      }, 2800);
+    }
+
+    // --- Render Public Regulations ---
+    function renderRegulations() {
+      const container = document.getElementById('regulationsContainer');
+      const overallBadge = document.getElementById('regOverallBadge');
+      const hasReady = regulations.some(r => r.status === 'พร้อมดาวน์โหลด' && r.url);
+
+      if (overallBadge) {
+        if (hasReady) {
+          overallBadge.textContent = 'อัปเดตล่าสุด';
+          overallBadge.classList.remove('animate-pulse');
+        } else {
+          overallBadge.textContent = 'กำลังจัดทำ';
+          overallBadge.classList.add('animate-pulse');
+        }
+      }
+
+      if (regulations.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center py-6 font-bold text-inkBlue/70">ยังไม่มีรายการระเบียบการ</div>`;
+        return;
+      }
+
+      container.innerHTML = regulations.map(item => {
+        const isReady = item.status === 'พร้อมดาวน์โหลด' && item.url;
+        return `
+          <div class="bg-white/80 border-2 border-inkBlue rounded-xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="bg-inkBlue text-paper text-[10px] font-mono font-bold px-2 py-0.5 rounded">${item.level}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${isReady ? 'bg-inkPink/15 text-inkPink border-inkPink' : 'bg-gray-100 text-gray-600 border-gray-400'}">
+                  ${isReady ? 'พร้อมดาวน์โหลด' : 'กำลังจัดทำ'}
+                </span>
+              </div>
+              <h4 class="font-bold text-sm sm:text-base text-inkBlue mt-1.5">${item.title}</h4>
+              <p class="text-xs text-inkBlue/70 mt-0.5">${item.desc}</p>
+            </div>
+            ${isReady ? `
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 riso-btn-pink px-3.5 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-download"></i>ดาวน์โหลด
+              </a>
+            ` : `
+              <button onclick="showToast('${item.title} กำลังอยู่ระหว่างจัดทำ จะเปิดให้ดาวน์โหลดเร็วๆ นี้')" class="shrink-0 riso-btn-paper px-3 py-2 rounded-lg text-xs font-bold opacity-80">
+                <i class="fa-solid fa-clock mr-1 text-inkPink"></i>เร็วๆ นี้
+              </button>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- Render Public Checklist ---
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      if (!container) return;
+      container.innerHTML = checklistItems.map(item => {
+        const isChecked = !!checkedItems[item.id];
+        return `
+          <button onclick="toggleCheck('${item.id}')" class="text-left p-3.5 rounded-xl border-2 border-inkBlue transition-all flex items-start gap-3 ${isChecked ? 'bg-inkPink text-paper shadow-[3px_3px_0_#1E3A8A]' : 'bg-white text-inkBlue hover:bg-inkPink/10'}">
+            <span class="w-5 h-5 mt-0.5 shrink-0 rounded border-2 ${isChecked ? 'border-paper bg-paper text-inkPink' : 'border-inkBlue'} flex items-center justify-center text-xs font-bold">
+              ${isChecked ? '<i class="fa-solid fa-check"></i>' : ''}
+            </span>
+            <span class="text-xs sm:text-sm font-bold leading-snug ${isChecked ? 'line-through opacity-90' : ''}">${item.text}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleCheck(id) {
+      checkedItems[id] = !checkedItems[id];
+      localStorage.setItem('sukhabot_checks', JSON.stringify(checkedItems));
+      renderChecklist();
+    }
+
+    // --- Videos Helper & Render ---
+    function getYouTubeEmbedUrl(url) {
+      if (!url) return '';
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = url.match(regExp);
+      return match ? `https://www.youtube.com/embed/${match[1]}` : '';
+    }
+
+    function getGoogleDriveEmbedUrl(url) {
+      if (!url) return '';
+      const match = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([a-zA-Z0-9_-]+)/);
+      return match ? `https://drive.google.com/file/d/${match[1]}/preview` : '';
+    }
+
+    function isDirectVideoUrl(url) {
+      if (!url) return false;
+      return /\.(mp4|webm|ogg)(\?.*)?$/i.test(url.trim());
+    }
+
+    function renderVideos() {
+      const container = document.getElementById('videosContainer');
+      if (!container) return;
+      if (videos.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full text-center py-10 riso-card rounded-2xl">
+            <div class="text-xl sm:text-2xl font-bold text-inkBlue">ติดตามที่นี่เร็วๆ นี้</div>
+            <p class="text-xs sm:text-sm text-inkPink font-bold mt-1">ยังไม่มีวิดีโอประชาสัมพันธ์ (สามารถเพิ่มได้ในโหมด Admin)</p>
+          </div>`;
+        return;
+      }
+      container.innerHTML = videos.map(v => {
+        const ytEmbed = getYouTubeEmbedUrl(v.url);
+        const driveEmbed = getGoogleDriveEmbedUrl(v.url);
+        const isDirect = isDirectVideoUrl(v.url);
+
+        let playerHtml = '';
+        if (ytEmbed || driveEmbed) {
+          const embedSrc = ytEmbed || driveEmbed;
+          playerHtml = `
+            <div class="aspect-video w-full border-b-3 border-inkBlue bg-inkBlue/10">
+              <iframe src="${embedSrc}" title="${v.title}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>`;
+        } else if (isDirect) {
+          playerHtml = `
+            <div class="aspect-video w-full border-b-3 border-inkBlue bg-black">
+              <video src="${v.url}" controls playsinline class="w-full h-full object-contain"></video>
+            </div>`;
+        } else {
+          playerHtml = `
+            <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="aspect-video w-full border-b-3 border-inkBlue bg-inkBlue text-paper flex flex-col items-center justify-center gap-2 hover:bg-inkPink transition-colors">
+              <i class="fa-solid fa-circle-play text-4xl"></i>
+              <span class="text-xs font-bold">คลิกเพื่อเปิดดูวิดีโอ</span>
+            </a>`;
+        }
+
+        return `
+          <article class="riso-card rounded-2xl overflow-hidden flex flex-col bg-white">
+            ${playerHtml}
+            <div class="p-4 space-y-1">
+              <h4 class="font-bold text-base text-inkBlue">${v.title}</h4>
+              ${v.desc ? `<p class="text-xs text-inkBlue/80">${v.desc}</p>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // --- Pop-up Announcement Carousel ---
+    function renderSlides() {
+      const track = document.getElementById('slideTrack');
+      const dots = document.getElementById('slideDots');
+      document.getElementById('newsBadgeCount').textContent = newsList.length;
+
+      if (newsList.length === 0) {
+        track.innerHTML = `<div class="w-full shrink-0 p-10 text-center font-bold">ยังไม่มีข่าวประกาศในขณะนี้</div>`;
+        dots.innerHTML = '';
+        return;
+      }
+
+      if (currentSlide >= newsList.length) currentSlide = 0;
+
+      track.innerHTML = newsList.map(item => `
+        <div class="w-full shrink-0 flex flex-col">
+          ${item.image ? `
+            <div class="w-full h-48 sm:h-56 bg-inkBlue/10 border-b-3 border-inkBlue overflow-hidden">
+              <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/640x320/1E3A8A/F7F3E9?text=NEWS+UPDATE';" />
+            </div>
+          ` : ''}
+          <div class="p-5 sm:p-6 space-y-3 bg-paper">
+            <div class="flex items-center justify-between gap-2">
+              <span class="bg-inkPink text-paper text-xs font-bold px-3 py-1 rounded-full border-2 border-inkBlue">${item.tag}</span>
+              <span class="text-xs font-mono font-bold text-inkBlue/70">${item.meta || ''}</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-inkBlue leading-snug">${item.title}</h3>
+            <p class="text-sm text-inkBlue/90 leading-relaxed">${item.desc}</p>
+            ${item.linkUrl && item.linkText ? `
+              <div class="pt-1">
+                <a href="${item.linkUrl}" ${item.linkUrl.startsWith('#') ? 'onclick="closeAnnouncementModal()"' : 'target="_blank" rel="noopener noreferrer"'} class="riso-btn-pink px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2">
+                  <span>${item.linkText}</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      dots.innerHTML = newsList.map((_, idx) => `
+        <button onclick="goToSlide(${idx})" class="h-3 rounded-full border-2 border-inkBlue transition-all ${idx === currentSlide ? 'w-7 bg-inkPink' : 'w-3 bg-paper'}" aria-label="สไลด์ที่ ${idx + 1}"></button>
+      `).join('');
+
+      updateSlidePosition();
+    }
+
+    function updateSlidePosition() {
+      const track = document.getElementById('slideTrack');
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      const dots = document.querySelectorAll('#slideDots button');
+      dots.forEach((dot, idx) => {
+        if (idx === currentSlide) {
+          dot.classList.add('w-7', 'bg-inkPink');
+          dot.classList.remove('w-3', 'bg-paper');
+        } else {
+          dot.classList.remove('w-7', 'bg-inkPink');
+          dot.classList.add('w-3', 'bg-paper');
+        }
+      });
+    }
+
+    function nextSlide() {
+      if (newsList.length === 0) return;
+      currentSlide = (currentSlide + 1) % newsList.length;
+      updateSlidePosition();
+    }
+
+    function prevSlide() {
+      if (newsList.length === 0) return;
+      currentSlide = (currentSlide - 1 + newsList.length) % newsList.length;
+      updateSlidePosition();
+    }
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      updateSlidePosition();
+    }
+
+    function openAnnouncementModal() {
+      renderSlides();
+      const modal = document.getElementById('announcementModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAnnouncementModal() {
+      const hideCheckbox = document.getElementById('hideTodayCheckbox');
+      if (hideCheckbox && hideCheckbox.checked) {
+        const todayStr = new Date().toISOString().split('T')[0];
+        localStorage.setItem('sukhabot_hide_popup_date', todayStr);
+      }
+      const modal = document.getElementById('announcementModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Touch swipe support for Pop-up Carousel
+    let touchStartX = 0;
+    const slideViewport = document.getElementById('slideViewport');
+    slideViewport.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    slideViewport.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (diff < -45) nextSlide();
+      if (diff > 45) prevSlide();
+    }, { passive: true });
+
+    // --- Admin View & CRUD ---
+    const ADMIN_PASSWORD = 'skb2570';
+
+    function openAdminLoginModal() {
+      const modal = document.getElementById('adminLoginModal');
+      const input = document.getElementById('adminPasswordInput');
+      const err = document.getElementById('adminLoginError');
+      input.value = '';
+      err.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 100);
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById('adminLoginModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('adminPasswordInput');
+      const err = document.getElementById('adminLoginError');
+      if (input.value === ADMIN_PASSWORD) {
+        closeAdminLoginModal();
+        enterAdminView(true);
+        showToast('เข้าสู่ระบบ Admin สำเร็จ');
+      } else {
+        err.classList.remove('hidden');
+        input.focus();
+        input.select();
+      }
+    }
+
+    function enterAdminView(showAdmin) {
+      isAdminView = showAdmin;
+      document.getElementById('publicView').classList.toggle('hidden', isAdminView);
+      document.getElementById('adminView').classList.toggle('hidden', !isAdminView);
+      document.getElementById('toggleAdminText').textContent = isAdminView ? 'กลับหน้าเว็บ' : 'โหมด Admin';
+      if (isAdminView) {
+        renderAdminNewsList();
+        renderAdminScheduleList();
+        renderAdminRegList();
+        renderAdminChecklistList();
+        renderAdminVideoList();
+      } else {
+        renderSchedules();
+        renderRegulations();
+        renderChecklist();
+        renderVideos();
+        renderSlides();
+      }
+    }
+
+    function toggleAdminView() {
+      if (!isAdminView) {
+        openAdminLoginModal();
+      } else {
+        enterAdminView(false);
+      }
+    }
+
+    function switchAdminTab(tab) {
+      const isNews = tab === 'announcements';
+      const isSched = tab === 'schedules';
+      const isReg = tab === 'regulations';
+      const isCheck = tab === 'checklist';
+      const isVideo = tab === 'videos';
+      document.getElementById('adminNewsPanel').classList.toggle('hidden', !isNews);
+      document.getElementById('adminSchedulesPanel').classList.toggle('hidden', !isSched);
+      document.getElementById('adminRegsPanel').classList.toggle('hidden', !isReg);
+      document.getElementById('adminChecklistPanel').classList.toggle('hidden', !isCheck);
+      document.getElementById('adminVideosPanel').classList.toggle('hidden', !isVideo);
+      document.getElementById('adminTabNews').className = isNews ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
+      document.getElementById('adminTabSchedules').className = isSched ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
+      document.getElementById('adminTabRegs').className = isReg ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
+      document.getElementById('adminTabChecklist').className = isCheck ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
+      document.getElementById('adminTabVideos').className = isVideo ? 'riso-btn-pink px-4 py-2 rounded-xl text-sm font-bold' : 'riso-btn-paper px-4 py-2 rounded-xl text-sm font-bold';
+    }
+
+    // Admin News CRUD
+    function renderAdminNewsList() {
+      const list = document.getElementById('adminNewsList');
+      list.innerHTML = newsList.map(item => `
+        <div class="riso-card rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <span class="bg-inkPink text-paper text-[10px] font-bold px-2 py-0.5 rounded-full">${item.tag}</span>
+            <h4 class="font-bold text-inkBlue mt-1">${item.title}</h4>
+            <p class="text-xs text-inkBlue/80 mt-1 line-clamp-2">${item.desc}</p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-inkBlue/20">
+            <button onclick="editNews('${item.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold hover:opacity-90">แก้ไข</button>
+            <button onclick="deleteNews('${item.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold hover:bg-inkPink hover:text-paper">ลบ</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleSaveNews(e) {
+      e.preventDefault();
+      const id = document.getElementById('newsId').value;
+      const newItem = {
+        id: id || 'n_' + Date.now(),
+        tag: document.getElementById('newsTag').value.trim(),
+        title: document.getElementById('newsTitle').value.trim(),
+        desc: document.getElementById('newsDesc').value.trim(),
+        image: document.getElementById('newsImage').value.trim(),
+        meta: document.getElementById('newsMeta').value.trim(),
+        linkText: document.getElementById('newsLinkText').value.trim(),
+        linkUrl: document.getElementById('newsLinkUrl').value.trim()
+      };
+      if (id) {
+        newsList = newsList.map(n => n.id === id ? newItem : n);
+      } else {
+        newsList.unshift(newItem);
+      }
+      persistData('news');
+      clearNewsForm();
+      renderAdminNewsList();
+      renderSlides();
+      showToast('บันทึกสไลด์ข่าวประกาศเรียบร้อยแล้ว');
+    }
+
+    function editNews(id) {
+      const item = newsList.find(n => n.id === id);
+      if (!item) return;
+      document.getElementById('newsId').value = item.id;
+      document.getElementById('newsTag').value = item.tag;
+      document.getElementById('newsTitle').value = item.title;
+      document.getElementById('newsDesc').value = item.desc;
+      document.getElementById('newsImage').value = item.image || '';
+      document.getElementById('newsMeta').value = item.meta || '';
+      document.getElementById('newsLinkText').value = item.linkText || '';
+      document.getElementById('newsLinkUrl').value = item.linkUrl || '';
+      document.getElementById('newsFormTitle').textContent = 'แก้ไขสไลด์ข่าวประกาศ';
+    }
+
+    function deleteNews(id) {
+      newsList = newsList.filter(n => n.id !== id);
+      persistData('news');
+      renderAdminNewsList();
+      renderSlides();
+      showToast('ลบสไลด์ข่าวแล้ว');
+    }
+
+    function clearNewsForm() {
+      document.getElementById('newsForm').reset();
+      document.getElementById('newsId').value = '';
+      document.getElementById('newsFormTitle').textContent = 'เพิ่มสไลด์ข่าวประกาศใหม่';
+    }
+
+    // Admin Schedule CRUD
+    function renderAdminScheduleList() {
+      const list = document.getElementById('adminScheduleList');
+      list.innerHTML = schedules.map(s => `
+        <div class="riso-card rounded-xl p-4 flex flex-col justify-between gap-2">
+          <div>
+            <span class="bg-inkBlue text-paper text-[10px] font-bold px-2 py-0.5 rounded">${s.level}</span>
+            <span class="text-xs font-bold text-inkPink ml-1">${s.status}</span>
+            <h4 class="font-bold text-inkBlue mt-1">${s.program}</h4>
+            <p class="text-xs text-inkBlue/80">รับสมัคร: ${s.registerDate} | สอบ: ${s.examDate}</p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-inkBlue/20">
+            <button onclick="editSchedule('${s.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข</button>
+            <button onclick="deleteSchedule('${s.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleSaveSchedule(e) {
+      e.preventDefault();
+      const id = document.getElementById('schedId').value;
+      const item = {
+        id: id || 's_' + Date.now(),
+        level: document.getElementById('schedLevel').value,
+        category: document.getElementById('schedCategory').value.trim(),
+        program: document.getElementById('schedProgram').value.trim(),
+        registerDate: document.getElementById('schedRegister').value.trim(),
+        examDate: document.getElementById('schedExam').value.trim(),
+        announceDate: document.getElementById('schedAnnounce').value.trim(),
+        reportDate: document.getElementById('schedReport').value.trim(),
+        enrollDate: document.getElementById('schedEnroll').value.trim(),
+        status: document.getElementById('schedStatus').value
+      };
+      if (id) {
+        schedules = schedules.map(s => s.id === id ? item : s);
+      } else {
+        schedules.push(item);
+      }
+      persistData('schedules');
+      clearScheduleForm();
+      renderAdminScheduleList();
+      renderSchedules();
+      showToast('บันทึกตารางรับสมัครเรียบร้อยแล้ว');
+    }
+
+    function editSchedule(id) {
+      const s = schedules.find(item => item.id === id);
+      if (!s) return;
+      document.getElementById('schedId').value = s.id;
+      document.getElementById('schedLevel').value = s.level;
+      document.getElementById('schedCategory').value = s.category;
+      document.getElementById('schedProgram').value = s.program;
+      document.getElementById('schedRegister').value = s.registerDate;
+      document.getElementById('schedExam').value = s.examDate;
+      document.getElementById('schedAnnounce').value = s.announceDate;
+      document.getElementById('schedReport').value = s.reportDate;
+      document.getElementById('schedEnroll').value = s.enrollDate;
+      document.getElementById('schedStatus').value = s.status;
+      document.getElementById('scheduleFormTitle').textContent = 'แก้ไขรายการปฏิทินรับสมัคร';
+    }
+
+    function deleteSchedule(id) {
+      schedules = schedules.filter(s => s.id !== id);
+      persistData('schedules');
+      renderAdminScheduleList();
+      renderSchedules();
+      showToast('ลบรายการตารางแล้ว');
+    }
+
+    function clearScheduleForm() {
+      document.getElementById('scheduleForm').reset();
+      document.getElementById('schedId').value = '';
+      document.getElementById('scheduleFormTitle').textContent = 'เพิ่มรายการปฏิทินรับสมัคร';
+    }
+
+    // Admin Regulations CRUD
+    function renderAdminRegList() {
+      const list = document.getElementById('adminRegList');
+      list.innerHTML = regulations.map(r => `
+        <div class="riso-card rounded-xl p-4 flex flex-col justify-between gap-2">
+          <div>
+            <span class="bg-inkBlue text-paper text-[10px] font-bold px-2 py-0.5 rounded">${r.level}</span>
+            <span class="text-xs font-bold text-inkPink ml-1">${r.status}</span>
+            <h4 class="font-bold text-inkBlue mt-1">${r.title}</h4>
+            <p class="text-xs text-inkBlue/80 mt-0.5">${r.desc}</p>
+            <p class="text-[11px] font-mono text-inkBlue/60 mt-1 truncate">
+              <i class="fa-solid fa-link mr-1"></i>${r.url || 'ยังไม่ได้ใส่ลิงก์ไฟล์'}
+            </p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-inkBlue/20">
+            <button onclick="editRegulation('${r.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข / ใส่ลิงก์</button>
+            <button onclick="deleteRegulation('${r.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleSaveRegulation(e) {
+      e.preventDefault();
+      const id = document.getElementById('regId').value;
+      const item = {
+        id: id || 'r_' + Date.now(),
+        level: document.getElementById('regLevel').value,
+        title: document.getElementById('regTitle').value.trim(),
+        desc: document.getElementById('regDesc').value.trim(),
+        url: document.getElementById('regUrl').value.trim(),
+        status: document.getElementById('regStatus').value
+      };
+      if (id) {
+        regulations = regulations.map(r => r.id === id ? item : r);
+      } else {
+        regulations.push(item);
+      }
+      persistData('regulations');
+      clearRegForm();
+      renderAdminRegList();
+      renderRegulations();
+      showToast('บันทึกข้อมูลระเบียบการเรียบร้อยแล้ว');
+    }
+
+    function editRegulation(id) {
+      const r = regulations.find(item => item.id === id);
+      if (!r) return;
+      document.getElementById('regId').value = r.id;
+      document.getElementById('regLevel').value = r.level;
+      document.getElementById('regTitle').value = r.title;
+      document.getElementById('regDesc').value = r.desc;
+      document.getElementById('regUrl').value = r.url || '';
+      document.getElementById('regStatus').value = r.status;
+      document.getElementById('regFormTitle').textContent = 'แก้ไขไฟล์ระเบียบการ';
+    }
+
+    function deleteRegulation(id) {
+      regulations = regulations.filter(r => r.id !== id);
+      persistData('regulations');
+      renderAdminRegList();
+      renderRegulations();
+      showToast('ลบรายการระเบียบการแล้ว');
+    }
+
+    function clearRegForm() {
+      document.getElementById('regForm').reset();
+      document.getElementById('regId').value = '';
+      document.getElementById('regFormTitle').textContent = 'เพิ่ม / แก้ไขไฟล์ระเบียบการ';
+    }
+
+    // Admin Checklist CRUD
+    function renderAdminChecklistList() {
+      const list = document.getElementById('adminChecklistList');
+      list.innerHTML = checklistItems.map(c => `
+        <div class="riso-card rounded-xl p-4 flex items-center justify-between gap-3">
+          <div class="font-bold text-sm text-inkBlue">${c.text}</div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="editChecklistItem('${c.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข</button>
+            <button onclick="deleteChecklistItem('${c.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleSaveChecklistItem(e) {
+      e.preventDefault();
+      const id = document.getElementById('checkId').value;
+      const item = {
+        id: id || 'c_' + Date.now(),
+        text: document.getElementById('checkText').value.trim()
+      };
+      if (id) {
+        checklistItems = checklistItems.map(c => c.id === id ? item : c);
+      } else {
+        checklistItems.push(item);
+      }
+      persistData('checklist');
+      clearChecklistForm();
+      renderAdminChecklistList();
+      renderChecklist();
+      showToast('บันทึกรายการเอกสารเรียบร้อยแล้ว');
+    }
+
+    function editChecklistItem(id) {
+      const c = checklistItems.find(item => item.id === id);
+      if (!c) return;
+      document.getElementById('checkId').value = c.id;
+      document.getElementById('checkText').value = c.text;
+      document.getElementById('checklistFormTitle').textContent = 'แก้ไขรายการเอกสาร';
+    }
+
+    function deleteChecklistItem(id) {
+      checklistItems = checklistItems.filter(c => c.id !== id);
+      persistData('checklist');
+      renderAdminChecklistList();
+      renderChecklist();
+      showToast('ลบรายการเอกสารแล้ว');
+    }
+
+    function clearChecklistForm() {
+      document.getElementById('checklistForm').reset();
+      document.getElementById('checkId').value = '';
+      document.getElementById('checklistFormTitle').textContent = 'เพิ่มรายการเอกสารที่ต้องเตรียม';
+    }
+
+    // Admin Videos CRUD
+    function renderAdminVideoList() {
+      const list = document.getElementById('adminVideoList');
+      if (!list) return;
+      list.innerHTML = videos.map(v => `
+        <div class="riso-card rounded-xl p-4 flex flex-col justify-between gap-2">
+          <div>
+            <h4 class="font-bold text-inkBlue">${v.title}</h4>
+            <p class="text-xs text-inkBlue/80 mt-0.5">${v.desc || ''}</p>
+            <p class="text-[11px] font-mono text-inkBlue/60 mt-1 truncate"><i class="fa-solid fa-link mr-1"></i>${v.url}</p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-inkBlue/20">
+            <button onclick="editVideo('${v.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข</button>
+            <button onclick="deleteVideo('${v.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleSaveVideo(e) {
+      e.preventDefault();
+      const id = document.getElementById('videoId').value;
+      const item = {
+        id: id || 'v_' + Date.now(),
+        title: document.getElementById('videoTitle').value.trim(),
+        url: document.getElementById('videoUrl').value.trim(),
+        desc: document.getElementById('videoDesc').value.trim()
+      };
+      if (id) {
+        videos = videos.map(v => v.id === id ? item : v);
+      } else {
+        videos.push(item);
+      }
+      persistData('videos');
+      clearVideoForm();
+      renderAdminVideoList();
+      renderVideos();
+      showToast('บันทึกวิดีโอเรียบร้อยแล้ว');
+    }
+
+    function editVideo(id) {
+      const v = videos.find(item => item.id === id);
+      if (!v) return;
+      document.getElementById('videoId').value = v.id;
+      document.getElementById('videoTitle').value = v.title;
+      document.getElementById('videoUrl').value = v.url;
+      document.getElementById('videoDesc').value = v.desc || '';
+      document.getElementById('videoFormTitle').textContent = 'แก้ไขวิดีโอ';
+    }
+
+    function deleteVideo(id) {
+      videos = videos.filter(v => v.id !== id);
+      persistData('videos');
+      renderAdminVideoList();
+      renderVideos();
+      showToast('ลบวิดีโอแล้ว');
+    }
+
+    function clearVideoForm() {
+      document.getElementById('videoForm').reset();
+      document.getElementById('videoId').value = '';
+      document.getElementById('videoFormTitle').textContent = 'เพิ่มวิดีโอใหม่ (YouTube)';
+    }
+
+    function openAddVideoShortcut() {
+      if (!isAdminView) {
+        openAdminLoginModal();
+        showToast('กรุณาเข้าสู่ระบบ Admin เพื่อเพิ่มวิดีโอ');
+      } else {
+        switchAdminTab('videos');
+        clearVideoForm();
+        document.getElementById('videoTitle').focus();
+      }
+    }
+
+    function resetToDefaultData() {
+      schedules = [...DEFAULT_SCHEDULES];
+      newsList = [...DEFAULT_NEWS];
+      regulations = [...DEFAULT_REGULATIONS];
+      checklistItems = [...DEFAULT_CHECKLIST];
+      videos = [...DEFAULT_VIDEOS];
+      localStorage.removeItem('sukhabot_hide_popup_date');
+      persistData();
+      renderAdminNewsList();
+      renderAdminScheduleList();
+      renderAdminRegList();
+      renderAdminChecklistList();
+      renderAdminVideoList();
+      renderSchedules();
+      renderRegulations();
+      renderChecklist();
+      renderVideos();
+      renderSlides();
+      showToast('คืนค่าข้อมูลเริ่มต้นเรียบร้อย');
+    }
+
+    // --- Initialize on Load ---
+    window.onload = () => {
+      renderStoryStrip();
+      renderSchedules();
+      renderRegulations();
+      renderChecklist();
+      renderVideos();
+      renderSlides();
+      loadFromGoogleSheet();
+
+      // แสดง Pop-up อัตโนมัติหากผู้ใช้ไม่ได้ติ๊ก "ไม่ต้องแสดงอีกในวันนี้"
+      const todayStr = new Date().toISOString().split('T')[0];
+      const hiddenDate = localStorage.getItem('sukhabot_hide_popup_date');
+      if (hiddenDate !== todayStr && newsList.length > 0) {
+        setTimeout(() => openAnnouncementModal(), 500);
+      }
+    };
+  </script>
+</body>
+</html>
