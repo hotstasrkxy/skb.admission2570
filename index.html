@@ -124,6 +124,32 @@
       animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     }
 
+    /* ไอคอน HOT กระพริบ */
+    @keyframes hotBlink {
+      0%, 100% {
+        transform: scale(1) rotate(-3deg);
+        box-shadow: 2px 2px 0px #1E3A8A;
+      }
+      50% {
+        transform: scale(1.12) rotate(3deg);
+        box-shadow: 0 0 12px rgba(239, 68, 68, 0.85), 2px 2px 0px #1E3A8A;
+      }
+    }
+    .hot-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: linear-gradient(135deg, #EF4444, #FF2E93);
+      color: #FFFFFF;
+      border: 2px solid #1E3A8A;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+      animation: hotBlink 0.9s ease-in-out infinite;
+    }
+
     @keyframes heroCtaPulse {
       0%, 100% {
         transform: translate(0, 0) scale(1);
@@ -575,29 +601,35 @@
             <label class="block text-xs font-bold mb-1">ลิงก์ปลายทาง (URL)</label>
             <input type="text" id="newsLinkUrl" placeholder="https://... หรือ #regulations-section" class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
           </div>
+          <div class="sm:col-span-2 flex items-center gap-2 bg-red-50 border-2 border-red-400 rounded-xl px-3 py-2">
+            <input type="checkbox" id="newsIsHot" class="w-4 h-4 accent-red-600 rounded" />
+            <label for="newsIsHot" class="text-xs font-bold text-red-700 cursor-pointer select-none flex items-center gap-1.5">
+              <span class="hot-badge"><i class="fa-solid fa-fire"></i>HOT</span> แสดงไอคอน HOT กระพริบที่ข่าวนี้
+            </label>
+          </div>
         </div>
         <div class="flex gap-2">
-          <button type="submit" class="riso-btn-pink px-5 py-2.5 rounded-xl text-sm font-bold"><i class="fa-solid fa-save mr-1"></i> บันทึกสไลด์ข่าว</button>
+          <button type="submit" class="riso-btn-pink px-5 py-2.5 rounded-xl text-sm font-bold"><i class="fa-solid fa-save mr-1"></i> บันทึกข่าวประกาศ</button>
           <button type="button" onclick="clearNewsForm()" class="riso-btn-paper px-4 py-2.5 rounded-xl text-sm font-bold">ยกเลิก</button>
         </div>
       </form>
       <div id="adminNewsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </div>
 
-    <!-- Admin Panel: Stories (GIF Gallery) -->
+    <!-- Admin Panel: Stories (GIF) -->
     <div id="adminStoriesPanel" class="hidden space-y-6">
       <form id="storyForm" onsubmit="handleSaveStory(event)" class="riso-card rounded-2xl p-6 space-y-4">
         <h3 class="text-lg font-bold text-inkBlue" id="storyFormTitle">เพิ่มภาพ GIF ประชาสัมพันธ์ &amp; สรุปปฏิทิน</h3>
         <input type="hidden" id="storyId" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold mb-1">หัวข้อใต้ภาพ</label>
-            <input type="text" id="storyTitle" placeholder="เช่น ปฏิทินรับสมัคร ม.1 และ ม.4 ปี 2570" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+            <label class="block text-xs font-bold mb-1">ชื่อภาพ / หัวข้อสั้น</label>
+            <input type="text" id="storyTitle" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1">ชื่อไฟล์ (.gif) หรือลิงก์รูปภาพ (Google Drive ได้)</label>
+            <label class="block text-xs font-bold mb-1">ชื่อไฟล์ภาพ หรือ ลิงก์รูปภาพ (Google Drive ได้)</label>
             <div class="flex gap-2">
-              <input type="text" id="storyFile" placeholder="1..gif หรือ https://..." required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+              <input type="text" id="storyFile" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
               <label class="shrink-0 riso-btn-blue px-3 py-2 rounded-lg text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-cloud-arrow-up"></i><span>อัปโหลด</span>
                 <input type="file" accept="image/*" class="hidden" onchange="handleFileUpload(event, 'storyFile', 'storyUploadStatus')" />
@@ -606,12 +638,12 @@
             <p id="storyUploadStatus" class="hidden text-[11px] font-bold text-inkPink mt-1"></p>
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1">ลิงก์ปลายทางเมื่อคลิกภาพ</label>
-            <input type="text" id="storyLinkUrl" placeholder="เช่น #regulations-section หรือ https://..." class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+            <label class="block text-xs font-bold mb-1">ลิงก์ปลายทาง (ไม่บังคับ)</label>
+            <input type="text" id="storyLinkUrl" placeholder="#schedule-section หรือ https://..." class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1">สีพื้นหลังสำรอง (Hex ไม่ต้องมี #)</label>
-            <input type="text" id="storyBg" placeholder="เช่น FF2E93" value="FF2E93" class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm font-mono" />
+            <label class="block text-xs font-bold mb-1">สีพื้นหลังสำรอง (Hex ไม่มี #)</label>
+            <input type="text" id="storyBg" value="FF2E93" class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm font-mono" />
           </div>
         </div>
         <div class="flex gap-2">
@@ -656,16 +688,22 @@
               <option value="ปิดรับแล้ว">ปิดรับแล้ว</option>
             </select>
           </div>
+          <div class="sm:col-span-2 flex items-center gap-2 bg-red-50 border-2 border-red-400 rounded-xl px-3 py-2">
+            <input type="checkbox" id="schedIsHot" class="w-4 h-4 accent-red-600 rounded" />
+            <label for="schedIsHot" class="text-xs font-bold text-red-700 cursor-pointer select-none flex items-center gap-1.5">
+              <span class="hot-badge"><i class="fa-solid fa-fire"></i>HOT</span> แสดงไอคอน HOT กระพริบที่การ์ดตารางรับสมัครนี้
+            </label>
+          </div>
         </div>
         <div class="flex gap-2">
-          <button type="submit" class="riso-btn-pink px-5 py-2.5 rounded-xl text-sm font-bold"><i class="fa-solid fa-save mr-1"></i> บันทึกข้อมูลตาราง</button>
+          <button type="submit" class="riso-btn-pink px-5 py-2.5 rounded-xl text-sm font-bold"><i class="fa-solid fa-save mr-1"></i> บันทึกตารางรับสมัคร</button>
           <button type="button" onclick="clearScheduleForm()" class="riso-btn-paper px-4 py-2.5 rounded-xl text-sm font-bold">ยกเลิก</button>
         </div>
       </form>
       <div id="adminScheduleList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </div>
 
-    <!-- Admin Panel: Regulations -->
+    <!-- Admin Panel: Regulations (PDF) -->
     <div id="adminRegsPanel" class="hidden space-y-6">
       <form id="regForm" onsubmit="handleSaveRegulation(event)" class="riso-card rounded-2xl p-6 space-y-4">
         <h3 class="text-lg font-bold text-inkBlue" id="regFormTitle">เพิ่ม / แก้ไขไฟล์ระเบียบการ</h3>
@@ -676,34 +714,39 @@
             <select id="regLevel" class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm font-bold">
               <option value="ม.1">ม.1</option>
               <option value="ม.4">ม.4</option>
-              <option value="ทั้งหมด">ทั้งหมด</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1">สถานะไฟล์</label>
+            <label class="block text-xs font-bold mb-1">สถานะ</label>
             <select id="regStatus" class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm font-bold">
               <option value="กำลังจัดทำ">กำลังจัดทำ</option>
               <option value="พร้อมดาวน์โหลด">พร้อมดาวน์โหลด</option>
             </select>
           </div>
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold mb-1">ชื่อเอกสารระเบียบการ</label>
+            <label class="block text-xs font-bold mb-1">ชื่อระเบียบการ</label>
             <input type="text" id="regTitle" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
           </div>
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold mb-1">รายละเอียดสั้นๆ</label>
-            <input type="text" id="regDesc" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+            <label class="block text-xs font-bold mb-1">รายละเอียดสั้น ๆ</label>
+            <input type="text" id="regDesc" class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
           </div>
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold mb-1">ลิงก์ไฟล์ PDF</label>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input type="url" id="regUrl" placeholder="https://drive.google.com/file/d/..." class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
-              <label class="shrink-0 riso-btn-blue px-4 py-2 rounded-lg text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5">
+            <label class="block text-xs font-bold mb-1">ลิงก์ไฟล์ PDF (Google Drive ได้)</label>
+            <div class="flex gap-2">
+              <input type="text" id="regUrl" placeholder="https://..." class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+              <label class="shrink-0 riso-btn-blue px-3 py-2 rounded-lg text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-cloud-arrow-up"></i><span>อัปโหลด PDF</span>
-                <input type="file" accept="application/pdf,image/*" class="hidden" onchange="handleFileUpload(event, 'regUrl', 'regUploadStatus', 'regStatus')" />
+                <input type="file" accept="application/pdf" class="hidden" onchange="handleFileUpload(event, 'regUrl', 'regUploadStatus', 'regStatus')" />
               </label>
             </div>
             <p id="regUploadStatus" class="hidden text-[11px] font-bold text-inkPink mt-1"></p>
+          </div>
+          <div class="sm:col-span-2 flex items-center gap-2 bg-red-50 border-2 border-red-400 rounded-xl px-3 py-2">
+            <input type="checkbox" id="regIsHot" class="w-4 h-4 accent-red-600 rounded" />
+            <label for="regIsHot" class="text-xs font-bold text-red-700 cursor-pointer select-none flex items-center gap-1.5">
+              <span class="hot-badge"><i class="fa-solid fa-fire"></i>HOT</span> แสดงไอคอน HOT กระพริบที่ระเบียบการนี้
+            </label>
           </div>
         </div>
         <div class="flex gap-2">
@@ -748,13 +791,13 @@
               <label class="shrink-0 riso-btn-blue px-3 py-2 rounded-lg text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-cloud-arrow-up"></i><span>อัปโหลด</span>
                 <input type="file" accept="video/mp4,video/webm,video/*" class="hidden" onchange="handleFileUpload(event, 'videoUrl', 'videoUploadStatus')" />
-              </label>
-            </div>
-            <p id="videoUploadStatus" class="hidden text-[11px] font-bold text-inkPink mt-1"></p>
+            <p id="regUploadStatus" class="hidden text-[11px] font-bold text-inkPink mt-1"></p>
           </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-bold mb-1">คำอธิบายสั้นๆ</label>
-            <input type="text" id="videoDesc" class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+          <div class="sm:col-span-2 flex items-center gap-2 bg-red-50 border-2 border-red-400 rounded-xl px-3 py-2">
+            <input type="checkbox" id="regIsHot" class="w-4 h-4 accent-red-600 rounded" />
+            <label for="regIsHot" class="text-xs font-bold text-red-700 cursor-pointer select-none flex items-center gap-1.5">
+              <span class="hot-badge"><i class="fa-solid fa-fire"></i>HOT</span> แสดงไอคอน HOT กระพริบที่ระเบียบการนี้
+            </label>
           </div>
         </div>
         <div class="flex gap-2">
@@ -798,6 +841,12 @@
             <label class="block text-xs font-bold mb-1">ลิงก์เพิ่มเติม (ไม่บังคับ)</label>
             <input type="text" id="otherNewsLinkUrl" placeholder="https://..." class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
           </div>
+          <div class="sm:col-span-2 flex items-center gap-2 bg-red-50 border-2 border-red-400 rounded-xl px-3 py-2">
+            <input type="checkbox" id="otherNewsIsHot" class="w-4 h-4 accent-red-600 rounded" />
+            <label for="otherNewsIsHot" class="text-xs font-bold text-red-700 cursor-pointer select-none flex items-center gap-1.5">
+              <span class="hot-badge"><i class="fa-solid fa-fire"></i>HOT</span> แสดงไอคอน HOT กระพริบที่ข่าวสารนี้
+            </label>
+          </div>
         </div>
         <div class="flex gap-2">
           <button type="submit" class="riso-btn-pink px-5 py-2.5 rounded-xl text-sm font-bold"><i class="fa-solid fa-save mr-1"></i> บันทึกข่าวสาร</button>
@@ -815,6 +864,12 @@
         <div class="space-y-4">
           <div><label class="block text-xs font-bold mb-1">คำถาม (Q)</label><input type="text" id="faqQuestion" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" /></div>
           <div><label class="block text-xs font-bold mb-1">คำตอบ (A)</label><textarea id="faqAnswer" rows="3" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm"></textarea></div>
+          <div class="flex items-center gap-2 bg-red-50 border-2 border-red-400 rounded-xl px-3 py-2">
+            <input type="checkbox" id="faqIsHot" class="w-4 h-4 accent-red-600 rounded" />
+            <label for="faqIsHot" class="text-xs font-bold text-red-700 cursor-pointer select-none flex items-center gap-1.5">
+              <span class="hot-badge"><i class="fa-solid fa-fire"></i>HOT</span> แสดงไอคอน HOT กระพริบที่คำถามนี้
+            </label>
+          </div>
         </div>
         <div class="flex gap-2">
           <button type="submit" class="riso-btn-pink px-5 py-2.5 rounded-xl text-sm font-bold"><i class="fa-solid fa-save mr-1"></i> บันทึก Q&amp;A</button>
@@ -1000,6 +1055,14 @@
       const driveMatch = trimmed.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
       if (driveMatch) return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
       return trimmed;
+    }
+
+    function isItemHot(item) {
+      return item && (item.isHot === true || item.isHot === 'true');
+    }
+
+    function renderHotBadge() {
+      return `<span class="hot-badge shrink-0"><i class="fa-solid fa-fire"></i>HOT</span>`;
     }
 
     function persistData(syncSheetName) {
@@ -1560,6 +1623,7 @@
               <div class="flex items-center gap-2 mb-1">
                 <span class="bg-inkBlue text-paper text-xs font-mono font-bold px-2.5 py-0.5 rounded-md">${item.level}</span>
                 <span class="text-xs font-bold text-inkPink">${item.category}</span>
+                ${isItemHot(item) ? renderHotBadge() : ''}
               </div>
               <h4 class="text-lg font-bold text-inkBlue leading-snug">${item.program}</h4>
             </div>
@@ -1652,6 +1716,7 @@
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${isReady ? 'bg-inkPink/15 text-inkPink border-inkPink' : 'bg-gray-100 text-gray-600 border-gray-400'}">
                   ${isReady ? 'พร้อมดาวน์โหลด' : 'กำลังจัดทำ'}
                 </span>
+                ${isItemHot(item) ? renderHotBadge() : ''}
               </div>
               <h4 class="font-bold text-sm sm:text-base text-inkBlue mt-1.5">${item.title}</h4>
               <p class="text-xs text-inkBlue/70 mt-0.5">${item.desc || ''}</p>
@@ -1759,7 +1824,10 @@
             </button>
             <div class="p-4 flex-1 flex flex-col justify-between gap-3">
               <div class="space-y-1.5">
-                <span class="inline-block bg-inkPink text-paper text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-inkBlue">${item.tag || 'ข่าวสาร'}</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="inline-block bg-inkPink text-paper text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-inkBlue">${item.tag || 'ข่าวสาร'}</span>
+                  ${isItemHot(item) ? renderHotBadge() : ''}
+                </div>
                 <h4 class="font-bold text-base text-inkBlue leading-snug">${item.title}</h4>
                 ${item.desc ? `<p class="text-xs text-inkBlue/80 leading-relaxed">${item.desc}</p>` : ''}
               </div>
@@ -1781,7 +1849,7 @@
       container.innerHTML = faqs.map(item => `
         <details class="group bg-white/90 border-2 border-inkBlue rounded-xl overflow-hidden shadow-[3px_3px_0_#1E3A8A]">
           <summary class="p-4 font-bold text-sm sm:text-base text-inkBlue cursor-pointer select-none flex items-center justify-between gap-3 hover:bg-inkPink/10">
-            <span class="flex items-start gap-2.5"><span class="shrink-0 bg-inkPink text-paper text-xs font-mono px-2 py-0.5 rounded border border-inkBlue mt-0.5">Q</span><span>${item.question}</span></span>
+            <span class="flex items-start gap-2.5 flex-wrap"><span class="shrink-0 bg-inkPink text-paper text-xs font-mono px-2 py-0.5 rounded border border-inkBlue mt-0.5">Q</span><span>${item.question}</span>${isItemHot(item) ? renderHotBadge() : ''}</span>
             <i class="fa-solid fa-chevron-down text-inkPink text-xs transition-transform group-open:rotate-180 shrink-0"></i>
           </summary>
           <div class="px-4 pb-4 pt-2 border-t border-dashed border-inkBlue/25 text-xs sm:text-sm text-inkBlue/90 flex items-start gap-2.5 bg-paper/50">
@@ -1809,7 +1877,10 @@
           ${n.image ? `<img src="${getDirectImageUrl(n.image)}" alt="${n.title}" class="w-full h-48 sm:h-56 object-cover border-b-3 border-inkBlue bg-white" />` : ''}
           <div class="p-5 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="bg-inkPink text-paper text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-inkBlue">${n.tag || 'ประกาศ'}</span>
+              <div class="flex items-center gap-1.5">
+                <span class="bg-inkPink text-paper text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-inkBlue">${n.tag || 'ประกาศ'}</span>
+                ${isItemHot(n) ? renderHotBadge() : ''}
+              </div>
               ${n.meta ? `<span class="text-[11px] font-mono text-inkBlue/70">${n.meta}</span>` : ''}
             </div>
             <h4 class="text-lg font-bold text-inkBlue leading-snug">${n.title}</h4>
@@ -1982,16 +2053,18 @@
 
     // News CRUD
     function renderAdminNewsList() {
-      document.getElementById('adminNewsList').innerHTML = newsList.map(n => `
+      const list = document.getElementById('adminNewsList');
+      if (!list) return;
+      list.innerHTML = newsList.map(n => `
         <div class="riso-card rounded-xl p-4 flex flex-col justify-between gap-2">
-          <div><span class="bg-inkPink text-paper text-[10px] font-bold px-2 py-0.5 rounded">${n.tag}</span><h4 class="font-bold text-inkBlue mt-1">${n.title}</h4><p class="text-xs text-inkBlue/80 mt-0.5 line-clamp-2">${n.desc}</p></div>
+          <div><div class="flex items-center gap-1.5"><span class="bg-inkPink text-paper text-[10px] font-bold px-2 py-0.5 rounded">${n.tag}</span>${isItemHot(n) ? renderHotBadge() : ''}</div><h4 class="font-bold text-inkBlue mt-1">${n.title}</h4><p class="text-xs text-inkBlue/80 mt-0.5 line-clamp-2">${n.desc}</p></div>
           <div class="flex gap-2 pt-2 border-t border-inkBlue/20"><button onclick="editNews('${n.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข</button><button onclick="deleteNews('${n.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button></div>
         </div>`).join('');
     }
     function handleSaveNews(e) {
       e.preventDefault();
       const id = document.getElementById('newsId').value;
-      const item = { id: id || 'n_' + Date.now(), tag: document.getElementById('newsTag').value.trim(), title: document.getElementById('newsTitle').value.trim(), desc: document.getElementById('newsDesc').value.trim(), image: document.getElementById('newsImage').value.trim(), meta: document.getElementById('newsMeta').value.trim(), linkText: document.getElementById('newsLinkText').value.trim(), linkUrl: document.getElementById('newsLinkUrl').value.trim() };
+      const item = { id: id || 'n_' + Date.now(), tag: document.getElementById('newsTag').value.trim(), title: document.getElementById('newsTitle').value.trim(), desc: document.getElementById('newsDesc').value.trim(), image: document.getElementById('newsImage').value.trim(), meta: document.getElementById('newsMeta').value.trim(), linkText: document.getElementById('newsLinkText').value.trim(), linkUrl: document.getElementById('newsLinkUrl').value.trim(), isHot: document.getElementById('newsIsHot').checked };
       newsList = id ? newsList.map(n => n.id === id ? item : n) : [item, ...newsList];
       persistData('news'); clearNewsForm(); renderAdminNewsList(); renderSlides(); showToast('บันทึกสไลด์ข่าวเรียบร้อยแล้ว');
     }
@@ -2000,6 +2073,7 @@
       document.getElementById('newsId').value = n.id; document.getElementById('newsTag').value = n.tag; document.getElementById('newsTitle').value = n.title;
       document.getElementById('newsDesc').value = n.desc; document.getElementById('newsImage').value = n.image || ''; document.getElementById('newsMeta').value = n.meta || '';
       document.getElementById('newsLinkText').value = n.linkText || ''; document.getElementById('newsLinkUrl').value = n.linkUrl || '';
+      document.getElementById('newsIsHot').checked = isItemHot(n);
       document.getElementById('newsFormTitle').textContent = 'แก้ไขสไลด์ข่าวประกาศ';
     }
     function deleteNews(id) { newsList = newsList.filter(n => n.id !== id); persistData('news'); renderAdminNewsList(); renderSlides(); showToast('ลบสไลด์ข่าวแล้ว'); }
@@ -2007,16 +2081,18 @@
 
     // Schedules CRUD
     function renderAdminScheduleList() {
-      document.getElementById('adminScheduleList').innerHTML = schedules.map(s => `
+      const list = document.getElementById('adminScheduleList');
+      if (!list) return;
+      list.innerHTML = schedules.map(s => `
         <div class="riso-card rounded-xl p-4 flex flex-col justify-between gap-2">
-          <div><span class="bg-inkBlue text-paper text-[10px] font-bold px-2 py-0.5 rounded">${s.level}</span> <span class="text-xs font-bold text-inkPink">${s.status}</span><h4 class="font-bold text-inkBlue mt-1">${s.program}</h4><p class="text-xs text-inkBlue/80">รับสมัคร: ${s.registerDate} | สอบ: ${s.examDate}</p></div>
+          <div><div class="flex items-center gap-1.5"><span class="bg-inkBlue text-paper text-[10px] font-bold px-2 py-0.5 rounded">${s.level}</span> <span class="text-xs font-bold text-inkPink">${s.status}</span>${isItemHot(s) ? renderHotBadge() : ''}</div><h4 class="font-bold text-inkBlue mt-1">${s.program}</h4><p class="text-xs text-inkBlue/80">รับสมัคร: ${s.registerDate} | สอบ: ${s.examDate}</p></div>
           <div class="flex gap-2 pt-2 border-t border-inkBlue/20"><button onclick="editSchedule('${s.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข</button><button onclick="deleteSchedule('${s.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button></div>
         </div>`).join('');
     }
     function handleSaveSchedule(e) {
       e.preventDefault();
       const id = document.getElementById('schedId').value;
-      const item = { id: id || 's_' + Date.now(), level: document.getElementById('schedLevel').value, category: document.getElementById('schedCategory').value.trim(), program: document.getElementById('schedProgram').value.trim(), registerDate: document.getElementById('schedRegister').value.trim(), examDate: document.getElementById('schedExam').value.trim(), announceDate: document.getElementById('schedAnnounce').value.trim(), reportDate: document.getElementById('schedReport').value.trim(), enrollDate: document.getElementById('schedEnroll').value.trim(), status: document.getElementById('schedStatus').value };
+      const item = { id: id || 's_' + Date.now(), level: document.getElementById('schedLevel').value, category: document.getElementById('schedCategory').value.trim(), program: document.getElementById('schedProgram').value.trim(), registerDate: document.getElementById('schedRegister').value.trim(), examDate: document.getElementById('schedExam').value.trim(), announceDate: document.getElementById('schedAnnounce').value.trim(), reportDate: document.getElementById('schedReport').value.trim(), enrollDate: document.getElementById('schedEnroll').value.trim(), status: document.getElementById('schedStatus').value, isHot: document.getElementById('schedIsHot').checked };
       schedules = id ? schedules.map(s => s.id === id ? item : s) : [...schedules, item];
       persistData('schedules'); clearScheduleForm(); renderAdminScheduleList(); renderSchedules(); showToast('บันทึกตารางรับสมัครเรียบร้อยแล้ว');
     }
@@ -2032,6 +2108,7 @@
       document.getElementById('schedReport').value = s.reportDate || '';
       document.getElementById('schedEnroll').value = s.enrollDate || '';
       document.getElementById('schedStatus').value = s.status || 'กำลังจะเปิด';
+      document.getElementById('schedIsHot').checked = isItemHot(s);
       document.getElementById('scheduleFormTitle').textContent = 'แก้ไขรายการปฏิทินรับสมัคร';
     }
     function deleteSchedule(id) {
@@ -2063,6 +2140,7 @@
               <div class="flex items-center gap-1.5 mb-1">
                 <span class="bg-inkBlue text-paper text-[10px] font-bold px-2 py-0.5 rounded">${r.level}</span>
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${isReady ? 'bg-inkPink/15 text-inkPink border-inkPink' : 'bg-gray-100 text-gray-600 border-gray-400'}">${r.status || 'กำลังจัดทำ'}</span>
+                ${isItemHot(r) ? renderHotBadge() : ''}
               </div>
               <h4 class="font-bold text-inkBlue text-sm">${r.title}</h4>
               <p class="text-xs text-inkBlue/80 mt-0.5">${r.desc || ''}</p>
@@ -2087,7 +2165,8 @@
         title: document.getElementById('regTitle').value.trim(),
         desc: document.getElementById('regDesc').value.trim(),
         url: urlVal,
-        status: statusVal
+        status: statusVal,
+        isHot: document.getElementById('regIsHot').checked
       };
       regulations = id ? regulations.map(r => r.id === id ? item : r) : [...regulations, item];
       persistData('regulations');
@@ -2105,6 +2184,7 @@
       document.getElementById('regTitle').value = r.title || '';
       document.getElementById('regDesc').value = r.desc || '';
       document.getElementById('regUrl').value = r.url || '';
+      document.getElementById('regIsHot').checked = isItemHot(r);
       document.getElementById('regFormTitle').textContent = 'แก้ไขไฟล์ระเบียบการ';
       document.getElementById('regTitle').focus();
     }
@@ -2243,7 +2323,7 @@
         <div class="riso-card rounded-xl p-3 flex flex-col justify-between gap-2">
           <div>
             <img src="${getDirectImageUrl(item.image)}" alt="${item.title}" onerror="this.src='https://placehold.co/300x220/1E3A8A/F7F3E9?text=IMG';" class="w-full aspect-[4/3] object-cover rounded-lg border-2 border-inkBlue mb-2" />
-            <span class="bg-inkPink text-paper text-[10px] font-bold px-2 py-0.5 rounded">${item.tag || 'ข่าวสาร'}</span>
+            <div class="flex items-center gap-1.5"><span class="bg-inkPink text-paper text-[10px] font-bold px-2 py-0.5 rounded">${item.tag || 'ข่าวสาร'}</span>${isItemHot(item) ? renderHotBadge() : ''}</div>
             <h4 class="font-bold text-sm text-inkBlue mt-1">${item.title}</h4>
             ${item.desc ? `<p class="text-xs text-inkBlue/80 mt-0.5 line-clamp-2">${item.desc}</p>` : ''}
           </div>
@@ -2262,7 +2342,8 @@
         title: document.getElementById('otherNewsTitle').value.trim(),
         desc: document.getElementById('otherNewsDesc').value.trim(),
         image: document.getElementById('otherNewsImage').value.trim(),
-        linkUrl: document.getElementById('otherNewsLinkUrl').value.trim()
+        linkUrl: document.getElementById('otherNewsLinkUrl').value.trim(),
+        isHot: document.getElementById('otherNewsIsHot').checked
       };
       otherNews = id ? otherNews.map(x => x.id === id ? item : x) : [item, ...otherNews];
       persistData('otherNews');
@@ -2280,6 +2361,7 @@
       document.getElementById('otherNewsDesc').value = item.desc || '';
       document.getElementById('otherNewsImage').value = item.image || '';
       document.getElementById('otherNewsLinkUrl').value = item.linkUrl || '';
+      document.getElementById('otherNewsIsHot').checked = isItemHot(item);
       document.getElementById('otherNewsFormTitle').textContent = 'แก้ไขข่าวสารอื่น ๆ';
       document.getElementById('otherNewsTitle').focus();
     }
@@ -2299,16 +2381,16 @@
     // FAQs CRUD
     function renderAdminFaqList() {
       document.getElementById('adminFaqList').innerHTML = faqs.map(f => `
-        <div class="riso-card rounded-xl p-4 flex flex-col justify-between gap-2"><div><h4 class="font-bold text-inkBlue"><span class="text-inkPink font-mono mr-1.5">Q:</span>${f.question}</h4><p class="text-xs text-inkBlue/85 mt-1.5 whitespace-pre-line"><span class="text-inkBlue font-bold font-mono mr-1.5">A:</span>${f.answer}</p></div><div class="flex gap-2 pt-2 border-t border-inkBlue/20"><button onclick="editFaq('${f.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข</button><button onclick="deleteFaq('${f.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button></div></div>`).join('');
+        <div class="riso-card rounded-xl p-4 flex flex-col justify-between gap-2"><div><h4 class="font-bold text-inkBlue flex items-center gap-2 flex-wrap"><span><span class="text-inkPink font-mono mr-1.5">Q:</span>${f.question}</span>${isItemHot(f) ? renderHotBadge() : ''}</h4><p class="text-xs text-inkBlue/85 mt-1.5 whitespace-pre-line"><span class="text-inkBlue font-bold font-mono mr-1.5">A:</span>${f.answer}</p></div><div class="flex gap-2 pt-2 border-t border-inkBlue/20"><button onclick="editFaq('${f.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข</button><button onclick="deleteFaq('${f.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button></div></div>`).join('');
     }
     function handleSaveFaq(e) {
       e.preventDefault();
       const id = document.getElementById('faqId').value;
-      const item = { id: id || 'f_' + Date.now(), question: document.getElementById('faqQuestion').value.trim(), answer: document.getElementById('faqAnswer').value.trim() };
+      const item = { id: id || 'f_' + Date.now(), question: document.getElementById('faqQuestion').value.trim(), answer: document.getElementById('faqAnswer').value.trim(), isHot: document.getElementById('faqIsHot').checked };
       faqs = id ? faqs.map(f => f.id === id ? item : f) : [...faqs, item];
       persistData('faqs'); clearFaqForm(); renderAdminFaqList(); renderFaqs(); showToast('บันทึก Q&A เรียบร้อยแล้ว');
     }
-    function editFaq(id) { const f = faqs.find(x => x.id === id); if (!f) return; document.getElementById('faqId').value = f.id; document.getElementById('faqQuestion').value = f.question; document.getElementById('faqAnswer').value = f.answer; }
+    function editFaq(id) { const f = faqs.find(x => x.id === id); if (!f) return; document.getElementById('faqId').value = f.id; document.getElementById('faqQuestion').value = f.question; document.getElementById('faqAnswer').value = f.answer; document.getElementById('faqIsHot').checked = isItemHot(f); }
     function deleteFaq(id) { faqs = faqs.filter(f => f.id !== id); persistData('faqs'); renderAdminFaqList(); renderFaqs(); showToast('ลบ Q&A แล้ว'); }
     function clearFaqForm() { document.getElementById('faqForm').reset(); document.getElementById('faqId').value = ''; }
 
