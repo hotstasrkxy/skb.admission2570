@@ -1118,96 +1118,98 @@
                 <div>* ชำระผ่าน Mobile application โดยการสแกน QR code หรือ Barcode</div>
                 <div class="font-bold">นำเอกสารการชำระเงิน หรือ สลิปการโอนเงินมายื่นในวันมอบตัว</div>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div class="bg-red-50 p-3 rounded-lg border-2 border-red-500 space-y-1.5 text-xs">
-                  <div class="flex justify-between font-bold text-red-700"><span>2. ค่าเรียนปรับพื้นฐาน</span><span class="font-mono">1,000 บาท</span></div>
-                  <div class="flex justify-between font-bold text-red-700"><span>3. ค่าสมัครสมาชิกและค่าบำรุงสมาคมผู้ปกครองและครูฯ</span><span class="font-mono">250 บาท</span></div>
-                </div>
-                <div class="bg-red-50 p-3 rounded-lg border-2 border-red-500">
-                  <div class="font-bold text-red-700 mb-1">4. ค่าเสื้อผ้าและอุปกรณ์อื่นๆ <span class="text-[10px] bg-red-600 text-white px-1.5 py-0.5 rounded">ชำระวันมอบตัว รับเฉพาะโอนเท่านั้น</span></div>
-                  <ul class="space-y-0.5 text-[11px] text-red-800">
-                    <li class="flex justify-between"><span>4.1 ค่ากระเป๋าเป้</span><span class="font-mono shrink-0">260 บาท</span></li>
-                    <li class="flex justify-between"><span>4.2 ค่าเข็มกลัดเครื่องหมายมณฑป</span><span class="font-mono shrink-0">50 บาท</span></li>
-                    <li class="flex justify-between"><span>4.3 ค่าเข็มขัด พร้อมหัวเครื่องหมายมณฑป (เฉพาะนักเรียนชาย)</span><span class="font-mono shrink-0">200 บาท</span></li>
-                    <li class="flex justify-between"><span>4.4 สมุด (แพค : บาง 10 เล่ม หนา 2 เล่ม)</span><span class="font-mono shrink-0">210 บาท</span></li>
-                    <li class="flex justify-between"><span>4.5 โบว์ติดผม (เฉพาะนักเรียนหญิง)</span><span class="font-mono shrink-0">30 บาท</span></li>
-                    <li class="flex justify-between"><span>4.6 ค่าชุดพละ</span><span class="font-mono shrink-0">490 บาท</span></li>
-                    <li class="flex justify-between"><span>4.7 ค่าชุดนักเรียน (เสื้อ/กางเกง/กระโปรง) พร้อมปักชื่อ ชุดละ</span><span class="font-mono shrink-0">620 บาท</span></li>
-                    <li class="flex justify-between"><span>4.8 ค่าชุดลูกเสือ/ยุวกาชาด ชุดละ</span><span class="font-mono shrink-0">660 บาท</span></li>
-                    <li class="flex justify-between font-bold text-red-700 border-t border-red-300 pt-1 text-xs"><span>รวมทั้งหมด</span><span class="font-mono">2,520 บาท</span></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </details>
-        </section>`;
-    }
 
-    function buildTuitionTableM4() {
-      return `
-        <section class="riso-card-blue rounded-2xl p-4 sm:p-6 space-y-4 border-4 border-inkBlue">
-          <div class="flex items-center gap-2.5 border-b-2 border-dashed border-inkBlue/30 pb-3">
-            <span class="w-9 h-9 rounded-lg bg-inkPink text-paper border-2 border-inkBlue flex items-center justify-center font-bold"><i class="fa-solid fa-coins"></i></span>
-            <div>
-              <h3 class="text-lg sm:text-xl font-bold text-inkBlue">ค่าใช้จ่ายสำหรับนักเรียนระดับชั้นมัธยมศึกษาปีที่ 4</h3>
-              <p class="text-xs text-inkBlue/75">แยก 4 หมวดชัดเจน: 1. ค่าบำรุงการศึกษา • <span class="text-red-600 font-bold">2. ค่าเรียนปรับพื้นฐาน • 3. ค่าสมาคมฯ • 4. ค่าเสื้อผ้าและอุปกรณ์อื่นๆ</span></p>
-            </div>
-          </div>
-          <div class="overflow-x-auto border-2 border-inkBlue rounded-xl bg-white">
-            <table class="w-full text-xs sm:text-sm border-collapse bg-white/95">
-              <thead class="bg-inkBlue text-paper">
-                <tr>
-                  <th class="p-3 text-left border-r border-paper/20">แผนการเรียน</th>
-                  <th class="p-3 text-right border-r border-paper/20">1. ค่าบำรุงการศึกษา<br><span class="text-[10px] font-normal">(1.1 + 1.2)</span></th>
-                  <th class="p-3 text-right border-r border-paper/20 bg-red-600">2. ค่าเรียน<br>ปรับพื้นฐาน</th>
-                  <th class="p-3 text-right border-r border-paper/20 bg-red-600">3. ค่าสมาคม<br>ผู้ปกครองฯ</th>
-                  <th class="p-3 text-right bg-red-600">4. ค่าเสื้อผ้า/อุปกรณ์ฯ<br><span class="text-[10px] font-normal">รับเฉพาะเงินสดเท่านั้น</span></th>
-                </tr>
-              </thead>
-              <tbody class="font-bold text-inkBlue divide-y-2 divide-inkBlue/20">
-                <tr class="hover:bg-yellow-50/70 transition-colors border-l-4 border-l-yellow-500">
-                  <td class="p-3 font-sans">
-                    <span class="inline-block bg-yellow-100 text-yellow-800 border border-yellow-400 text-[10px] font-bold px-2 py-0.5 rounded-full mb-1">ทั่วไป</span>
-                    <div class="text-inkBlue font-bold">ห้องเรียนทั่วไป</div>
-                  </td>
-                  <td class="p-3 text-right bg-yellow-50">
-                    <div class="font-mono text-xl sm:text-2xl font-extrabold text-yellow-700 leading-none">2,575</div>
-                    <div class="text-[10px] text-yellow-600 mt-0.5">บาท</div>
-                  </td>
-                  <td class="p-3 text-right bg-red-50/60 font-mono text-base sm:text-lg text-red-600">1,000 <span class="text-[10px] font-sans">บาท</span></td>
-                  <td class="p-3 text-right bg-red-50/60 font-mono text-base sm:text-lg text-red-600">250 <span class="text-[10px] font-sans">บาท</span></td>
-                  <td class="p-3 text-right bg-red-50 font-mono text-base sm:text-lg text-red-700">1,860 <span class="text-[10px] font-sans">บาท</span></td>
-                </tr>
-                <tr class="hover:bg-sky-50/70 transition-colors border-l-4 border-l-sky-500">
-                  <td class="p-3 font-sans">
-                    <span class="inline-block bg-sky-100 text-sky-800 border border-sky-400 text-[10px] font-bold px-2 py-0.5 rounded-full mb-1">พลังสิบ</span>
-                    <div class="text-inkBlue font-bold">ห้องเรียนโครงการวิทยาศาสตร์พลังสิบ</div>
-                  </td>
-                  <td class="p-3 text-right bg-sky-50">
-                    <div class="font-mono text-xl sm:text-2xl font-extrabold text-sky-700 leading-none">5,275</div>
-                    <div class="text-[10px] text-sky-600 mt-0.5">บาท</div>
-                  </td>
-                  <td class="p-3 text-right bg-red-50/60 font-mono text-base sm:text-lg text-red-600">1,000 <span class="text-[10px] font-sans">บาท</span></td>
-                  <td class="p-3 text-right bg-red-50/60 font-mono text-base sm:text-lg text-red-600">250 <span class="text-[10px] font-sans">บาท</span></td>
-                  <td class="p-3 text-right bg-red-50 font-mono text-base sm:text-lg text-red-700">1,860 <span class="text-[10px] font-sans">บาท</span></td>
-                </tr>
-                <tr class="hover:bg-emerald-50/70 transition-colors border-l-4 border-l-emerald-500">
-                  <td class="p-3 font-sans">
-                    <span class="inline-block bg-emerald-100 text-emerald-800 border border-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded-full mb-1">GIFTED</span>
-                    <div class="text-emerald-700 font-bold">ห้องเรียนพิเศษ วิทยาศาสตร์-คณิตศาสตร์ (Gifted)</div>
-                  </td>
-                  <td class="p-3 text-right bg-emerald-50">
-                    <div class="font-mono text-xl sm:text-2xl font-extrabold text-emerald-700 leading-none">9,275</div>
-                    <div class="text-[10px] text-emerald-600 mt-0.5">บาท</div>
-                  </td>
-                  <td class="p-3 text-right bg-red-50/60 font-mono text-base sm:text-lg text-red-600">1,000 <span class="text-[10px] font-sans">บาท</span></td>
-                  <td class="p-3 text-right bg-red-50/60 font-mono text-base sm:text-lg text-red-600">250 <span class="text-[10px] font-sans">บาท</span></td>
-                  <td class="p-3 text-right bg-red-50 font-mono text-base sm:text-lg text-red-700">1,860 <span class="text-[10px] font-sans">บาท</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <details class="mt-3 bg-white/90 border-2 border-inkBlue rounded-xl p-3 text-xs text-inkBlue" open>
+              <!-- ม.1 ทั้ง 4 แผนการเรียน -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <!-- ม.1 ห้องเรียนทั่วไป (เหลือง) -->
+                <div class="bg-yellow-50/60 p-3 rounded-lg border-2 border-yellow-400 space-y-2">
+                  <div class="border-b border-yellow-200 pb-1">
+                    <div class="font-bold text-inkBlue">ค่าใช้จ่ายสำหรับนักเรียนระดับชั้นมัธยมศึกษาปีที่ 1</div>
+                    <div class="font-bold text-yellow-700">ห้องเรียนทั่วไป</div>
+                  </div>
+                  <div class="bg-white/80 border border-yellow-200 rounded p-2 text-[11px] space-y-0.5">
+                    <div class="font-bold text-inkBlue">1.1 ค่าใช้จ่ายสำหรับการจัดการศึกษา ภาคเรียนที่ 1/2570</div>
+                    <ul class="space-y-0.5">
+                      <li class="flex justify-between"><span>1.1.1 ค่าเรียนเสริมคอมพิวเตอร์เกินมาตรฐานที่รัฐจัดให้</span><span class="font-mono shrink-0">500 บาท</span></li>
+                      <li class="flex justify-between"><span>1.1.2 ค่าจ้างบุคลากรปฏิบัติหน้าที่ในโรงเรียน</span><span class="font-mono shrink-0">500 บาท</span></li>
+                      <li class="flex justify-between"><span>1.1.3 ค่าจ้างครูชาวต่างชาติสอนภาษาอังกฤษ</span><span class="font-mono shrink-0">500 บาท</span></li>
+                      <li class="flex justify-between"><span>1.1.4 ค่าสาธารณูปโภคสำหรับห้องปฏิบัติการปรับอากาศ</span><span class="font-mono shrink-0">300 บาท</span></li>
+                      <li class="flex justify-between font-bold border-t border-dashed border-yellow-300 pt-1"><span>รวมเป็นเงิน</span><span class="font-mono">1,800 บาท</span></li>
+                    </ul>
+                    <div class="font-bold text-inkBlue pt-1">1.2 ค่าสนับสนุนค่าใช้จ่ายโรงเรียนชลบุรี “สุขบท</div>
+                    <ul class="space-y-0.5">
+                      <li class="flex justify-between"><span>1.2.1 ค่าประกันอุบัติเหตุ (รายปี)</span><span class="font-mono shrink-0">300 บาท</span></li>
+                      <li class="flex justify-between"><span>1.2.2 ค่าตรวจสุขภาพประจำปี</span><span class="font-mono shrink-0">100 บาท</span></li>
+                      <li class="flex justify-between"><span>1.2.3 ค่าเปิดบัญชีธนาคารโรงเรียน (แรกเข้า)</span><span class="font-mono shrink-0">100 บาท</span></li>
+                      <li class="flex justify-between"><span>1.2.4 ค่าบัตรนักเรียน</span><span class="font-mono shrink-0">275 บาท</span></li>
+                      <li class="flex justify-between"><span>1.2.5 ค่าบำรุงลูกเสือ/ยุวกาชาด (รายปี)</span><span class="font-mono shrink-0">5 บาท</span></li>
+                      <li class="flex justify-between font-bold border-t border-dashed border-yellow-300 pt-1"><span>รวมเป็นเงิน</span><span class="font-mono">780 บาท</span></li>
+                    </ul>
+                  </div>
+                  <div class="flex justify-between font-bold text-yellow-800 bg-yellow-100 px-2.5 py-1.5 rounded border border-yellow-300 text-sm">
+                    <span>รวมค่าใช้จ่าย (1.1+1.2)</span><span class="font-mono shrink-0 text-base">2,580 บาท</span>
+                  </div>
+                </div>
+
+                <!-- ม.1 EIS (ชมพู) -->
+                <div class="bg-pink-50/60 p-3 rounded-lg border-2 border-inkPink space-y-2">
+                  <div class="border-b border-pink-200 pb-1">
+                    <div class="font-bold text-inkBlue">ค่าใช้จ่ายสำหรับนักเรียนระดับชั้นมัธยมศึกษาปีที่ 1</div>
+                    <div class="font-bold text-inkPink">ห้องเรียน (EIS: English Integrated Study)</div>
+                  </div>
+                  <div class="bg-white/80 border border-pink-200 rounded p-2 text-[11px] space-y-0.5">
+                    <div class="font-bold text-inkBlue">1.1 ค่าใช้จ่ายสำหรับการจัดการศึกษา ภาคเรียนที่ 1/2570</div>
+                    <ul class="space-y-0.5">
+                      <li class="flex justify-between"><span>1.1.1 ค่าเรียนเสริมคอมพิวเตอร์เกินมาตรฐานที่รัฐจัดให้</span><span class="font-mono shrink-0">500 บาท</span></li>
+                      <li class="flex justify-between"><span>1.1.2 ค่าจ้างบุคลากรปฏิบัติหน้าที่ในโรงเรียน</span><span class="font-mono shrink-0">500 บาท</span></li>
+                      <li class="flex justify-between"><span>1.1.3 ค่าจ้างครูชาวต่างชาติสอนภาษาอังกฤษ</span><span class="font-mono shrink-0">500 บาท</span></li>
+                      <li class="flex justify-between"><span>1.1.4 ค่าสาธารณูปโภคสำหรับห้องเรียนปรับอากาศ</span><span class="font-mono shrink-0">1,000 บาท</span></li>
+                      <li class="flex justify-between"><span>1.1.5 ค่าใช้จ่ายในการจัดร่วมโครงการ โครงงานและกิจกรรมพัฒนาผู้เรียนเกินมาตรฐานที่รัฐจัดให้</span><span class="font-mono shrink-0">2,000 บาท</span></li>
+                      <li class="flex justify-between font-bold border-t border-dashed border-pink-300 pt-1"><span>รวมเป็นเงิน</span><span class="font-mono">4,500 บาท</span></li>
+                    </ul>
+                    <div class="font-bold text-inkBlue pt-1">1.2 ค่าสนับสนุนค่าใช้จ่ายโรงเรียนชลบุรี “สุขบท</div>
+                    <ul class="space-y-0.5">
+                      <li class="flex justify-between"><span>1.2.1 ค่าประกันอุบัติเหตุ (รายปี)</span><span class="font-mono shrink-0">300 บาท</span></li>
+                      <li class="flex justify-between"><span>1.2.2 ค่าตรวจสุขภาพประจำปี</span><span class="font-mono shrink-0">100 บาท</span></li>
+                      <li class="flex justify-between"><span>1.2.3 ค่าเปิดบัญชีธนาคารโรงเรียน (แรกเข้า)</span><span class="font-mono shrink-0">100 บาท</span></li>
+                      <li class="flex justify-between"><span>1.2.4 ค่าบัตรนักเรียน</span><span class="font-mono shrink-0">275 บาท</span></li>
+                      <li class="flex justify-between"><span>1.2.5 ค่าบำรุงลูกเสือ/ยุวกาชาด (รายปี)</span><span class="font-mono shrink-0">5 บาท</span></li>
+                      <li class="flex justify-between font-bold border-t border-dashed border-pink-300 pt-1"><span>รวมเป็นเงิน</span><span class="font-mono">780 บาท</span></li>
+                    </ul>
+                  </div>
+                  <div class="flex justify-between font-bold text-inkPink bg-inkPink/15 px-2.5 py-1.5 rounded border border-inkPink/40 text-sm">
+                    <span>รวมค่าใช้จ่าย (1.1+1.2)</span><span class="font-mono shrink-0 text-base">5,280 บาท</span>
+                  </div>
+                </div>
+
+                <!-- ม.1 พลังสิบ (ฟ้า) -->
+                <div class="bg-sky-50/60 p-3 rounded-lg border-2 border-sky-400 space-y-2">
+                  <div class="border-b border-sky-200 pb-1">
+                    <div class="font-bold text-inkBlue">ค่าใช้จ่ายสำหรับนักเรียนระดับชั้นมัธยมศึกษาปีที่ 1</div>
+                    <div class="font-bold text-sky-700">ห้องเรียนโครงการวิทยาศาสตร์พลังสิบ</div>
+                  </div>
+                  <div class="bg-white/80 border border-sky-200 rounded p-2 text-[11px] space-y-0.5">
+                    <div class="font-bold text-inkBlue">1.1 ค่าใช้จ่ายสำหรับการจัดการศึกษา ภาคเรียนที่ 1/2570</div>
+                    <ul class="space-y-0.5">
+                      <li class="flex justify-between"><span>1.1.1 ค่าเรียนเสริมคอมพิวเตอร์เกินมาตรฐานที่รัฐจัดให้</span><span class="font-mono shrink-0">500 บาท</span></li>
+                      <li class="flex justify-between"><span>1.1.2 ค่าจ้างบุคลากรปฏิบัติหน้าที่ในโรงเรียน</span><span class="font-mono shrink-0">500 บาท</span></li>
+                      <li class="flex justify-between"><span>1.1.3 ค่าจ้างครูชาวต่างชาติสอนภาษาอังกฤษ</span><span class="font-mono shrink-0">500 บาท</span></li>
+                      <li class="flex justify-between"><span>1.1.4 ค่าสาธารณูปโภคสำหรับห้องเรียนปรับอากาศ</span><span class="font-mono shrink-0">1,000 บาท</span></li>
+                      <li class="flex justify-between"><span>1.1.5 ค่าใช้จ่ายในการจัดร่วมโครงการ โครงงานและกิจกรรมพัฒนาผู้เรียนเกินมาตรฐานที่รัฐจัดให้</span><span class="font-mono shrink-0">2,000 บาท</span></li>
+                      <li class="flex justify-between font-bold border-t border-dashed border-sky-300 pt-1"><span>รวมเป็นเงิน</span><span class="font-mono">4,500 บาท</span></li>
+                    </ul>
+                    <div class="font-bold text-inkBlue pt-1">1.2 ค่าสนับสนุนค่าใช้จ่ายโรงเรียนชลบุรี “สุขบท</div>
+                    <ul class="space-y-0.5">
+                      <li class="flex justify-between"><span>1.2.1 ค่าประกันอุบัติเหตุ (รายปี)</span><span class="font-mono shrink-0">300 บาท</span></li>
+                      <li class="flex justify-between"><span>1.2.2 ค่าตรวจสุขภาพประจำปี</span><span class="font-mono shrink-0">100 บาท</span></li>
+                      <li class="flex justify-between"><span>1.2.3 ค่าเปิดบัญชีธนาคารโรงเรียน (แรกเข้า)</span><span class="font-mono shrink-0">100 บาท</span></li>
+                      <li class="flex justify-between"><span>1.2.4 ค่าบัตรนักเรียน</span><span class="font-mono shrink-0">275 บาท</span></li>
+                      <li class="flex justify-between"><span>1.2.5 ค่าบำรุงลูกเสือ/ยุวกาชาด (รายปี)</span><span class="font-mono shrink-0">5 บาท</span></li>
+                      <li class="flex justify-between font-bold border-t border-dashed border-sky-300 pt-1"><span>รวมเป็นเงิน</span><span class="font-mono">780 บาท</span></li>
+                    </ul>
+                  </div>
+                  <div class="flex justify-between font-bold text-sky-800 bg-sky-100 px-2.5 py-1.5 rounded border border-sky-300 text-sm">
+                    <span>รวมค่าใช้จ่าย (1.1+1.2)</span><span class="font-mono shrink-0 text-base">5,280 บาท</span>
                   </div>
                 </div>
 
