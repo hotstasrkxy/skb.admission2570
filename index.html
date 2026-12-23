@@ -673,7 +673,7 @@
           </div>
           <div class="sm:col-span-2">
             <label class="block text-xs font-bold mb-1">ประเภทห้องเรียน / แผนการเรียน</label>
-            <input type="text" id="schedProgram" placeholder="เช่น วิทยาศาสตร์-คณิตศาสตร์ (Gifted)" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
+            <input type="text" id="schedProgram" placeholder="เช่น วิทยาศาสตร์ คณิตศาสตร์และเทคโนโลยี (Gifted)" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" />
           </div>
           <div><label class="block text-xs font-bold mb-1">วันรับสมัคร</label><input type="text" id="schedRegister" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" /></div>
           <div><label class="block text-xs font-bold mb-1">วันสอบคัดเลือก</label><input type="text" id="schedExam" required class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm" /></div>
@@ -992,12 +992,12 @@
     ];
 
     const DEFAULT_SCHEDULES = [
-      { id: 's1', level: 'ม.1', category: '1. ห้องเรียนพิเศษ', program: 'วิทยาศาสตร์-คณิตศาสตร์ (Gifted)', registerDate: '18 – 22 ก.พ. 2570', examDate: '27 ก.พ. 2570', announceDate: '4 มี.ค. 2570', reportDate: '4 มี.ค. 2570', enrollDate: '6 มี.ค. 2570', status: 'เปิดรับสมัคร' },
-      { id: 's2', level: 'ม.1', category: '2. ห้องเรียนทั่วไป', program: 'ม.1 (ความสามารถพิเศษ)', registerDate: '17 – 18 มี.ค. 2570', examDate: '23 มี.ค. 2570', announceDate: '25 มี.ค. 2570', reportDate: '25 มี.ค. 2570', enrollDate: '3 เม.ย. 2570', status: 'กำลังจะเปิด' },
+      { id: 's1', level: 'ม.1', category: '1. ห้องเรียนพิเศษ', program: 'วิทยาศาสตร์ คณิตศาสตร์และเทคโนโลยี (Gifted)', registerDate: '18 – 22 ก.พ. 2570', examDate: '27 ก.พ. 2570', announceDate: '4 มี.ค. 2570', reportDate: '4 มี.ค. 2570', enrollDate: '6 มี.ค. 2570', status: 'เปิดรับสมัคร' },
+      { id: 's2', level: 'ม.1', category: '2. ห้องเรียนทั่วไป', program: 'ม.1 (ความสามารถพิเศษ ศิลปะ ดนตรี กีฬา)', registerDate: '17 – 18 มี.ค. 2570', examDate: '23 มี.ค. 2570', announceDate: '25 มี.ค. 2570', reportDate: '25 มี.ค. 2570', enrollDate: '3 เม.ย. 2570', status: 'กำลังจะเปิด' },
       { id: 's3', level: 'ม.1', category: '2. ห้องเรียนทั่วไป', program: 'ห้องเรียนทั่วไป และบูรณาการภาษาอังกฤษ (EIS)', registerDate: '17 – 21 มี.ค. 2570', examDate: '27 มี.ค. 2570', announceDate: '29 มี.ค. 2570', reportDate: '29 มี.ค. 2570', enrollDate: '3 เม.ย. 2570', status: 'กำลังจะเปิด' },
-      { id: 's4', level: 'ม.4', category: '1. ห้องเรียนพิเศษ', program: 'วิทยาศาสตร์-คณิตศาสตร์ (Gifted)', registerDate: '18 – 22 ก.พ. 2570', examDate: '28 ก.พ. 2570', announceDate: '5 มี.ค. 2570', reportDate: '5 มี.ค. 2570', enrollDate: '7 มี.ค. 2570', status: 'เปิดรับสมัคร' },
+      { id: 's4', level: 'ม.4', category: '1. ห้องเรียนพิเศษ', program: 'วิทยาศาสตร์ คณิตศาสตร์และเทคโนโลยี (Gifted)', registerDate: '18 – 22 ก.พ. 2570', examDate: '28 ก.พ. 2570', announceDate: '5 มี.ค. 2570', reportDate: '5 มี.ค. 2570', enrollDate: '7 มี.ค. 2570', status: 'เปิดรับสมัคร' },
       { id: 's5', level: 'ม.4', category: '2. ห้องเรียนทั่วไป', program: 'ม.4 (โควตา ม.3 โรงเรียนเดิม)', registerDate: '11 – 15 ม.ค. 2570', examDate: '28 มี.ค. 2570', announceDate: '30 มี.ค. 2570', reportDate: '30 มี.ค. 2570', enrollDate: '4 เม.ย. 2570', status: 'กำลังจะเปิด' },
-      { id: 's6', level: 'ม.4', category: '2. ห้องเรียนทั่วไป', program: 'ม.4 (ความสามารถพิเศษ)', registerDate: '17 – 18 มี.ค. 2570', examDate: '24 มี.ค. 2570', announceDate: '26 มี.ค. 2570', reportDate: '26 มี.ค. 2570', enrollDate: '4 เม.ย. 2570', status: 'กำลังจะเปิด' },
+      { id: 's6', level: 'ม.4', category: '2. ห้องเรียนทั่วไป', program: 'ม.4 (ความสามารถพิเศษ ศิลปะ ดนตรี กีฬา)', registerDate: '17 – 18 มี.ค. 2570', examDate: '24 มี.ค. 2570', announceDate: '26 มี.ค. 2570', reportDate: '26 มี.ค. 2570', enrollDate: '4 เม.ย. 2570', status: 'กำลังจะเปิด' },
       { id: 's7', level: 'ม.4', category: '2. ห้องเรียนทั่วไป', program: 'ม.4 (ทั่วไป)', registerDate: '17 – 21 มี.ค. 2570', examDate: '28 มี.ค. 2570', announceDate: '30 มี.ค. 2570', reportDate: '30 มี.ค. 2570', enrollDate: '4 เม.ย. 2570', status: 'กำลังจะเปิด' }
     ];
 
@@ -1016,8 +1016,8 @@
 
     const DEFAULT_REGULATIONS = [
       { id: 'r1', level: 'ม.1', title: 'ระเบียบการรับสมัคร ระดับชั้น ม.1 (ห้องเรียนทั่วไป & EIS)', desc: 'ความสามารถพิเศษ / ห้องเรียนทั่วไป & EIS', url: '', status: 'กำลังจัดทำ' },
-      { id: 'r_m1_gifted', level: 'ม.1', title: 'ระเบียบการรับสมัคร ม.1 ห้องเรียนพิเศษ (Gifted)', desc: 'วิทยาศาสตร์-คณิตศาสตร์ (Gifted) • รับสมัคร 18 – 22 ก.พ. 2570', url: '', status: 'กำลังจัดทำ' },
-      { id: 'r_m4_gifted', level: 'ม.4', title: 'ระเบียบการรับสมัคร ม.4 ห้องเรียนพิเศษ (Gifted)', desc: 'วิทยาศาสตร์-คณิตศาสตร์ (Gifted) • รับสมัคร 18 – 22 ก.พ. 2570', url: '', status: 'กำลังจัดทำ' },
+      { id: 'r_m1_gifted', level: 'ม.1', title: 'ระเบียบการรับสมัคร ม.1 ห้องเรียนพิเศษ (Gifted)', desc: 'วิทยาศาสตร์ คณิตศาสตร์และเทคโนโลยี (Gifted) • รับสมัคร 18 – 22 ก.พ. 2570', url: '', status: 'กำลังจัดทำ' },
+      { id: 'r_m4_gifted', level: 'ม.4', title: 'ระเบียบการรับสมัคร ม.4 ห้องเรียนพิเศษ (Gifted)', desc: 'วิทยาศาสตร์ คณิตศาสตร์และเทคโนโลยี (Gifted) • รับสมัคร 18 – 22 ก.พ. 2570', url: '', status: 'กำลังจัดทำ' },
       { id: 'r2', level: 'ม.4', title: 'ระเบียบการ ม.4 (ประเภทโควตา) ปีการศึกษา 2570', desc: '11 ห้องเรียน • รับสมัคร 11–15 ม.ค. 2570 ผ่าน skb70.nextschool.io', url: '', status: 'กำลังจัดทำ' }
     ];
 
@@ -1157,7 +1157,7 @@
                 <tr class="hover:bg-emerald-50/70 transition-colors border-l-4 border-l-emerald-500">
                   <td class="p-3 font-sans">
                     <span class="inline-block bg-emerald-100 text-emerald-800 border border-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded-full mb-1">GIFTED</span>
-                    <div class="text-emerald-700 font-bold">ห้องเรียนพิเศษ วิทยาศาสตร์-คณิตศาสตร์ (Gifted)</div>
+                    <div class="text-emerald-700 font-bold">ห้องเรียนพิเศษ วิทยาศาสตร์ คณิตศาสตร์และเทคโนโลยี (Gifted)</div>
                   </td>
                   <td class="p-3 text-right bg-emerald-50">
                     <div class="font-mono text-xl sm:text-2xl font-extrabold text-emerald-700 leading-none">9,280</div>
@@ -1280,7 +1280,7 @@
                 <div class="bg-emerald-50/70 p-3 rounded-lg border-2 border-emerald-500 space-y-2">
                   <div class="border-b border-emerald-200 pb-1">
                     <div class="font-bold text-inkBlue">ค่าใช้จ่ายสำหรับนักเรียนระดับชั้นมัธยมศึกษาปีที่ 1</div>
-                    <div class="font-bold text-emerald-700">ห้องเรียนพิเศษ วิทยาศาสตร์-คณิตศาสตร์ (Gifted)</div>
+                    <div class="font-bold text-emerald-700">ห้องเรียนพิเศษ วิทยาศาสตร์ คณิตศาสตร์และเทคโนโลยี (Gifted)</div>
                   </div>
                   <div class="bg-white/80 border border-emerald-200 rounded p-2 text-[11px] space-y-0.5">
                     <div class="font-bold text-inkBlue">1.1 ค่าใช้จ่ายสำหรับการจัดการศึกษา ภาคเรียนที่ 1/2570</div>
@@ -1383,7 +1383,7 @@
                 <tr class="hover:bg-emerald-50/70 transition-colors border-l-4 border-l-emerald-500">
                   <td class="p-3 font-sans">
                     <span class="inline-block bg-emerald-100 text-emerald-800 border border-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded-full mb-1">GIFTED</span>
-                    <div class="text-emerald-700 font-bold">ห้องเรียนพิเศษ วิทยาศาสตร์-คณิตศาสตร์ (Gifted)</div>
+                    <div class="text-emerald-700 font-bold">ห้องเรียนพิเศษ วิทยาศาสตร์ คณิตศาสตร์และเทคโนโลยี (Gifted)</div>
                   </td>
                   <td class="p-3 text-right bg-emerald-50">
                     <div class="font-mono text-xl sm:text-2xl font-extrabold text-emerald-700 leading-none">9,275</div>
@@ -1471,7 +1471,7 @@
                 <div class="bg-emerald-50/70 p-3 rounded-lg border-2 border-emerald-500 space-y-2">
                   <div class="border-b border-emerald-200 pb-1">
                     <div class="font-bold text-inkBlue">ค่าใช้จ่ายสำหรับนักเรียนระดับชั้นมัธยมศึกษาปีที่ 4</div>
-                    <div class="font-bold text-emerald-700">ห้องเรียนพิเศษ วิทยาศาสตร์-คณิตศาสตร์ (Gifted)</div>
+                    <div class="font-bold text-emerald-700">ห้องเรียนพิเศษ วิทยาศาสตร์ คณิตศาสตร์และเทคโนโลยี (Gifted)</div>
                   </div>
                   <div class="bg-white/80 border border-emerald-200 rounded p-2 text-[11px] space-y-0.5">
                     <div class="font-bold text-inkBlue">1.1 ค่าใช้จ่ายสำหรับการจัดการศึกษา ภาคเรียนที่ 1/2570</div>
