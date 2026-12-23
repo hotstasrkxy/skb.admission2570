@@ -270,7 +270,7 @@
             ADMISSIONS 2570
           </div>
           <h2 class="text-3xl sm:text-5xl font-bold leading-tight riso-title">
-            ปฏิทินการรับสมัครนักเรียน<br />เข้าศึกษาต่อ ม.1 และ ม.4
+            ปฏิทินการรับสมัครนักเรียน<br />เข้าศึกษาต่อ ม.1 และ ม.4<br />ปีการศึกษา 2570
           </h2>
           <p class="text-sm sm:text-base font-medium text-inkBlue/90 max-w-xl">
             ตรวจสอบกำหนดการรับสมัคร วันสอบคัดเลือก ประกาศผล รายงานตัว และมอบตัว ประจำปีการศึกษา 2570 พร้อมอัปเดตข่าวประกาศล่าสุดได้ตลอดเวลา
@@ -791,13 +791,13 @@
               <label class="shrink-0 riso-btn-blue px-3 py-2 rounded-lg text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-cloud-arrow-up"></i><span>อัปโหลด</span>
                 <input type="file" accept="video/mp4,video/webm,video/*" class="hidden" onchange="handleFileUpload(event, 'videoUrl', 'videoUploadStatus')" />
-            <p id="regUploadStatus" class="hidden text-[11px] font-bold text-inkPink mt-1"></p>
+              </label>
+            </div>
+            <p id="videoUploadStatus" class="hidden text-[11px] font-bold text-inkPink mt-1"></p>
           </div>
-          <div class="sm:col-span-2 flex items-center gap-2 bg-red-50 border-2 border-red-400 rounded-xl px-3 py-2">
-            <input type="checkbox" id="regIsHot" class="w-4 h-4 accent-red-600 rounded" />
-            <label for="regIsHot" class="text-xs font-bold text-red-700 cursor-pointer select-none flex items-center gap-1.5">
-              <span class="hot-badge"><i class="fa-solid fa-fire"></i>HOT</span> แสดงไอคอน HOT กระพริบที่ระเบียบการนี้
-            </label>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold mb-1">คำอธิบายวิดีโอ (ไม่บังคับ)</label>
+            <textarea id="videoDesc" rows="2" placeholder="กรอกรายละเอียดวิดีโอ..." class="w-full px-3 py-2 rounded-lg border-2 border-inkBlue bg-white text-sm"></textarea>
           </div>
         </div>
         <div class="flex gap-2">
@@ -1055,9 +1055,9 @@
         .replace(/วิทยาศาสตร์\s*-\s*คณิตศาสตร์\s*\(Gifted\)/gi, 'วิทยาศาสตร์ คณิตศาสตร์และเทคโนโลยี (GIFTED)')
         .replace(/วิทยาศาสตร์\s*-\s*คณิตศาสตร์\s*\(GIFTED\)/g, 'วิทยาศาสตร์ คณิตศาสตร์และเทคโนโลยี (GIFTED)')
         .replace(/วิทยาศาสตร์\s+คณิตศาสตร์และเทคโนโลยี\s*\(Gifted\)/g, 'วิทยาศาสตร์ คณิตศาสตร์และเทคโนโลยี (GIFTED)')
-        .replace(/\(ความสามารถพิเศษ\s*\(ศิลปะ ดนตรี กีฬา\)\)/g, 'ความสามารถพิเศษ (ศิลปะ ดนตรี กีฬา')
-        .replace(/ความสามารถพิเศษ\s*ด้านภาษา\s*\/\s*ดนตรี\s*\/\s*ศิลปะ\s*\/\s*นาฏศิลป์\s*\/\s*กีฬา/g, 'ความสามารถพิเศษ (ศิลปะ ดนตรี กีฬา')
-        .replace(/ความสามารถพิเศษ(?!\s*\(ศิลปะ ดนตรี กีฬา\)/g, 'ความสามารถพิเศษ (ศิลปะ ดนตรี กีฬา');
+        .replace(/\(ความสามารถพิเศษ\s*\(ศิลปะ ดนตรี กีฬา\)\)/g, 'ความสามารถพิเศษ (ศิลปะ ดนตรี กีฬา)')
+        .replace(/ความสามารถพิเศษ\s*ด้านภาษา\s*\/\s*ดนตรี\s*\/\s*ศิลปะ\s*\/\s*นาฏศิลป์\s*\/\s*กีฬา/g, 'ความสามารถพิเศษ (ศิลปะ ดนตรี กีฬา)')
+        .replace(/ความสามารถพิเศษ(?!\s*\(ศิลปะ ดนตรี กีฬา\))/g, 'ความสามารถพิเศษ (ศิลปะ ดนตรี กีฬา)');
     }
 
     function normalizeAllGiftedData() {
@@ -2409,8 +2409,64 @@
 
     // FAQs CRUD
     function renderAdminFaqList() {
-      document.getElementById('adminFaqList').innerHTML = faqs.map(f => `
-        <div class="riso-card rounded-xl p-4 flex flex-col justify-between gap-2"><div><h4 class="font-bold text-inkBlue flex items-center gap-2 flex-wrap"><span><span class="text-inkPink font-mono mr-1.5">Q:</span>${f.question}</span>${isItemHot(f) ? renderHotBadge() : ''}</h4><p class="text-xs text-inkBlue/85 mt-1.5 whitespace-pre-line"><span class="text-inkBlue font-bold font-mono mr-1.5">A:</span>${f.answer}</p></div><div class="flex gap-2 pt-2 border-t border-inkBlue/20"><button onclick="editFaq('${f.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข</button><button onclick="deleteFaq('${f.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button></div></div>`).join('');
+      const list = document.getElementById('adminFaqList');
+      if (!list) return;
+      if (!faqs.length) {
+        list.innerHTML = `<div class="text-center py-6 font-bold text-inkBlue/70">ยังไม่มีรายการ Q&amp;A</div>`;
+        return;
+      }
+      list.innerHTML = faqs.map(f => `
+        <div class="riso-card rounded-xl p-4 flex flex-col justify-between gap-2">
+          <div>
+            <h4 class="font-bold text-inkBlue flex items-center gap-2 flex-wrap">
+              <span><span class="text-inkPink font-mono mr-1.5">Q:</span>${f.question}</span>
+              ${isItemHot(f) ? renderHotBadge() : ''}
+            </h4>
+            <p class="text-xs text-inkBlue/85 mt-1.5 whitespace-pre-line"><span class="text-inkBlue font-bold font-mono mr-1.5">A:</span>${f.answer}</p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-inkBlue/20">
+            <button onclick="editFaq('${f.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข</button>
+            <button onclick="deleteFaq('${f.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button>
+          </div>
+        </div>`).join('');
+    }
+    function handleSaveFaq(e) {
+      e.preventDefault();
+      const id = document.getElementById('faqId').value;
+      const item = {
+        id: id || 'f_' + Date.now(),
+        question: document.getElementById('faqQuestion').value.trim(),
+        answer: document.getElementById('faqAnswer').value.trim(),
+        isHot: document.getElementById('faqIsHot').checked
+      };
+      faqs = id ? faqs.map(f => f.id === id ? item : f) : [...faqs, item];
+      persistData('faqs');
+      clearFaqForm();
+      renderAdminFaqList();
+      renderFaqs();
+      showToast('บันทึก Q&A เรียบร้อยแล้ว');
+    }
+    function editFaq(id) {
+      const f = faqs.find(x => x.id === id);
+      if (!f) return;
+      document.getElementById('faqId').value = f.id;
+      document.getElementById('faqQuestion').value = f.question || '';
+      document.getElementById('faqAnswer').value = f.answer || '';
+      document.getElementById('faqIsHot').checked = isItemHot(f);
+      document.getElementById('faqFormTitle').textContent = 'แก้ไขคำถาม-คำตอบ (Q&A)';
+      document.getElementById('faqQuestion').focus();
+    }
+    function deleteFaq(id) {
+      faqs = faqs.filter(f => f.id !== id);
+      persistData('faqs');
+      renderAdminFaqList();
+      renderFaqs();
+      showToast('ลบ Q&A แล้ว');
+    }
+    function clearFaqForm() {
+      document.getElementById('faqForm').reset();
+      document.getElementById('faqId').value = '';
+      document.getElementById('faqFormTitle').textContent = 'เพิ่มคำถาม-คำตอบใหม่ (Q&A)';
     }
     function handleSaveFaq(e) {
       e.preventDefault();
