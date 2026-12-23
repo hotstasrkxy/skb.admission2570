@@ -1107,7 +1107,7 @@
               </tbody>
             </table>
           </div>
-          <details class="mt-3 bg-white/90 border-2 border-inkBlue rounded-xl p-3 text-xs text-inkBlue" open>
+          <details class="mt-3 bg-white/90 border-2 border-inkBlue rounded-xl p-3 text-xs text-inkBlue">
             <summary class="font-bold cursor-pointer text-inkPink select-none">
               <i class="fa-solid fa-circle-info mr-1.5"></i>รายละเอียดข้อย่อยและวิธีชำระเงิน (ม.1 ครบทุกรายการ)
             </summary>
@@ -1333,7 +1333,7 @@
               </tbody>
             </table>
           </div>
-          <details class="mt-3 bg-white/80 border-2 border-inkBlue rounded-xl p-3 text-xs text-inkBlue" open>
+          <details class="mt-3 bg-white/80 border-2 border-inkBlue rounded-xl p-3 text-xs text-inkBlue">
             <summary class="font-bold cursor-pointer text-inkPink select-none">
               <i class="fa-solid fa-circle-info mr-1.5"></i>รายละเอียดข้อย่อยและวิธีชำระเงิน (ม.4 ครบทุกรายการ)
             </summary>
@@ -2045,6 +2045,194 @@
       document.getElementById('scheduleForm').reset();
       document.getElementById('schedId').value = '';
       document.getElementById('scheduleFormTitle').textContent = 'เพิ่มรายการปฏิทินรับสมัคร';
+    }
+
+    // Regulations CRUD (ระเบียบการ PDF)
+    function renderAdminRegList() {
+      const list = document.getElementById('adminRegList');
+      if (!list) return;
+      if (!regulations.length) {
+        list.innerHTML = `<div class="col-span-full text-center py-6 font-bold text-inkBlue/70">ยังไม่มีรายการระเบียบการ</div>`;
+        return;
+      }
+      list.innerHTML = regulations.map(r => {
+        const isReady = r.status === 'พร้อมดาวน์โหลด' && r.url;
+        return `
+          <div class="riso-card rounded-xl p-4 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="bg-inkBlue text-paper text-[10px] font-bold px-2 py-0.5 rounded">${r.level}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${isReady ? 'bg-inkPink/15 text-inkPink border-inkPink' : 'bg-gray-100 text-gray-600 border-gray-400'}">${r.status || 'กำลังจัดทำ'}</span>
+              </div>
+              <h4 class="font-bold text-inkBlue text-sm">${r.title}</h4>
+              <p class="text-xs text-inkBlue/80 mt-0.5">${r.desc || ''}</p>
+              ${r.url ? `<a href="${r.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-inkPink underline mt-1"><i class="fa-solid fa-link"></i>เปิดลิงก์ไฟล์</a>` : `<p class="text-[11px] text-inkBlue/50 mt-1">ยังไม่มีลิงก์ไฟล์</p>`}
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-inkBlue/20">
+              <button onclick="editRegulation('${r.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข</button>
+              <button onclick="deleteRegulation('${r.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+    function handleSaveRegulation(e) {
+      e.preventDefault();
+      const id = document.getElementById('regId').value;
+      const urlVal = document.getElementById('regUrl').value.trim();
+      let statusVal = document.getElementById('regStatus').value;
+      if (urlVal && statusVal === 'กำลังจัดทำ') statusVal = 'พร้อมดาวน์โหลด';
+      const item = {
+        id: id || 'r_' + Date.now(),
+        level: document.getElementById('regLevel').value,
+        title: document.getElementById('regTitle').value.trim(),
+        desc: document.getElementById('regDesc').value.trim(),
+        url: urlVal,
+        status: statusVal
+      };
+      regulations = id ? regulations.map(r => r.id === id ? item : r) : [...regulations, item];
+      persistData('regulations');
+      clearRegForm();
+      renderAdminRegList();
+      renderRegulations();
+      showToast('บันทึกระเบียบการเรียบร้อยแล้ว');
+    }
+    function editRegulation(id) {
+      const r = regulations.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById('regId').value = r.id;
+      document.getElementById('regLevel').value = r.level || 'ม.1';
+      document.getElementById('regStatus').value = r.status || 'กำลังจัดทำ';
+      document.getElementById('regTitle').value = r.title || '';
+      document.getElementById('regDesc').value = r.desc || '';
+      document.getElementById('regUrl').value = r.url || '';
+      document.getElementById('regFormTitle').textContent = 'แก้ไขไฟล์ระเบียบการ';
+      document.getElementById('regTitle').focus();
+    }
+    function deleteRegulation(id) {
+      regulations = regulations.filter(r => r.id !== id);
+      persistData('regulations');
+      renderAdminRegList();
+      renderRegulations();
+      showToast('ลบรายการระเบียบการแล้ว');
+    }
+    function clearRegForm() {
+      document.getElementById('regForm').reset();
+      document.getElementById('regId').value = '';
+      document.getElementById('regFormTitle').textContent = 'เพิ่ม / แก้ไขไฟล์ระเบียบการ';
+      const statusEl = document.getElementById('regUploadStatus');
+      if (statusEl) { statusEl.textContent = ''; statusEl.classList.add('hidden'); }
+    }
+
+    // Checklist CRUD (เช็กลิสต์เอกสาร)
+    function renderAdminChecklistList() {
+      const list = document.getElementById('adminChecklistList');
+      if (!list) return;
+      if (!checklistItems.length) {
+        list.innerHTML = `<div class="col-span-full text-center py-6 font-bold text-inkBlue/70">ยังไม่มีรายการเอกสารที่ต้องเตรียม</div>`;
+        return;
+      }
+      list.innerHTML = checklistItems.map(item => `
+        <div class="riso-card rounded-xl p-4 flex items-center justify-between gap-3">
+          <div class="flex items-start gap-2.5 text-sm font-bold text-inkBlue">
+            <i class="fa-solid fa-check-double text-inkPink mt-0.5 shrink-0"></i>
+            <span>${item.text}</span>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="editChecklistItem('${item.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข</button>
+            <button onclick="deleteChecklistItem('${item.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button>
+          </div>
+        </div>`).join('');
+    }
+    function handleSaveChecklistItem(e) {
+      e.preventDefault();
+      const id = document.getElementById('checkId').value;
+      const item = { id: id || 'c_' + Date.now(), text: document.getElementById('checkText').value.trim() };
+      checklistItems = id ? checklistItems.map(c => c.id === id ? item : c) : [...checklistItems, item];
+      persistData('checklist');
+      clearChecklistForm();
+      renderAdminChecklistList();
+      showToast('บันทึกรายการเอกสารเรียบร้อยแล้ว');
+    }
+    function editChecklistItem(id) {
+      const c = checklistItems.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('checkId').value = c.id;
+      document.getElementById('checkText').value = c.text || '';
+      document.getElementById('checklistFormTitle').textContent = 'แก้ไขรายการเอกสารที่ต้องเตรียม';
+      document.getElementById('checkText').focus();
+    }
+    function deleteChecklistItem(id) {
+      checklistItems = checklistItems.filter(c => c.id !== id);
+      persistData('checklist');
+      renderAdminChecklistList();
+      showToast('ลบรายการเอกสารแล้ว');
+    }
+    function clearChecklistForm() {
+      document.getElementById('checklistForm').reset();
+      document.getElementById('checkId').value = '';
+      document.getElementById('checklistFormTitle').textContent = 'เพิ่มรายการเอกสารที่ต้องเตรียม';
+    }
+
+    // Videos CRUD (วิดีโอ)
+    function renderAdminVideoList() {
+      const list = document.getElementById('adminVideoList');
+      if (!list) return;
+      if (!videos.length) {
+        list.innerHTML = `<div class="col-span-full text-center py-6 font-bold text-inkBlue/70">ยังไม่มีรายการวิดีโอ</div>`;
+        return;
+      }
+      list.innerHTML = videos.map(v => `
+        <div class="riso-card rounded-xl p-4 flex flex-col justify-between gap-2">
+          <div>
+            <h4 class="font-bold text-sm text-inkBlue">${v.title}</h4>
+            ${v.desc ? `<p class="text-xs text-inkBlue/80 mt-0.5">${v.desc}</p>` : ''}
+            <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-inkPink underline mt-1 break-all"><i class="fa-solid fa-link"></i>${v.url}</a>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-inkBlue/20">
+            <button onclick="editVideo('${v.id}')" class="px-3 py-1 rounded-lg bg-inkBlue text-paper text-xs font-bold">แก้ไข</button>
+            <button onclick="deleteVideo('${v.id}')" class="px-3 py-1 rounded-lg bg-white text-inkPink border-2 border-inkPink text-xs font-bold">ลบ</button>
+          </div>
+        </div>`).join('');
+    }
+    function handleSaveVideo(e) {
+      e.preventDefault();
+      const id = document.getElementById('videoId').value;
+      const item = {
+        id: id || 'v_' + Date.now(),
+        title: document.getElementById('videoTitle').value.trim(),
+        url: document.getElementById('videoUrl').value.trim(),
+        desc: document.getElementById('videoDesc').value.trim()
+      };
+      videos = id ? videos.map(v => v.id === id ? item : v) : [...videos, item];
+      persistData('videos');
+      clearVideoForm();
+      renderAdminVideoList();
+      renderVideos();
+      showToast('บันทึกวิดีโอเรียบร้อยแล้ว');
+    }
+    function editVideo(id) {
+      const v = videos.find(x => x.id === id);
+      if (!v) return;
+      document.getElementById('videoId').value = v.id;
+      document.getElementById('videoTitle').value = v.title || '';
+      document.getElementById('videoUrl').value = v.url || '';
+      document.getElementById('videoDesc').value = v.desc || '';
+      document.getElementById('videoFormTitle').textContent = 'แก้ไขวิดีโอ';
+      document.getElementById('videoTitle').focus();
+    }
+    function deleteVideo(id) {
+      videos = videos.filter(v => v.id !== id);
+      persistData('videos');
+      renderAdminVideoList();
+      renderVideos();
+      showToast('ลบวิดีโอแล้ว');
+    }
+    function clearVideoForm() {
+      document.getElementById('videoForm').reset();
+      document.getElementById('videoId').value = '';
+      document.getElementById('videoFormTitle').textContent = 'เพิ่มวิดีโอใหม่';
+      const statusEl = document.getElementById('videoUploadStatus');
+      if (statusEl) { statusEl.textContent = ''; statusEl.classList.add('hidden'); }
     }
 
     // Other News CRUD (ข่าวสารอื่น ๆ)
