@@ -2808,6 +2808,18 @@
       renderVideos();
       renderFaqs();
       renderSlides();
+      showToast('คืนค่าข้อมูลเริ่มต้นเรียบร้อย');
+    }
+
+    // --- Initialize on Load ---
+    window.onload = () => {
+      renderStoryStrip();
+      renderSchedules();
+      renderRegulations();
+      renderChecklist();
+      renderVideos();
+      renderFaqs();
+      renderSlides();
       loadFromGoogleSheet();
 
       // แสดง Pop-up อัตโนมัติหากผู้ใช้ไม่ได้ติ๊ก "ไม่ต้องแสดงอีกในวันนี้"
