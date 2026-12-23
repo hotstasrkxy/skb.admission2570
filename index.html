@@ -278,7 +278,7 @@
             ADMISSIONS 2570
           </div>
           <h2 class="text-3xl sm:text-5xl font-bold leading-tight riso-title">
-            ปฏิทินการรับสมัครนักเรียน<br />เข้าศึกษาต่อ ม.1 และ ม.4 <br /> ปีการศึกษา 2570
+            ปฏิทินการรับสมัครนักเรียน<br />เข้าศึกษาต่อ ม.1 และ ม.4<br />ปีการศึกษา 2570
           </h2>
           <p class="text-sm sm:text-base font-medium text-inkBlue/90 max-w-xl">
             ตรวจสอบกำหนดการรับสมัคร วันสอบคัดเลือก ประกาศผล รายงานตัว และมอบตัว ประจำปีการศึกษา 2570 พร้อมอัปเดตข่าวประกาศล่าสุดได้ตลอดเวลา
@@ -327,8 +327,16 @@
           </button>
         </div>
       </div>
-      <div id="storyStrip" class="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar pb-2 scroll-smooth touch-pan-x snap-x snap-mandatory">
-        <!-- Rendered by JS -->
+      <div class="relative">
+        <button type="button" onclick="scrollStoryStrip(-1)" class="absolute left-1 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-paper/95 text-inkBlue border-2 border-inkBlue shadow-[2px_2px_0_#FF2E93] flex items-center justify-center hover:bg-inkPink hover:text-paper transition-colors" aria-label="เลื่อนภาพซ้าย">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div id="storyStrip" class="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar pb-2 px-10 sm:px-12 scroll-smooth touch-pan-x snap-x snap-mandatory">
+          <!-- Rendered by JS -->
+        </div>
+        <button type="button" onclick="scrollStoryStrip(1)" class="absolute right-1 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-paper/95 text-inkBlue border-2 border-inkBlue shadow-[2px_2px_0_#FF2E93] flex items-center justify-center hover:bg-inkPink hover:text-paper transition-colors" aria-label="เลื่อนภาพขวา">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
       </div>
     </section>
 
@@ -1928,6 +1936,13 @@
     let storyAutoScrollTimer = null;
     function startStoryAutoScroll(strip) {
       // ไม่ใช้งาน auto scroll เพื่อให้ผู้ใช้เลื่อนดูเองได้สะดวก
+    }
+
+    function scrollStoryStrip(direction) {
+      const strip = document.getElementById('storyStrip');
+      if (!strip) return;
+      const scrollAmount = Math.max(strip.clientWidth * 0.75, 220);
+      strip.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
     }
 
     // --- Render Public FAQs (Q&A) ---
